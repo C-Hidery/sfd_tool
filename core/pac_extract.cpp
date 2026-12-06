@@ -1791,6 +1791,7 @@ bool pac_flash(const char* folder)
                 nand_info[1] = 32 / (uint8_t)pow(2, (nand_id >> 2) & 3); //spare area size
                 nand_info[2] = 64 * (uint8_t)pow(2, (nand_id >> 4) & 3); //block size
             }
+            if (g_app_state.flash.w_force_repart) w_force_self_repair(io, g_app_state.flash.isCMethod);
             fdl2_executed = 1;
             g_app_state.device.device_stage = FDL2;
         }

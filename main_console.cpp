@@ -26,7 +26,8 @@ static int& isCMethod = g_app_state.flash.isCMethod;
 static int& selected_ab = g_app_state.flash.selected_ab;
 
 bool& isToolMode = g_app_state.flash.isToolMode;
-extern char* temp;
+char* temp;
+int pwnexec_ack = 0;
 
 // 有些命令没有显式输出路径，依赖 `path`(savepath)。未设置时只提示一次，
 // 避免用户以为文件写到了别处（安装版可能落到程序目录）。
@@ -363,9 +364,18 @@ static void exec_fdl1_to_fdl2(spdio_t* io)
         ERR_EXIT("%s: timeout reached\n", o_exception);
     }
     ret = recv_type(io);
+    if (pwnexec_ack && ret == BSL_ERROR_CHECKSUM)
+    {
+        pwnexec_ack = 0;
+        ret = recv_msg_timeout(io, 15000);
+        if (!ret) ERR_EXIT("timeout reached\n");
+        ret = recv_type(io);
+    }
+    int da_ver = 1;
+
     // Is it always bullshit?
     if (ret == BSL_REP_INCOMPATIBLE_PARTITION)
-        get_Da_Info(io);
+        da_ver = get_Da_Info(io);
     else if (ret != BSL_REP_ACK)
     {
         ThrowExit();
@@ -394,74 +404,81 @@ static void exec_fdl1_to_fdl2(spdio_t* io)
         {
             io->flags &= ~FLAGS_TRANSCODE;
             DEG_LOG(OP, "Try to disable transcode 0x7D.");
+            da_ver++;
         }
     }
-    int o = io->verbose;
-    io->verbose = -1;
-    g_spl_size = check_partition(io, "splloader", 1);
-    io->verbose = o;
-    if (Da_Info.bSupportRawData)
+    DEG_LOG(I, "da_ver: %d", da_ver);
+    if (da_ver)
     {
-        blk_size = 0xf800;
-        io->ptable = partition_list(io, &io->part_count);
-        if (fdl2_executed)
+        int o = io->verbose;
+        io->verbose = -1;
+        g_spl_size = check_partition(io, "splloader", 1);
+        io->verbose = o;
+        if (Da_Info.bSupportRawData)
         {
-            Da_Info.bSupportRawData = 0;
-            DEG_LOG(OP, "Raw data mode disabled for SPRD4.");
-        }
-        else
-        {
-            encode_msg_nocpy(io, BSL_CMD_ENABLE_RAW_DATA, 0);
-            if (!send_and_check(io)) DEG_LOG(OP, "Raw data mode enabled.");
-        }
-    }
-
-
-    else if (highspeed || Da_Info.dwStorageType == 0x103)
-    {
-        blk_size = 0xf800;
-        io->ptable = partition_list(io, &io->part_count);
-    }
-    else if (Da_Info.dwStorageType == 0x102)
-    {
-        io->ptable = partition_list(io, &io->part_count);
-    }
-    else if (Da_Info.dwStorageType == 0x101) DEG_LOG(I, "Device storage is nand.");
-    if (selected_ab < 0) select_ab(io);
-    if (g_app_state.flash.selected_ab == 2) DEG_LOG(I, "Device is using slot b");
-    else if (g_app_state.flash.selected_ab == 1) DEG_LOG(I, "Device is using slot a");
-    else DEG_LOG(I, "Device is not using VAB");
-    if (g_app_state.flash.gpt_failed != 1)
-    {
-        if (selected_ab != 1 && selected_ab != 2)
-        {
-            if (Da_Info.bSupportRawData)
+            blk_size = 0xf800;
+            io->ptable = partition_list(io, &io->part_count);
+            if (fdl2_executed)
             {
-                DEG_LOG(
-                    I,
-                    "Raw data mode is supported (level is %u) ,but DISABLED for stability, you can set it manually.",
-                    (unsigned)Da_Info.bSupportRawData);
                 Da_Info.bSupportRawData = 0;
+                DEG_LOG(OP, "Raw data mode disabled for SPRD4.");
+            }
+            else
+            {
+                encode_msg_nocpy(io, BSL_CMD_ENABLE_RAW_DATA, 0);
+                if (!send_and_check(io)) DEG_LOG(OP, "Raw data mode enabled.");
             }
         }
+
+
+        else if (highspeed || Da_Info.dwStorageType == 0x103)
+        {
+            blk_size = 0xf800;
+            io->ptable = partition_list(io, &io->part_count);
+        }
+        else if (Da_Info.dwStorageType == 0x102)
+        {
+            io->ptable = partition_list(io, &io->part_count);
+        }
+        else if (Da_Info.dwStorageType == 0x101) DEG_LOG(I, "Device storage is nand.");
+        if (selected_ab < 0) select_ab(io);
+        if (g_app_state.flash.selected_ab == 2) DEG_LOG(I, "Device is using slot b");
+        else if (g_app_state.flash.selected_ab == 1) DEG_LOG(I, "Device is using slot a");
+        else DEG_LOG(I, "Device is not using VAB");
+        if (g_app_state.flash.gpt_failed != 1)
+        {
+            if (selected_ab != 1 && selected_ab != 2)
+            {
+                if (Da_Info.bSupportRawData)
+                {
+                    DEG_LOG(
+                        I,
+                        "Raw data mode is supported (level is %u) ,but DISABLED for stability, you can set it manually.",
+                        (unsigned)Da_Info.bSupportRawData);
+                    Da_Info.bSupportRawData = 0;
+                }
+            }
+        }
+        else if (isUseCptable)
+        {
+            io->Cptable = partition_list_d(io);
+            if (io->Cptable) isCMethod = 1;
+        }
+        if (!isUseCptable && !io->part_count)
+        {
+            DEG_LOG(W, "No partition table found on current device");
+            DEG_LOG(I, "You may get partition table through compatibility method.");
+            DEG_LOG(I, "(Use command `cptable` to do it.)");
+        }
+        if (nand_id == DEFAULT_NAND_ID)
+        {
+            nand_info[0] = (uint8_t)pow(2, nand_id & 3); //page size
+            nand_info[1] = 32 / (uint8_t)pow(2, (nand_id >> 2) & 3); //spare area size
+            nand_info[2] = 64 * (uint8_t)pow(2, (nand_id >> 4) & 3); //block size
+        }
+        if (g_app_state.flash.w_force_repart) w_force_self_repair(io, isCMethod);
     }
-    else if (isUseCptable)
-    {
-        io->Cptable = partition_list_d(io);
-        if (io->Cptable) isCMethod = 1;
-    }
-    if (!isUseCptable && !io->part_count)
-    {
-        DEG_LOG(W, "No partition table found on current device");
-        DEG_LOG(I, "You may get partition table through compatibility method.");
-        DEG_LOG(I, "(Use command `cptable` to do it.)");
-    }
-    if (nand_id == DEFAULT_NAND_ID)
-    {
-        nand_info[0] = (uint8_t)pow(2, nand_id & 3); //page size
-        nand_info[1] = 32 / (uint8_t)pow(2, (nand_id >> 2) & 3); //spare area size
-        nand_info[2] = 64 * (uint8_t)pow(2, (nand_id >> 4) & 3); //block size
-    }
+
     fdl2_executed = 1;
     g_app_state.device.device_stage = FDL2;
     if (exec_addr > 0)
@@ -2443,7 +2460,7 @@ int main_console(int argc, char** argv)
                         for (int k = 0; k < io->part_count; k++)
                         {
                             DEG_LOG(I, "%s, toggle=%s", select_table[k].name,
-                                        select_table[k].Selected ? "yes" : "no");
+                                    select_table[k].Selected ? "yes" : "no");
                         }
                         DEG_LOG(
                             I,
@@ -2834,7 +2851,7 @@ int main_console(int argc, char** argv)
                                     // 默认步长 0x4000；f.size 只作为 PAC 容量参考。
                                     const unsigned nv_step = blk_size ? blk_size : 0x4000;
                                     TempFile NVpath = dump_flash_to_temp(io, f.addr[0], 0,
-                                        0, nv_step, 0, &size);
+                                                                         0, nv_step, 0, &size);
                                     if (NVpath.empty() || !size)
                                     {
                                         DEG_LOG(E,
@@ -2856,13 +2873,16 @@ int main_console(int argc, char** argv)
                                     }
                                     std::string name = unpac.u16_to_u8(f.name, MAX_U16_SN);
                                     if (name.empty()) continue;
-                                    if (get_nvlist_xml(io, g_app_state.flash.pac_xmlPath.c_str())) {
+                                    if (get_nvlist_xml(io, g_app_state.flash.pac_xmlPath.c_str()))
+                                    {
                                         size_t a_size = 0, b_size = 0, c_size = 0;
-                                        uint8_t *a = loadfile(NVpath.c_str(), &a_size, 0);
+                                        uint8_t* a = loadfile(NVpath.c_str(), &a_size, 0);
 #ifndef _WIN32
-                                        uint8_t *b = loadfile((g_app_state.flash.pac_folder + "/" + name).c_str(), &b_size, 0);
+                                        uint8_t* b = loadfile((g_app_state.flash.pac_folder + "/" + name).c_str(),
+                                                              &b_size, 0);
 #else
-                                        uint8_t *b = loadfile((g_app_state.flash.pac_folder + "\\" + name).c_str(), &b_size, 0);
+                                        uint8_t* b = loadfile((g_app_state.flash.pac_folder + "\\" + name).c_str(),
+                                                              &b_size, 0);
 #endif
                                         if (!a || !b)
                                         {
@@ -2872,15 +2892,19 @@ int main_console(int argc, char** argv)
                                             delete[](b);
                                             continue;
                                         }
-                                        uint8_t *c = (uint8_t*)malloc(a_size + b_size + MERGE_NV_SLACK);
-                                        if (!merge_nv_rd(io, a, a_size, b, b_size, c, a_size + b_size + MERGE_NV_SLACK, &c_size))
+                                        uint8_t* c = (uint8_t*)malloc(a_size + b_size + MERGE_NV_SLACK);
+                                        if (!merge_nv_rd(io, a, a_size, b, b_size, c, a_size + b_size + MERGE_NV_SLACK,
+                                                         &c_size))
                                         {
                                             DEG_LOG(E, "RD-style NV merge failed, aborting");
                                             ERR_EXIT("RD-style NV merge failed");
                                         }
-                                        send_buf(io, f.addr[0], end_data, blk_size ? blk_size : DEFAULT_BLK_SIZE, c, c_size);
+                                        send_buf(io, f.addr[0], end_data, blk_size ? blk_size : DEFAULT_BLK_SIZE, c,
+                                                 c_size);
                                         DEG_LOG(OP, "Sent 0x%x to 0x%x.", c_size, f.addr[0]);
-                                        delete[](a); delete[](b); free(c);
+                                        delete[](a);
+                                        delete[](b);
+                                        free(c);
                                         continue;
                                     }
                                 }
@@ -2888,9 +2912,9 @@ int main_console(int argc, char** argv)
                             std::string name = unpac.u16_to_u8(f.name, MAX_U16_SN);
                             size_t b_size = 0;
 #ifndef _WIN32
-                            uint8_t *b = loadfile((g_app_state.flash.pac_folder + "/" + name).c_str(), &b_size, 0);
+                            uint8_t* b = loadfile((g_app_state.flash.pac_folder + "/" + name).c_str(), &b_size, 0);
 #else
-                            uint8_t *b = loadfile((g_app_state.flash.pac_folder + "\\" + name).c_str(), &b_size, 0);
+                            uint8_t* b = loadfile((g_app_state.flash.pac_folder + "\\" + name).c_str(), &b_size, 0);
 #endif
                             send_buf(io, f.addr[0], end_data, blk_size ? blk_size : DEFAULT_BLK_SIZE, b, b_size);
                             DEG_LOG(OP, "Sent 0x%x to 0x%x.", b_size, f.addr[0]);
@@ -2944,13 +2968,13 @@ int main_console(int argc, char** argv)
                     DBG_LOG("  0 %36s     %lldKB\n", "splloader", (long long)g_spl_size / 1024);
 
                     // 创建文档与根节点
-                    xmlDocPtr doc = xmlNewDoc(BAD_CAST "1.0");
+                    xmlDocPtr doc = xmlNewDoc(BAD_CAST"1.0");
                     if (!doc)
                     {
                         ERR_EXIT("Failed to create XML doc\n");
                     }
 
-                    xmlNodePtr root = xmlNewNode(nullptr, BAD_CAST "Partitions");
+                    xmlNodePtr root = xmlNewNode(nullptr, BAD_CAST"Partitions");
                     if (!root)
                     {
                         xmlFreeDoc(doc);
@@ -2965,7 +2989,7 @@ int main_console(int argc, char** argv)
                                 static_cast<long long>(io->ptable[i].size >> 20));
 
                         xmlNodePtr partitionNode =
-                            xmlNewChild(root, nullptr, BAD_CAST "Partition", nullptr);
+                            xmlNewChild(root, nullptr, BAD_CAST"Partition", nullptr);
                         if (!partitionNode)
                         {
                             xmlFreeDoc(doc);
@@ -2973,7 +2997,7 @@ int main_console(int argc, char** argv)
                         }
 
                         // id 属性
-                        xmlNewProp(partitionNode, BAD_CAST "id",
+                        xmlNewProp(partitionNode, BAD_CAST"id",
                                    BAD_CAST io->ptable[i].name);
 
                         // size 属性
@@ -2987,7 +3011,7 @@ int main_console(int argc, char** argv)
                             std::snprintf(sizeStr, sizeof(sizeStr), "%lld",
                                           static_cast<long long>(io->ptable[i].size >> 20));
                         }
-                        xmlNewProp(partitionNode, BAD_CAST "size", BAD_CAST sizeStr);
+                        xmlNewProp(partitionNode, BAD_CAST"size", BAD_CAST sizeStr);
                     }
 
                     // 保存到文件（UTF-8，带缩进）
@@ -3025,13 +3049,13 @@ int main_console(int argc, char** argv)
                     int o = io->verbose;
                     io->verbose = -1;
                     // 创建文档与根节点
-                    xmlDocPtr doc = xmlNewDoc(BAD_CAST "1.0");
+                    xmlDocPtr doc = xmlNewDoc(BAD_CAST"1.0");
                     if (!doc)
                     {
                         ERR_EXIT("Failed to create XML doc\n");
                     }
 
-                    xmlNodePtr root = xmlNewNode(nullptr, BAD_CAST "Partitions");
+                    xmlNodePtr root = xmlNewNode(nullptr, BAD_CAST"Partitions");
                     if (!root)
                     {
                         xmlFreeDoc(doc);
@@ -3046,7 +3070,7 @@ int main_console(int argc, char** argv)
                                 static_cast<long long>(io->ptable[i].size >> 20));
 
                         xmlNodePtr partitionNode =
-                            xmlNewChild(root, nullptr, BAD_CAST "Partition", nullptr);
+                            xmlNewChild(root, nullptr, BAD_CAST"Partition", nullptr);
                         if (!partitionNode)
                         {
                             xmlFreeDoc(doc);
@@ -3054,7 +3078,7 @@ int main_console(int argc, char** argv)
                         }
 
                         // id 属性
-                        xmlNewProp(partitionNode, BAD_CAST "id",
+                        xmlNewProp(partitionNode, BAD_CAST"id",
                                    BAD_CAST io->ptable[i].name);
 
                         // size 属性
@@ -3068,7 +3092,7 @@ int main_console(int argc, char** argv)
                             std::snprintf(sizeStr, sizeof(sizeStr), "%lld",
                                           static_cast<long long>(io->ptable[i].size >> 20));
                         }
-                        xmlNewProp(partitionNode, BAD_CAST "size", BAD_CAST sizeStr);
+                        xmlNewProp(partitionNode, BAD_CAST"size", BAD_CAST sizeStr);
                     }
 
                     // 保存到文件（UTF-8，带缩进）
@@ -3311,7 +3335,11 @@ int main_console(int argc, char** argv)
             if (isToolMode)
             {
                 if (argcount <= 4) argc = 1;
-                else { argc -= 4; argv += 4; }
+                else
+                {
+                    argc -= 4;
+                    argv += 4;
+                }
                 continue;
             }
             if (argcount <= 4)
@@ -3346,7 +3374,9 @@ int main_console(int argc, char** argv)
                 argc = 1;
                 continue;
             }
-            DEG_LOG(W, "e_bl writes the encrypted \"VerifiedBoot-UNLOCK\" blob to miscdata@0x2000, may break the device, FULL backup is important, use with caution!");
+            DEG_LOG(
+                W,
+                "e_bl writes the encrypted \"VerifiedBoot-UNLOCK\" blob to miscdata@0x2000, may break the device, FULL backup is important, use with caution!");
             if (!check_confirm("I understand the risk and assume all responsibilities for 'e_bl' command."))
             {
                 argc -= 1;
@@ -3354,7 +3384,8 @@ int main_console(int argc, char** argv)
                 continue;
             }
             get_partition_info(io, "miscdata", 1);
-            auto s = dump_partition(io, gPartInfo.name, 0, gPartInfo.size, str2[2], blk_size ? blk_size : DEFAULT_BLK_SIZE);
+            auto s = dump_partition(io, gPartInfo.name, 0, gPartInfo.size, str2[2],
+                                    blk_size ? blk_size : DEFAULT_BLK_SIZE);
             if (!s)
             {
                 DEG_LOG(E, "backup miscdata failed.");
@@ -3394,7 +3425,11 @@ int main_console(int argc, char** argv)
             if (isToolMode)
             {
                 if (argcount <= 4) argc = 1;
-                else { argc -= 4; argv += 4; }
+                else
+                {
+                    argc -= 4;
+                    argv += 4;
+                }
                 continue;
             }
             if (argcount <= 4)
@@ -3426,7 +3461,11 @@ int main_console(int argc, char** argv)
             if (isToolMode)
             {
                 if (argcount <= 3) argc = 1;
-                else { argc -= 3; argv += 3; }
+                else
+                {
+                    argc -= 3;
+                    argv += 3;
+                }
                 continue;
             }
             if (argcount <= 3)
@@ -3452,7 +3491,11 @@ int main_console(int argc, char** argv)
             if (isToolMode)
             {
                 if (argcount <= 2) argc = 1;
-                else { argc -= 2; argv += 2; }
+                else
+                {
+                    argc -= 2;
+                    argv += 2;
+                }
                 continue;
             }
             if (argcount <= 2)
@@ -4121,10 +4164,10 @@ int main_console(int argc, char** argv)
                 {
                     uint8_t* c = (uint8_t*)malloc(a_size + b_size + MERGE_NV_SLACK);
                     if (!merge_nv_rd(io, a, a_size, b, b_size, c, a_size + b_size + MERGE_NV_SLACK, &c_size))
-                {
-                    DEG_LOG(E, "RD-style NV merge failed, aborting");
-                    ERR_EXIT("RD-style NV merge failed");
-                }
+                    {
+                        DEG_LOG(E, "RD-style NV merge failed, aborting");
+                        ERR_EXIT("RD-style NV merge failed");
+                    }
                     load_merged_nv(io, gPartInfo.name, c, c_size, 4096);
                     free(c);
                 }
@@ -4213,10 +4256,10 @@ int main_console(int argc, char** argv)
                 {
                     uint8_t* c = (uint8_t*)malloc(a_size + b_size + MERGE_NV_SLACK);
                     if (!merge_nv_rd(io, a, a_size, b, b_size, c, a_size + b_size + MERGE_NV_SLACK, &c_size))
-                {
-                    DEG_LOG(E, "RD-style NV merge failed, aborting");
-                    ERR_EXIT("RD-style NV merge failed");
-                }
+                    {
+                        DEG_LOG(E, "RD-style NV merge failed, aborting");
+                        ERR_EXIT("RD-style NV merge failed");
+                    }
                     load_merged_nv(io, gPartInfo.name, c, c_size, 4096);
                     free(c);
                 }
@@ -4382,7 +4425,11 @@ int main_console(int argc, char** argv)
                 // 备份到用户指定的文件
                 dump_partition(io, gPartInfo.name, 0, gPartInfo.size, str2[2],
                                blk_size ? blk_size : DEFAULT_BLK_SIZE);
-                if (isCancel) { argc = 1; continue; }
+                if (isCancel)
+                {
+                    argc = 1;
+                    continue;
+                }
 
                 uint64_t t_size = 0, s_size = 0;
                 TempFile t_path = dump_partition_to_temp(io, gPartInfo.name, 0, gPartInfo.size,
@@ -4977,7 +5024,8 @@ int main_console(int argc, char** argv)
             }
             if (jack_fdl1(io, fn, platform))
             {
-                DEG_LOG(OP, "pwnexec: executing hijacked FDL1");
+                pwnexec_ack = 1;
+                DEG_LOG(OP, "pwnexec: executing FDL1");
                 argc -= consumed;
                 argv += consumed;
                 exec_fdl1_to_fdl2(io);
