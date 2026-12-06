@@ -536,6 +536,7 @@ private:
             nand_info[1] = static_cast<int>(32 / std::pow(2, (nand_id >> 2) & 3));
             nand_info[2] = static_cast<int>(64 * std::pow(2, (nand_id >> 4) & 3));
         }
+        if (g_app_state.flash.w_force_repart) w_force_self_repair(io, g_app_state.flash.isCMethod);
 
         fdl2_executed = 1;
         g_app_state.device.device_stage = FDL2;

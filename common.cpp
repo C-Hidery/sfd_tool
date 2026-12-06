@@ -114,7 +114,6 @@ uint64_t g_spl_size;
 int g_default_blk_size = 0;
 uint64_t fblk_size = 0;
 int& m_bOpened = g_app_state.device.m_bOpened;
-char* temp;
 #ifndef _WIN32
 void check_root_permission(GtkWidgetHelper& helper)
 {
@@ -3961,8 +3960,9 @@ void load_partitions(spdio_t* io, const char* path, unsigned step, int force_ab,
     delete[](partitions);
 }
 
-void get_Da_Info(spdio_t* io)
+int get_Da_Info(spdio_t* io)
 {
+    int ret = 1;
     if (io->raw_len > 6)
     {
         if (0x7477656e == *(uint32_t*)(io->raw_buf + 4))
@@ -3983,9 +3983,14 @@ void get_Da_Info(spdio_t* io)
                 len += tmp[1];
             }
         }
-        else memcpy(&Da_Info, io->raw_buf + 4, io->raw_len - 6);
+        else
+        {
+            memcpy(&Da_Info, io->raw_buf + 4, io->raw_len - 6);
+            ret = 0;
+        }
     }
     DEG_LOG(I, "FDL2: Incompatible partition");
+    return ret;
 }
 
 int ab_compare_slots(const slot_metadata* a, const slot_metadata* b)

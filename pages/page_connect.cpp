@@ -292,6 +292,7 @@ void on_button_clicked_fdl_exec(GtkWidgetHelper helper)
             nand_info[1] = 32 / (uint8_t)pow(2, (nand_id >> 2) & 3); //spare area size
             nand_info[2] = 64 * (uint8_t)pow(2, (nand_id >> 4) & 3); //block size
         }
+        if (g_app_state.flash.w_force_repart) w_force_self_repair(io, g_app_state.flash.isCMethod);
         // 如果已经探测到设备默认块大小（如 UFS 上的 0xF800），同步更新高级设置页中的显示，
         // 让“数据块大小”滑块与数值直接反映统一后的默认步长（例如 63488）。
         // 如果已经探测到设备默认块大小并成功刷新分区表，则允许用户调整数据块大小
