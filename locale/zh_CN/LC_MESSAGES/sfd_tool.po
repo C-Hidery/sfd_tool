@@ -1622,3 +1622,6 @@ msgstr "加载 PAC 文件夹失败。"
 
 msgid "Failed to load PAC folder: no usable XML/file information."
 msgstr "加载 PAC 文件夹失败：没有可用的 XML/文件信息。"
+
+msgid "Loading from an unpacked PAC folder has limitations:\n\n- The original PAC file table is unavailable; IDs, file names, sizes and FDL/RDA addresses are inferred from XML and file names.\n- Entries that cannot be matched reliably are skipped with a warning (no guessing).\n- Features that need the original PAC file, such as APR timestamp and PAC integrity/CRC checks, are skipped or degraded.\n\nUse the original .pac file when exact behavior is required."
+msgstr "从已解包 PAC 文件夹加载存在限制：\n\n- 无法获得原始 PAC 文件表；ID、文件名、大小以及 FDL/RDA 地址均根据 XML 和文件名推断。\n- 无法可靠匹配的条目会告警并跳过（不会强行猜测）。\n- 依赖原始 PAC 文件的功能（如 APR 时间戳、PAC 完整性/CRC 校验）会被跳过或降级。\n\n如需完全一致的行为，请使用原始 .pac 文件。"

@@ -81,6 +81,15 @@ void on_button_clicked_pac_unpack(GtkWidgetHelper helper) {
 		const std::string folder = pac_path;
 		g_app_state.flash.pac_folder = folder;
 		isUnpacked = false;
+		showWarningDialogSyncInThread(
+			GTK_WINDOW(helper.getWidget("main_window")), _("Warning"),
+			_("Loading from an unpacked PAC folder has limitations:\n\n"
+			  "- The original PAC file table is unavailable; IDs, file names, sizes and FDL/RDA "
+			  "addresses are inferred from XML and file names.\n"
+			  "- Entries that cannot be matched reliably are skipped with a warning (no guessing).\n"
+			  "- Features that need the original PAC file, such as APR timestamp and PAC integrity/CRC "
+			  "checks, are skipped or degraded.\n\n"
+			  "Use the original .pac file when exact behavior is required."));
 		std::thread([folder, helper]()
 		{
 			bool i_is = pac_load_folder(folder.c_str());

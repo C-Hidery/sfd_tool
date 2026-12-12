@@ -840,6 +840,14 @@ bool pac_load_folder(const char* folder)
     g_app_state.flash.pacFilePath.clear();
     g_app_state.flash.pac_folder = (folder != nullptr) ? folder : "";
 
+    // 目录里没有原始 PAC 文件表，必须让用户明确知道这是“尽力还原”模式。
+    DEG_LOG(W, "Loading an unpacked PAC folder: the original PAC file table is unavailable.");
+    DEG_LOG(W, "  - IDs, file names, sizes and FDL/RDA addresses are inferred from XML and file names.");
+    DEG_LOG(W, "  - Entries that cannot be matched reliably are skipped with a warning (no guessing).");
+    DEG_LOG(W, "  - Features requiring the original PAC file (APR timestamp, PAC integrity/CRC checks, "
+               "exact PAC table IDs) are skipped or degraded.");
+    DEG_LOG(W, "  - Use the original .pac file when exact behavior is required.");
+
     if (!folder || !*folder)
     {
         DEG_LOG(E, "No PAC folder specified.");
