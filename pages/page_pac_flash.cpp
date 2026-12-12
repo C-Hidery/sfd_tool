@@ -48,7 +48,8 @@ std::vector<std::string> getSelectedPartitions(GtkWidgetHelper& helper)
 // ===== 按钮回调函数 =====
 void on_button_clicked_pac_select(GtkWidgetHelper helper) {
 	GtkWindow* parent = GTK_WINDOW(helper.getWidget("main_window"));
-	std::string filename = showFileChooser(parent, true);
+	const bool load_from_folder = helper.getCheckButtonState(helper.getWidget("pac_load_from_folder"));
+	std::string filename = load_from_folder ? showFolderChooser(parent) : showFileChooser(parent, true);
 	if (!filename.empty()) {
 		helper.setEntryText(helper.getWidget("pac_file_path"), filename);
 		auto cfgSvc = ensure_config_service();
@@ -67,17 +68,46 @@ void on_button_clicked_pac_select(GtkWidgetHelper helper) {
 bool isUnpacked = false;
 void on_button_clicked_pac_unpack(GtkWidgetHelper helper) {
 	ensure_device_attached_or_exit(helper);
+	const bool load_from_folder = helper.getCheckButtonState(helper.getWidget("pac_load_from_folder"));
 	const char* pac_path = helper.getEntryText(helper.getWidget("pac_file_path"));
 	if (!pac_path || !*pac_path) {
 		showErrorDialogSyncInThread(GTK_WINDOW(helper.getWidget("main_window")), _("Error"), _("File does not exist."));
 		return;
 	}
+
+	if (load_from_folder)
+	{
+		// 已解包目录：不询问解包路径，也不解包，直接把目录交给解析流程。
+		const std::string folder = pac_path;
+		g_app_state.flash.pac_folder = folder;
+		isUnpacked = false;
+		std::thread([folder, helper]()
+		{
+			bool i_is = pac_load_folder(folder.c_str());
+			gui_idle_call_wait_drag([helper, i_is]() {
+				if (i_is)
+				{
+					showInfoDialog(GTK_WINDOW(helper.getWidget("main_window")),
+					               _("Success"), _("PAC folder loaded successfully."));
+				}
+				else
+				{
+					showErrorDialog(GTK_WINDOW(helper.getWidget("main_window")),
+					                _("Error"), _("Failed to load PAC folder."));
+				}
+			}, GTK_WINDOW(helper.getWidget("main_window")));
+			if (i_is) isUnpacked = true;
+		}).detach();
+		return;
+	}
+
 	showInfoDialogSyncInThread(GTK_WINDOW(helper.getWidget("main_window")), _("Info"), _("Please select a folder to unpack the PAC file."));
 	g_app_state.flash.pac_folder = showFolderChooserSyncInThread(GTK_WINDOW(helper.getWidget("main_window")));
 	if (g_app_state.flash.pac_folder.empty()) {
 		showErrorDialogSyncInThread(GTK_WINDOW(helper.getWidget("main_window")), _("Error"), _("No folder selected."));
 		return;
 	}
+	isUnpacked = false;
 	std::thread([pac_path, helper]()
 	{
 		bool i_is = pac_extract(pac_path, g_app_state.flash.pac_folder.c_str());
@@ -203,7 +233,16 @@ GtkWidget* PacFlashPage::init(GtkWidgetHelper& helper, GtkWidget* notebook) {
     gtk_box_append(GTK_BOX(fileRow), pacSelectBtn);
     gtk_box_append(GTK_BOX(fileRow), pacUnpackBtn);
 
+    GtkWidget* loadFromFolderCheck = gtk_check_button_new_with_label(_("Load from a folder"));
+    gtk_widget_set_name(loadFromFolderCheck, "pac_load_from_folder");
+    gtk_widget_set_tooltip_text(
+        loadFromFolderCheck,
+        _("Load an already-unpacked PAC directory. The '...' button then selects a folder "
+          "and no extraction path is requested."));
+    helper.addWidget("pac_load_from_folder", loadFromFolderCheck);
+
     gtk_box_append(GTK_BOX(fileCardBox), fileRow);
+    gtk_box_append(GTK_BOX(fileCardBox), loadFromFolderCheck);
     gtk_box_append(GTK_BOX(mainBox), fileFrame);
 
     //  第二部分：PAC 分区列表

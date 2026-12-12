@@ -175,8 +175,9 @@ void print_help()
             "\t\tDisable AVB verification by patching trustos(FDL2 only)\n"
             "\t37.scan_partition [PARTITION TABLE XML]\n"
             "\t\tGet partition table through scanning a partition xml file\n"
-            "\t38.pac FILE [EXTRACT PATH]\n"
-            "\t\tFlash PAC firmware to the device.\n"
+            "\t38.pac FILE [EXTRACT PATH(Optional)]\n"
+            "\t\tFlash PAC firmware to the device. If FILE is a PAC file, EXTRACT PATH is required;\n"
+            "\t\tif FILE is an already-unpacked PAC directory, it is loaded directly (EXTRACT PATH is ignored).\n"
             "\t39.g_w_force {0,1}\n"
             "\t\tSet if w_force action allowed, default is 0.\n"
             "\t40.w_force [PARTITION NAME] [FILE]\n"
@@ -2412,25 +2413,50 @@ int main_console(int argc, char** argv)
         }
         else if (!strcmp(str2[1], "pac"))
         {
-            const char* fn;
-            if (argcount <= 3)
+            if (argcount <= 2)
             {
-                DEG_LOG(W, "pac FILE [EXTRACT PATH]");
+                DEG_LOG(W, "pac FILE [EXTRACT PATH(Optional)]");
                 argc = 1;
                 continue;
             }
-            fn = str2[2];
-            const char* path = str2[3];
-            g_app_state.flash.pac_folder = path;
-            EnhancedFile fi = oxfopen_enhanced(fn, "r");
-            if (!fi)
+            const char* fn = str2[2];
+            std::error_code path_ec;
+            const bool is_folder = std::filesystem::is_directory(utf8_to_path(fn), path_ec);
+            int pac_arg_consumed = 2;
+
+            bool i_is = false;
+            if (is_folder)
             {
-                DEG_LOG(E, "File does not exist.");
-                argc = 1;
-                continue;
+                if (argcount > 3)
+                {
+                    DEG_LOG(W, "EXTRACT PATH is ignored when FILE is an unpacked PAC folder.");
+                    pac_arg_consumed = 3;
+                }
+                g_app_state.flash.pac_folder = fn;
+                i_is = pac_load_folder(fn);
             }
-            fi.close();
-            bool i_is = pac_extract(fn, path);
+            else
+            {
+                if (argcount <= 3)
+                {
+                    DEG_LOG(W, "pac FILE [EXTRACT PATH(Optional)]");
+                    DEG_LOG(W, "An extract path is required when FILE is a PAC file.");
+                    argc = 1;
+                    continue;
+                }
+                const char* path = str2[3];
+                pac_arg_consumed = 3;
+                g_app_state.flash.pac_folder = path;
+                EnhancedFile fi = oxfopen_enhanced(fn, "r");
+                if (!fi)
+                {
+                    DEG_LOG(E, "File does not exist.");
+                    argc = 1;
+                    continue;
+                }
+                fi.close();
+                i_is = pac_extract(fn, path);
+            }
             if (isToolMode && i_is)
             {
                 // tool mode：不连设备，打印离线计划，便于对比两个 PAC 的差异。
@@ -2498,7 +2524,7 @@ int main_console(int argc, char** argv)
                         }
                     }
                     delete[] select_table;
-                    if (check_confirm("flash pac")) pac_flash(path);
+                    if (check_confirm("flash pac")) pac_flash(g_app_state.flash.pac_folder.c_str());
                 }
                 else if (g_app_state.flash.isPacRdaTable)
                 {
@@ -2534,6 +2560,13 @@ int main_console(int argc, char** argv)
                         if (!f.size)
                         {
                             DEG_LOG(W, "Skipping empty PAC entry: %s", id.empty() ? name.c_str() : id.c_str());
+                            continue;
+                        }
+                        if (f.addr[0] == 0)
+                        {
+                            // RDA Table PAC 依赖物理地址；地址未知时写入 0 非常危险。
+                            DEG_LOG(W, "Skipping RDA PAC entry without physical address: %s",
+                                    id.empty() ? name.c_str() : id.c_str());
                             continue;
                         }
                         RdaPacEntry e;
@@ -2929,8 +2962,8 @@ int main_console(int argc, char** argv)
                     continue;
                 }
             }
-            argc -= 3;
-            argv += 3;
+            argc -= pac_arg_consumed;
+            argv += pac_arg_consumed;
         }
         else if (!strcmp(str2[1], "part_table"))
         {

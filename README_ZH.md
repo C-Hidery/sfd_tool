@@ -157,6 +157,7 @@ termux-usb -e './sfd_tool --no-gui --usb-fd' /dev/bus/usb/xxx/xxx
 注意事项：
 
  - 厂商魔改的PAC固件 (比如OPPO、Realme) 不支持
+ - 已解包 PAC：GUI 勾选「Load from a folder」后选择目录；CLI 使用 `pac <目录>` 直接加载。
 
 ## 警告 - 禁用 VERITY 与 AVB
 

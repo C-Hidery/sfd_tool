@@ -1605,3 +1605,20 @@ msgstr "包兼容性检查失败"
 
 msgid "fdl_exec_wpart package requires a fdl folder in the ZIP archive."
 msgstr "fdl_exec_wpart 类型的包必须在 ZIP 存档根目录包含 fdl 文件夹。"
+
+# ===== PAC folder loading =====
+
+msgid "Load from a folder"
+msgstr "从文件夹加载"
+
+msgid "Load an already-unpacked PAC directory. The '...' button then selects a folder and no extraction path is requested."
+msgstr "加载已经解包的 PAC 目录。勾选后“...”按钮用于选择文件夹，且不再询问解包路径。"
+
+msgid "PAC folder loaded successfully."
+msgstr "PAC 文件夹加载成功。"
+
+msgid "Failed to load PAC folder."
+msgstr "加载 PAC 文件夹失败。"
+
+msgid "Failed to load PAC folder: no usable XML/file information."
+msgstr "加载 PAC 文件夹失败：没有可用的 XML/文件信息。"

@@ -311,7 +311,12 @@ translation_dict = {
     "Write ISE (generate from [ISE] section of the selected ini)": "写入 ISE（用所选 ini 的 [ISE] 段生成）",
     "Write ProdNV (overwrites IMEI/SN)": "写入 ProdNV（会覆盖 IMEI/SN）",
     "Write the ProdNV image from the PAC. It overwrites the device IMEI/SN and production data; off by default.": "写入 PAC 里的 ProdNV 镜像。会覆盖设备的 IMEI/SN 与产测数据，默认关闭。",
-    "Off: keep the shell warning and write nothing. On: read [ISE]/[ISE_DATA] from the selected ini (Data=<hex>, File=<path> or Size=<bytes>) and write it to the ISE partitions.": "关闭：保持空壳告警、不写入。开启：从所选 ini 的 [ISE]/[ISE_DATA] 段读取（Data=<十六进制>、File=<路径> 或 Size=<字节数>）并写入 ISE 分区。"
+    "Off: keep the shell warning and write nothing. On: read [ISE]/[ISE_DATA] from the selected ini (Data=<hex>, File=<path> or Size=<bytes>) and write it to the ISE partitions.": "关闭：保持空壳告警、不写入。开启：从所选 ini 的 [ISE]/[ISE_DATA] 段读取（Data=<十六进制>、File=<路径> 或 Size=<字节数>）并写入 ISE 分区。",
+    "Load from a folder": "从文件夹加载",
+    "Load an already-unpacked PAC directory. The '...' button then selects a folder and no extraction path is requested.": "加载已经解包的 PAC 目录。勾选后“...”按钮用于选择文件夹，且不再询问解包路径。",
+    "PAC folder loaded successfully.": "PAC 文件夹加载成功。",
+    "Failed to load PAC folder.": "加载 PAC 文件夹失败。",
+    "Failed to load PAC folder: no usable XML/file information.": "加载 PAC 文件夹失败：没有可用的 XML/文件信息。"
 }
 
 pot_path = "locale/sfd_tool.pot"

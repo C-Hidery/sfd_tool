@@ -315,10 +315,486 @@ std::string FindFirstXMLFile(const std::string& folderPath)
 
 PacFile& unpac = g_app_state.pacFile;
 
+namespace
+{
+// ---------------------------------------------------------------------------
+// 已解包 PAC 目录支持：
+// 目录里没有 PAC 头/文件表，需要尽可能从 XML + 磁盘文件名还原出 pac_flash()
+// 依赖的信息（ID、文件名、大小、FDL 地址、RDA 物理地址等）。
+// ---------------------------------------------------------------------------
+
+std::string pac_lower_ascii(std::string s)
+{
+    for (char& c : s)
+    {
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    return s;
+}
+
+std::string pac_stem_of(const std::string& name)
+{
+    const std::size_t pos = name.find_last_of('.');
+    if (pos == std::string::npos || pos == 0) return name;
+    return name.substr(0, pos);
+}
+
+std::string pac_normalize_token(const std::string& s)
+{
+    std::string out;
+    out.reserve(s.size());
+    for (char c : s)
+    {
+        const unsigned char u = static_cast<unsigned char>(c);
+        if (std::isalnum(u)) out.push_back(static_cast<char>(std::tolower(u)));
+    }
+    return out;
+}
+
+std::vector<std::string> pac_split_tokens(const std::string& s)
+{
+    std::vector<std::string> tokens;
+    std::string cur;
+    for (char c : s)
+    {
+        const unsigned char u = static_cast<unsigned char>(c);
+        if (std::isalnum(u))
+        {
+            cur.push_back(static_cast<char>(std::tolower(u)));
+            continue;
+        }
+        if (cur.size() >= 3) tokens.push_back(cur);
+        cur.clear();
+    }
+    if (cur.size() >= 3) tokens.push_back(cur);
+    return tokens;
+}
+
+// UTF-8 -> UTF-16（无 BOM），用于把目录里的文件名/产品名写回 PAC 表项。
+std::vector<uint16_t> pac_utf8_to_utf16(const std::string& value)
+{
+    std::vector<uint16_t> units;
+    units.reserve(value.size());
+    std::size_t i = 0;
+    while (i < value.size())
+    {
+        const unsigned char first = static_cast<unsigned char>(value[i++]);
+        uint32_t cp = 0xFFFD;
+        std::size_t extra = 0;
+        if (first < 0x80)
+        {
+            cp = first;
+        }
+        else if ((first & 0xE0) == 0xC0)
+        {
+            cp = first & 0x1Fu;
+            extra = 1;
+        }
+        else if ((first & 0xF0) == 0xE0)
+        {
+            cp = first & 0x0Fu;
+            extra = 2;
+        }
+        else if ((first & 0xF8) == 0xF0)
+        {
+            cp = first & 0x07u;
+            extra = 3;
+        }
+        else
+        {
+            units.push_back(0xFFFD);
+            continue;
+        }
+
+        if (i + extra > value.size())
+        {
+            units.push_back(0xFFFD);
+            break;
+        }
+        bool valid = true;
+        for (std::size_t k = 0; k < extra; ++k)
+        {
+            const unsigned char c = static_cast<unsigned char>(value[i++]);
+            if ((c & 0xC0) != 0x80)
+            {
+                valid = false;
+                break;
+            }
+            cp = (cp << 6) | (c & 0x3Fu);
+        }
+        if (!valid || cp > 0x10FFFF)
+        {
+            units.push_back(0xFFFD);
+            continue;
+        }
+        if (cp >= 0xD800 && cp <= 0xDFFF)
+        {
+            units.push_back(0xFFFD);
+        }
+        else if (cp >= 0x10000)
+        {
+            cp -= 0x10000;
+            units.push_back(static_cast<uint16_t>(0xD800 + (cp >> 10)));
+            units.push_back(static_cast<uint16_t>(0xDC00 + (cp & 0x3FF)));
+        }
+        else
+        {
+            units.push_back(static_cast<uint16_t>(cp));
+        }
+    }
+    return units;
+}
+
+void pac_set_u16_field(uint16_t* dst, std::size_t capacity, const std::string& value)
+{
+    if (!dst || capacity == 0) return;
+    std::memset(dst, 0, capacity * sizeof(uint16_t));
+    const std::vector<uint16_t> units = pac_utf8_to_utf16(value);
+    const std::size_t max_chars = capacity - 1;  // 保留结尾 0
+    for (std::size_t i = 0; i < units.size() && i < max_chars; ++i)
+    {
+        dst[i] = units[i];
+    }
+}
+
+uint32_t pac_parse_u32(const std::string& value)
+{
+    if (value.empty()) return 0;
+    char* end = nullptr;
+    const unsigned long parsed = std::strtoul(value.c_str(), &end, 0);
+    return (end && end != value.c_str()) ? static_cast<uint32_t>(parsed) : 0;
+}
+
+std::string pac_strip_product_prefix(std::string value)
+{
+    if (value.size() > 4 && !my_strnicmp(value.c_str(), "PAC_", 4)) value = value.substr(4);
+    return value;
+}
+
+struct FolderFileCandidate
+{
+    std::string name;
+    std::string stem;
+    std::string norm;
+    uint64_t size = 0;
+    bool consumed = false;
+};
+
+bool pac_name_equals_ci(const std::string& a, const std::string& b)
+{
+    return !a.empty() && !b.empty() && pac_lower_ascii(a) == pac_lower_ascii(b);
+}
+
+int pac_folder_candidate_score(const FileInfo& file, const FolderFileCandidate& candidate)
+{
+    int score = 0;
+    const std::vector<std::string> candidate_tokens = pac_split_tokens(candidate.name);
+    auto token_bonus = [&candidate_tokens](const std::string& token) {
+        for (const std::string& candidate_token : candidate_tokens)
+        {
+            if (candidate_token == token) return 12;
+        }
+        return 0;
+    };
+
+    auto score_id = [&](const std::string& raw_id, int exact_score) {
+        if (raw_id.empty()) return;
+        const std::string id_norm = pac_normalize_token(raw_id);
+        if (pac_name_equals_ci(candidate.name, raw_id) ||
+            pac_name_equals_ci(candidate.stem, raw_id))
+        {
+            score += exact_score;
+        }
+        if (!id_norm.empty() && candidate.norm == id_norm) score += exact_score - 5;
+        if (!id_norm.empty() && id_norm.size() >= 3 && candidate.norm.find(id_norm) != std::string::npos)
+        {
+            score += 30;
+        }
+        if (!id_norm.empty() && candidate.norm.size() >= 3 &&
+            id_norm.find(candidate.norm) != std::string::npos)
+        {
+            score += 20;
+        }
+        for (const std::string& token : pac_split_tokens(raw_id))
+        {
+            if (candidate.norm.find(token) != std::string::npos) score += 8;
+            score += token_bonus(token);
+        }
+    };
+
+    if (!file.fileName.empty())
+    {
+        if (pac_name_equals_ci(candidate.name, file.fileName) ||
+            pac_name_equals_ci(candidate.stem, file.fileName))
+        {
+            score += 120;
+        }
+    }
+
+    score_id(file.id, 100);
+    score_id(file.idAlias, 95);
+
+    for (const BlockInfo& block : file.blocks)
+    {
+        if (block.id.empty()) continue;
+        if (pac_name_equals_ci(candidate.name, block.id) ||
+            pac_name_equals_ci(candidate.stem, block.id))
+        {
+            score += 90;
+        }
+        for (const std::string& token : pac_split_tokens(block.id))
+        {
+            if (candidate.norm.find(token) != std::string::npos) score += 6;
+            score += token_bonus(token);
+        }
+    }
+
+    // FDL1/FDL2 的文件名通常带 fdl1-/fdl2- 前缀，而 XML 的 ID 可能只是 FDL。
+    const std::string id_lower = pac_lower_ascii(file.id.empty() ? file.idAlias : file.id);
+    if (id_lower.rfind("fdl", 0) == 0)
+    {
+        if (candidate.norm.rfind("fdl", 0) == 0) score += 40;
+        std::size_t pos = 3;
+        while (pos < id_lower.size() && !std::isdigit(static_cast<unsigned char>(id_lower[pos]))) ++pos;
+        if (pos < id_lower.size())
+        {
+            const std::string needle = "fdl" + id_lower.substr(pos, 1);
+            if (candidate.norm.find(needle) != std::string::npos) score += 60;
+        }
+    }
+
+    return score;
+}
+
+bool pac_build_table_from_folder(const std::string& folder, bool rda_mode)
+{
+    namespace fs = std::filesystem;
+
+    std::string xmlPath;
+    try
+    {
+        fs::path dir = utf8_to_path(folder);
+        if (!fs::exists(dir) || !fs::is_directory(dir))
+        {
+            DEG_LOG(E, "PAC folder does not exist or is not a directory: %s", folder.c_str());
+            return false;
+        }
+        xmlPath = FindFirstXMLFile(folder);
+    }
+    catch (const fs::filesystem_error& e)
+    {
+        DEG_LOG(E, "Failed to inspect PAC folder: %s", e.what());
+        return false;
+    }
+
+    if (xmlPath.empty())
+    {
+        DEG_LOG(E, "No XML file found in the PAC folder.");
+        return false;
+    }
+
+    // 目录里所有普通文件都是候选镜像（XML 自身单独作为 type=2 条目）。
+    std::vector<FolderFileCandidate> candidates;
+    try
+    {
+        fs::path dir = utf8_to_path(folder);
+        for (const auto& entry : fs::directory_iterator(dir))
+        {
+            if (!entry.is_regular_file()) continue;
+            const std::string full = path_to_utf8(entry.path());
+            const std::string name = path_to_utf8(entry.path().filename());
+            if (full == xmlPath) continue;
+            FolderFileCandidate candidate;
+            candidate.name = name;
+            candidate.stem = pac_stem_of(name);
+            candidate.norm = pac_normalize_token(candidate.stem);
+            std::error_code ec;
+            candidate.size = static_cast<uint64_t>(fs::file_size(entry.path(), ec));
+            if (ec) candidate.size = 0;
+            candidates.push_back(std::move(candidate));
+        }
+    }
+    catch (const fs::filesystem_error& e)
+    {
+        DEG_LOG(E, "Failed to enumerate PAC folder: %s", e.what());
+        return false;
+    }
+
+    std::sort(candidates.begin(), candidates.end(),
+              [](const FolderFileCandidate& a, const FolderFileCandidate& b) {
+                  return pac_lower_ascii(a.name) < pac_lower_ascii(b.name);
+              });
+
+    // 尽量按 XML 产品名/Scheme 选取正确的 File 列表。没有 PAC 头时先用 XML
+    // 文件名（通常就是产品名）和 ProductList 对齐，再退回第一个 Product。
+    std::string product;
+    const std::string xml_file_name = path_to_utf8(utf8_to_path(xmlPath).filename());
+    const std::string xml_stem = pac_lower_ascii(pac_strip_product_prefix(pac_stem_of(xml_file_name)));
+    for (const std::string& name : g_app_state.pacXml.getProductNames())
+    {
+        if (pac_lower_ascii(pac_strip_product_prefix(name)) == xml_stem)
+        {
+            product = name;
+            break;
+        }
+    }
+    if (product.empty()) product = g_app_state.pacXml.getPrimaryProductName();
+    const std::vector<FileInfo> xml_files = g_app_state.pacXml.getFilesByProductOrPrimary(product);
+    if (xml_files.empty())
+    {
+        DEG_LOG(E, "No <File> entries found in the PAC XML.");
+        return false;
+    }
+
+    // 按 ID/IDAlias/Block/文件名做打分匹配。先只接受较强的证据（>=20），
+    // 避免 DFS 之类的短 token 抢占 system.img 这种明确文件；再对剩余条目
+    // 放宽到 >=1。没有足够证据的文件不猜测，宁可在下面告警后跳过。
+    std::vector<int> assignment(xml_files.size(), -1);
+    for (const int min_score : {20, 1})
+    {
+        for (std::size_t i = 0; i < xml_files.size(); ++i)
+        {
+            const FileInfo& file = xml_files[i];
+            if (file.flag == 0 || assignment[i] >= 0) continue;  // 纯操作项不需要文件
+
+            int best = -1;
+            int best_score = min_score - 1;
+            for (std::size_t j = 0; j < candidates.size(); ++j)
+            {
+                if (candidates[j].consumed) continue;
+                const int score = pac_folder_candidate_score(file, candidates[j]);
+                if (score > best_score)
+                {
+                    best_score = score;
+                    best = static_cast<int>(j);
+                }
+            }
+            if (best >= 0)
+            {
+                candidates[static_cast<std::size_t>(best)].consumed = true;
+                assignment[i] = best;
+            }
+        }
+    }
+
+    std::vector<sprd_file_t> entries;
+    entries.reserve(xml_files.size() + 1);
+    bool rda_has_address = false;
+
+    for (std::size_t i = 0; i < xml_files.size(); ++i)
+    {
+        const FileInfo& file = xml_files[i];
+        sprd_file_t entry{};
+        entry.struct_size = sizeof(sprd_file_t);
+        pac_set_u16_field(entry.id, MAX_U16_SN,
+                          file.id.empty() ? file.idAlias : file.id);
+
+        const bool is_fdl = file.type.find("FDL") != std::string::npos ||
+                            file.type.find("fdl") != std::string::npos ||
+                            !my_strnicmp(file.id.c_str(), "FDL", 3) ||
+                            (!file.idAlias.empty() && !my_strnicmp(file.idAlias.c_str(), "FDL", 3));
+
+        if (!file.blocks.empty())
+        {
+            entry.addr[0] = pac_parse_u32(file.blocks.front().base);
+            entry.addr_num = 1;
+        }
+
+        const int matched = assignment[i];
+        if (matched >= 0)
+        {
+            const FolderFileCandidate& candidate = candidates[static_cast<std::size_t>(matched)];
+            pac_set_u16_field(entry.name, MAX_U16_SN, candidate.name);
+            entry.size = static_cast<uint32_t>(candidate.size & 0xFFFFFFFFu);
+            entry.size_high = static_cast<uint32_t>(candidate.size >> 32);
+            entry.type = is_fdl ? 0x101u : 1u;
+            entry.flash_use = 1;
+            entry.omit_flag = 0;
+            if (rda_mode && !is_fdl && entry.addr[0] != 0) rda_has_address = true;
+        }
+        else
+        {
+            entry.type = 0;
+            entry.flash_use = 0;
+            entry.omit_flag = 1;
+            if (file.flag != 0)
+            {
+                DEG_LOG(W,
+                        "PAC folder: XML entry %s (%s) has no matching file in the folder; "
+                        "it will be skipped (operations requiring the PAC file table are unavailable).",
+                        file.id.empty() ? file.idAlias.c_str() : file.id.c_str(),
+                        file.type.c_str());
+            }
+        }
+        entries.push_back(entry);
+    }
+
+    if (rda_mode && !rda_has_address)
+    {
+        DEG_LOG(E, "PAC folder: no physical Base address found for RDA XML entries; "
+                   "cannot rebuild an RDA table from this folder.");
+        return false;
+    }
+
+    // XML 自身作为 type=2 条目保留，方便离线计划/诊断输出与原始 PAC 一致。
+    {
+        sprd_file_t entry{};
+        entry.struct_size = sizeof(sprd_file_t);
+        pac_set_u16_field(entry.name, MAX_U16_SN, xml_file_name);
+        std::error_code ec;
+        const uint64_t size = static_cast<uint64_t>(fs::file_size(utf8_to_path(xmlPath), ec));
+        if (!ec)
+        {
+            entry.size = static_cast<uint32_t>(size & 0xFFFFFFFFu);
+            entry.size_high = static_cast<uint32_t>(size >> 32);
+        }
+        entry.type = 2;
+        entry.flash_use = 2;
+        entries.push_back(entry);
+    }
+
+    // RDA Table PAC 没有 <Partitions>，可刷写“分区”由 XML 的物理 Base 决定；
+    // 没有被 XML 引用的文件无法确定 ID/地址，直接告警忽略，避免写错分区或地址 0。
+    for (const FolderFileCandidate& candidate : candidates)
+    {
+        if (candidate.consumed) continue;
+        DEG_LOG(W,
+                "PAC folder: file %s is not referenced by the XML; it has no PAC table ID/address "
+                "and is ignored.",
+                candidate.name.c_str());
+    }
+
+    PacFile pac;
+    pac.fileCount = static_cast<int>(entries.size());
+    pac.files = static_cast<sprd_file_t*>(std::calloc(entries.size(), sizeof(sprd_file_t)));
+    if (!pac.files)
+    {
+        DEG_LOG(E, "Failed to allocate PAC file table for folder.");
+        return false;
+    }
+    std::memcpy(pac.files, entries.data(), entries.size() * sizeof(sprd_file_t));
+
+    std::memset(&pac.head, 0, sizeof(pac.head));
+    pac_set_u16_field(pac.head.pac_version, 24, "FOLDER");
+    pac_set_u16_field(pac.head.fw_name, MAX_U16_SN, product);
+    pac_set_u16_field(pac.head.fw_alias, 100, product);
+    pac.head.file_count = static_cast<uint32_t>(pac.fileCount);
+    pac.head.dir_offset = sizeof(sprd_head_t);
+
+    g_app_state.pacFile = std::move(pac);
+    DEG_LOG(I, "PAC folder: rebuilt %d entries from XML (%zu <File> entries) in %s",
+            g_app_state.pacFile.fileCount, xml_files.size(), folder.c_str());
+    return true;
+}
+}  // namespace
+
+static bool pac_parse_loaded(const char* folder, bool from_folder);
+
 bool pac_extract(const char* fn, const char* folder)
 {
-    // 每次解包都重新判定 PAC 类型，避免上一次 RDA PAC 的标记残留到普通 PAC。
+    // 每次加载都重新判定 PAC 类型，避免上一次 RDA PAC 的标记残留到普通 PAC。
     g_app_state.flash.isPacRdaTable = false;
+    g_app_state.flash.isPacFromFolder = false;
     g_app_state.flash.pacFilePath = (fn != nullptr) ? fn : "";
 #ifndef _WIN32
     if (mkdir(folder, 0755) != 0 && errno != EEXIST) return false;
@@ -352,6 +828,33 @@ bool pac_extract(const char* fn, const char* folder)
         return false;
     }
     unpac.list(nullptr);
+
+    return pac_parse_loaded(folder, false);
+}
+
+bool pac_load_folder(const char* folder)
+{
+    // 已解包目录：不创建目录、不解包，只解析现有 XML/镜像。
+    g_app_state.flash.isPacRdaTable = false;
+    g_app_state.flash.isPacFromFolder = true;
+    g_app_state.flash.pacFilePath.clear();
+    g_app_state.flash.pac_folder = (folder != nullptr) ? folder : "";
+
+    if (!folder || !*folder)
+    {
+        DEG_LOG(E, "No PAC folder specified.");
+        return false;
+    }
+    return pac_parse_loaded(folder, true);
+}
+
+static bool pac_parse_loaded(const char* folder, bool from_folder)
+{
+    if (io)
+    {
+        io->part_count_pac = 0;
+    }
+
     std::string xmlPath = FindFirstXMLFile(folder);
     if (xmlPath.empty())
     {
@@ -393,8 +896,44 @@ bool pac_extract(const char* fn, const char* folder)
     }
     content = file2.read_all_chunked();
     std::string partxml = ExtractPartitionsWithTags(content);
+
+    if (from_folder)
+    {
+        // 目录没有 PAC 文件表：用 XML + 目录里的镜像重建一份表。
+        // 没有 <Partitions> 的 XML 属于 RDA Table PAC（由物理 Base 定位）。
+        if (!pac_build_table_from_folder(folder, partxml.empty()))
+        {
+            if (isHelperInit)
+            {
+                gui_idle_call_wait_drag([]()
+                {
+                    showErrorDialog(
+                        GTK_WINDOW(helper.getWidget("main_window")), _("Error"),
+                        _("Failed to load PAC folder: no usable XML/file information."));
+                }, GTK_WINDOW(helper.getWidget("main_window")));
+            }
+            return false;
+        }
+        unpac.list(nullptr);
+    }
+
     if (partxml.empty())
     {
+        if (from_folder)
+        {
+            // 已解包目录没有 PAC 表里的 NV 物理地址可用于二次判断；
+            // 没有 <Partitions> 即按 RDA Table PAC 处理（与解包流程一致）。
+            g_app_state.flash.isPacRdaTable = true;
+            if (isHelperInit)
+            {
+                showErrorDialogSyncInThread(
+                    GTK_WINDOW(helper.getWidget("main_window")), _("Error"),
+                    _("RDA Table PAC detected, please operate in CLI mode (via '--no-gui' first parameter)."));
+                return false;
+            }
+            DEG_LOG(W, "RDA table PAC folder detected (no <Partitions> in XML).");
+            return true;
+        }
         for (int k = 0; k < unpac.fileCount; ++k)
         {
             const sprd_file_t& f = unpac.files[k];
@@ -1210,64 +1749,74 @@ void pac_print_offline_plan()
         DEG_LOG(W, "RDA table PAC detected (no <Partitions> in XML).");
     }
 
-    // ---- 自检：pac_size / 表项越界 / 重叠 / 配置项位置 ----
-    uint64_t real_size = 0;
+    if (g_app_state.flash.isPacFromFolder)
     {
-        EnhancedFile f = oxfopen_enhanced(g_app_state.flash.pacFilePath.c_str(), "rb");
-        if (f)
-        {
-            if (f.seeko(0, SEEK_END) == 0) real_size = f.tello();
-            f.close();
-        }
+        DEG_LOG(W, "---- integrity ----");
+        DEG_LOG(W, "PAC integrity self-check skipped: loaded from an unpacked folder "
+                   "(no PAC header/offsets available).");
     }
-    // V2 头里总大小是 hi/lo 两个 DWORD（偏移 44/48）；V1 只有偏移 48 的 32 位值。
-    uint64_t head_size64 = pac.head.pac_size;
+    else
     {
-        EnhancedFile hf = oxfopen_enhanced(g_app_state.flash.pacFilePath.c_str(), "rb");
-        uint8_t hdr[52] = {0};
-        if (hf && hf.read(hdr, 1, sizeof(hdr)) == sizeof(hdr))
+        // ---- 自检：pac_size / 表项越界 / 重叠 / 配置项位置 ----
+        uint64_t real_size = 0;
         {
-            uint32_t hi = 0;
-            uint32_t lo = 0;
-            std::memcpy(&hi, hdr + 44, sizeof(hi));
-            std::memcpy(&lo, hdr + 48, sizeof(lo));
-            head_size64 = (static_cast<uint64_t>(hi) << 32) | lo;
-            hf.close();
+            EnhancedFile f = oxfopen_enhanced(g_app_state.flash.pacFilePath.c_str(), "rb");
+            if (f)
+            {
+                if (f.seeko(0, SEEK_END) == 0) real_size = f.tello();
+                f.close();
+            }
         }
-    }
-    DEG_LOG(I, "---- integrity ----");
-    DEG_LOG(I, "pac_size: header=0x%llx real=0x%llx %s",
-            static_cast<unsigned long long>(head_size64),
-            static_cast<unsigned long long>(real_size),
-            (real_size && head_size64 != real_size) ? "MISMATCH" : "ok");
+        // V2 头里总大小是 hi/lo 两个 DWORD（偏移 44/48）；V1 只有偏移 48 的 32 位值。
+        uint64_t head_size64 = pac.head.pac_size;
+        {
+            EnhancedFile hf = oxfopen_enhanced(g_app_state.flash.pacFilePath.c_str(), "rb");
+            uint8_t hdr[52] = {0};
+            if (hf && hf.read(hdr, 1, sizeof(hdr)) == sizeof(hdr))
+            {
+                uint32_t hi = 0;
+                uint32_t lo = 0;
+                std::memcpy(&hi, hdr + 44, sizeof(hi));
+                std::memcpy(&lo, hdr + 48, sizeof(lo));
+                head_size64 = (static_cast<uint64_t>(hi) << 32) | lo;
+                hf.close();
+            }
+        }
+        DEG_LOG(I, "---- integrity ----");
+        DEG_LOG(I, "pac_size: header=0x%llx real=0x%llx %s",
+                static_cast<unsigned long long>(head_size64),
+                static_cast<unsigned long long>(real_size),
+                (real_size && head_size64 != real_size) ? "MISMATCH" : "ok");
 
-    int n_bad_range = 0;
-    int n_overlap = 0;
-    uint64_t prev_end = 0;
-    for (int i = 0; i < pac.fileCount; ++i)
-    {
-        const sprd_file_t& f = pac.files[i];
-        const uint64_t size = (static_cast<uint64_t>(f.size_high) << 32) | f.size;
-        const uint64_t offset = (static_cast<uint64_t>(f.pac_offset_high) << 32) | f.pac_offset;
-        if (size == 0) continue;
-        if (real_size && offset + size > real_size)
+        int n_bad_range = 0;
+        int n_overlap = 0;
+        uint64_t prev_end = 0;
+        for (int i = 0; i < pac.fileCount; ++i)
         {
-            ++n_bad_range;
-            DEG_LOG(W, "entry #%d out of range: off=0x%llx size=0x%llx (file=0x%llx)",
-                    i, static_cast<unsigned long long>(offset),
-                    static_cast<unsigned long long>(size),
-                    static_cast<unsigned long long>(real_size));
+            const sprd_file_t& f = pac.files[i];
+            const uint64_t size = (static_cast<uint64_t>(f.size_high) << 32) | f.size;
+            const uint64_t offset = (static_cast<uint64_t>(f.pac_offset_high) << 32) | f.pac_offset;
+            if (size == 0) continue;
+            if (real_size && offset + size > real_size)
+            {
+                ++n_bad_range;
+                DEG_LOG(W, "entry #%d out of range: off=0x%llx size=0x%llx (file=0x%llx)",
+                        i, static_cast<unsigned long long>(offset),
+                        static_cast<unsigned long long>(size),
+                        static_cast<unsigned long long>(real_size));
+            }
+            if (offset < prev_end)
+            {
+                ++n_overlap;
+                DEG_LOG(W, "entry #%d overlaps previous data: off=0x%llx < prev_end=0x%llx",
+                        i, static_cast<unsigned long long>(offset),
+                        static_cast<unsigned long long>(prev_end));
+            }
+            if (offset + size > prev_end) prev_end = offset + size;
         }
-        if (offset < prev_end)
-        {
-            ++n_overlap;
-            DEG_LOG(W, "entry #%d overlaps previous data: off=0x%llx < prev_end=0x%llx",
-                    i, static_cast<unsigned long long>(offset),
-                    static_cast<unsigned long long>(prev_end));
-        }
-        if (offset + size > prev_end) prev_end = offset + size;
+        DEG_LOG(I, "range_errors=%d overlaps=%d", n_bad_range, n_overlap);
+
     }
-    DEG_LOG(I, "range_errors=%d overlaps=%d", n_bad_range, n_overlap);
 
     // ---- PAC 文件表 ----
     DEG_LOG(I, "---- PAC file table ----");
