@@ -1,3 +1,9 @@
+sfd-tool (3.6.7-1-ltv) unstable; urgency=medium
+
+  * 新增从文件夹加载PAC的功能(GUI/CLI)
+
+ -- RyanCrepa <Ryan110413@outlook.com>  Sat, 12 Dec 2026 18:55:01 +0800
+
 sfd-tool (3.6.6-1-ltv) unstable; urgency=medium
 
   * 修复了一些已知问题

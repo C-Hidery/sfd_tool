@@ -29,6 +29,9 @@ struct FileInfo {
     int checkFlag = 0;
     std::string description;
     std::vector<BlockInfo> blocks;
+    // 部分厂商扩展会在 <File> 里直接写出文件名；标准 PAC XML 通常没有，
+    // 加载已解包目录时会优先使用它，再用 ID/Block 等线索匹配磁盘文件。
+    std::string fileName;
 };
 
 struct SchemeInfo {
@@ -144,6 +147,23 @@ public:
         return {};
     }
 
+    // 第一个 Product 的名字；XML 没有 ProductList 时退回第一个 Scheme 名。
+    // 已解包目录没有 PAC 头的 fw_name，可用它恢复产品名以选中正确 Scheme。
+    std::string getPrimaryProductName() const {
+        if (!m_products.empty()) return m_products.front().name;
+        if (!m_schemeOrder.empty()) return m_schemeOrder.front();
+        return "";
+    }
+
+    // 按产品名取 File 列表；产品名为空或不存在时退回 getPrimaryFiles()。
+    std::vector<FileInfo> getFilesByProductOrPrimary(const std::string& productName) const {
+        if (!productName.empty()) {
+            std::vector<FileInfo> files = getFilesByProduct(productName);
+            if (!files.empty()) return files;
+        }
+        return getPrimaryFiles();
+    }
+
     FileInfo getFileInfoByOperation(const std::string& opName) const {
         for (const auto& pair : m_schemeMap) {
             for (const auto& file : pair.second.files) {
@@ -218,6 +238,8 @@ private:
                     file.flag        = xmlutil::childInt(fNode, "Flag", 0);
                     file.checkFlag   = xmlutil::childInt(fNode, "CheckFlag", 0);
                     file.description = xmlutil::childText(fNode, "Description");
+                    file.fileName    = xmlutil::childText(fNode, "FileName");
+                    if (file.fileName.empty()) file.fileName = xmlutil::childText(fNode, "FilePath");
 
                     for (xmlNodePtr bNode : xmlutil::children(fNode, "Block")) {
                         BlockInfo block;

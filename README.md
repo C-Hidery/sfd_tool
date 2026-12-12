@@ -127,6 +127,7 @@ Of course, you can execute your own FDL file before flashing PAC.
 Notice:
 
  - region/OCDT selection (e.g. OPPO/Realme PAC) not supported
+ - Unpacked PAC: enable "Load from a folder" in the GUI and pick the directory; in CLI use `pac <folder>`.
 
 ## WARNING - DISABLE VERITY & AVB
 
