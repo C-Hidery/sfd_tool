@@ -9,7 +9,7 @@
 %global _lto_cflags %{nil}
 
 Name:           sfd-tool
-Version:        3.6.6
+Version:        3.6.7
 Release:        1%{?dist}
 Summary:        Spreadtrum Firmware Dumper Tool
 
@@ -65,6 +65,9 @@ DESTDIR="%{buildroot}" cmake --install build_cmake --prefix "%{_prefix}"
 %doc %{_datadir}/doc/%{name}/*
 
 %changelog
+* Sat Dec 12 2026 RyanCrepa <Ryan110413@outlook.com> - 3.6.7-1-ltv
+- 新增从文件夹加载PAC的功能(GUI/CLI)
+
 * Sun Dec 06 2026 RyanCrepa <Ryan110413@outlook.com> - 3.6.6-1-ltv
 - 修复了一些已知问题
 
