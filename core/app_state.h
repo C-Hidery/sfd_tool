@@ -38,11 +38,14 @@ struct FlashState {
     bool isPacWriteProdnv = false;     // PAC 页勾选：写 ProdNV（会覆盖 IMEI/SN 等产测数据）
     std::string phasecheckIniPath;     // 用户显式选择的 PhaseCheck.ini（为空=未指定）
     std::string pacFilePath;           // 当前 PAC 文件路径（APR 时间戳等使用）
-    std::string pac_folder;  // PAC 刷机时解压的临时文件夹路径
+    std::string pac_folder;  // PAC 刷机时解压的临时文件夹路径，或已解包 PAC 目录
     std::string pac_xmlPath; // PAC 刷机时解析出的 XML 路径，供后续分区信息查询使用
     std::vector<std::string> selected_pacptable; // PAC 刷机时用户选择的分区表（仅包含分区名）
     bool isToolMode = false; // 是否处于 Tool 模式（影响日志输出、错误处理、用户交互等）
     bool isPacRdaTable = false; // PAC是否使用 RDA 分区表（影响分区选择和写入策略）
+    // 当前 PAC 是否直接来自已解包目录（没有原始 PAC 文件表/头部）。
+    // 此模式下依赖 PAC 文件本身的功能（如 APR 时间戳、完整性自检）会告警后跳过。
+    bool isPacFromFolder = false;
 };
 
 // 与具体传输实现相关的状态（平台/IO 细节），暂时仍放在这里，后续可进一步下沉到传输层

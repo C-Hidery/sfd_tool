@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "pac_extract.h"
+#include "common.h"
 
 namespace
 {
@@ -376,4 +377,88 @@ TEST_CASE("PacXMLParser: reads the product-level <APR> flag")
     CHECK(xml.getProductApr("demo") == 1);
     CHECK(xml.getProductApr("other") == 0);
     CHECK(xml.getProductApr("missing") == 0);
+}
+
+// ---------------------------------------------------------------------------
+// 已解包目录：没有 PAC 文件表时，用 XML + 目录文件名重建。
+// ---------------------------------------------------------------------------
+#include <filesystem>
+
+extern AppState g_app_state;
+extern spdio_t*& io;
+
+namespace
+{
+std::string write_file(const std::filesystem::path& path, const std::string& data)
+{
+    std::ofstream out(path, std::ios::binary | std::ios::trunc);
+    REQUIRE(out.good());
+    out.write(data.data(), static_cast<std::streamsize>(data.size()));
+    out.close();
+    return path.string();
+}
+}  // namespace
+
+TEST_CASE("pac_load_folder: rebuilds PAC table from XML and folder files")
+{
+    namespace fs = std::filesystem;
+    const fs::path dir = fs::temp_directory_path() / "sfd_tool_test_pac_folder";
+    std::error_code ec;
+    fs::remove_all(dir, ec);
+    fs::create_directories(dir);
+
+    const std::string xml =
+        "<BMAConfig><ProductList><Product name=\"demo\">"
+        "<SchemeName>S</SchemeName></Product></ProductList>"
+        "<SchemeList><Scheme name=\"S\">"
+        "<File><ID>FDL</ID><IDAlias>FDL1</IDAlias><Type>FDL</Type>"
+        "<Block><Base>0x5000</Base></Block><Flag>1</Flag><CheckFlag>1</CheckFlag></File>"
+        "<File><ID>BOOT</ID><IDAlias>BOOT</IDAlias><Type>CODE2</Type>"
+        "<Block id=\"boot\"><Base>0x0</Base></Block><Flag>1</Flag><CheckFlag>0</CheckFlag></File>"
+        "<File><ID>Logo</ID><IDAlias>Logo</IDAlias><Type>CODE2</Type>"
+        "<Block id=\"logo\"><Base>0x0</Base></Block><Flag>1</Flag><CheckFlag>0</CheckFlag></File>"
+        "</Scheme></SchemeList>"
+        "<Partitions><Partition id=\"boot\" size=\"35\"/>"
+        "<Partition id=\"logo\" size=\"1\"/></Partitions></BMAConfig>";
+    write_file(dir / "demo.xml", xml);
+    write_file(dir / "fdl1.bin", std::string(16, 'f'));
+    write_file(dir / "boot.img", std::string(32, 'b'));
+    write_file(dir / "logo.bmp", std::string(8, 'l'));
+
+    spdio_t fake{};
+    io = &fake;
+
+    REQUIRE(pac_load_folder(dir.string().c_str()));
+    CHECK(g_app_state.flash.isPacFromFolder);
+    CHECK(g_app_state.flash.pacFilePath.empty());
+
+    auto find_entry = [](const std::string& id) -> const sprd_file_t* {
+        for (int i = 0; i < g_app_state.pacFile.fileCount; ++i)
+        {
+            const sprd_file_t* f = &g_app_state.pacFile.files[i];
+            if (PacFile::u16_to_u8(f->id, MAX_U16_SN) == id) return f;
+        }
+        return nullptr;
+    };
+
+    const sprd_file_t* fdl = find_entry("FDL");
+    REQUIRE(fdl != nullptr);
+    CHECK(PacFile::u16_to_u8(fdl->name, MAX_U16_SN) == "fdl1.bin");
+    CHECK(fdl->type == 0x101);
+    CHECK(fdl->addr[0] == 0x5000);
+
+    const sprd_file_t* boot = find_entry("BOOT");
+    REQUIRE(boot != nullptr);
+    CHECK(PacFile::u16_to_u8(boot->name, MAX_U16_SN) == "boot.img");
+    CHECK(boot->size == 32);
+
+    const sprd_file_t* logo = find_entry("Logo");
+    REQUIRE(logo != nullptr);
+    CHECK(PacFile::u16_to_u8(logo->name, MAX_U16_SN) == "logo.bmp");
+    CHECK(logo->size == 8);
+
+    delete[] fake.pacptable;
+    fake.pacptable = nullptr;
+    io = nullptr;
+    fs::remove_all(dir, ec);
 }

@@ -40,6 +40,11 @@ void show_package_partition_check_dialog(
 
 bool pac_extract(const char* fn, const char* folder);
 
+// 加载一个已经解包的 PAC 目录：不做解包，直接用目录里的 XML 和镜像
+// 重建刷写所需的信息（文件表尽可能由 PacXMLParser 推导）。
+// 目录没有 <Partitions> 时按 XML 的物理 Base 判定为 RDA Table PAC。
+bool pac_load_folder(const char* folder);
+
 // 离线计划：不连接设备，打印 PAC 头 / 文件表 / XML 顺序计划 / 摘要。
 // 用于 tool mode 下对比两个 PAC（例如原包与重打包包）的差异。
 void pac_print_offline_plan();
