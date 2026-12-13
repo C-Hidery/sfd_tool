@@ -2465,17 +2465,39 @@ int main_console(int argc, char** argv)
             pac_part_select_t* select_table = nullptr;
             if (!isToolMode && i_is)
             {
-                if (!g_app_state.flash.isPacRdaTable && io->part_count > 0)
+                if (!g_app_state.flash.isPacRdaTable && io->part_count_pac > 0)
                 {
+                    if (Da_Info.bSupportRawData <= 0)
+                    {
+                        DEG_LOG(W, "Non-RDA PAC may need rawdata mode for stability, enable it(Y/n)?");
+                        std::string input;
+                        std::getline(std::cin, input);
+                        if (input == "Y" || input == "y")
+                        {
+                            DEG_LOG(I, "Enter rawdata level {1,2}:");
+                            std::string level_input;
+                            std::getline(std::cin, level_input);
+                            int level = std::stoi(level_input);
+                            if (level < 1 || level > 2)
+                            {
+                                DEG_LOG(W, "Invalid rawdata level, skipping.");
+                            }
+                            else
+                            {
+                                Da_Info.bSupportRawData = level;
+                                DEG_LOG(I, "Rawdata mode enabled at level %d.", level);
+                            }
+                        }
+                    }
                     select_table = NEWN pac_part_select_t[128];
                     if (!select_table)
                     {
                         ERR_EXIT("Memory allocation failed for partition selection table.");
                     }
-                    for (int k = 0; k < io->part_count; k++)
+                    for (int k = 0; k < io->part_count_pac; k++)
                     {
                         snprintf(select_table[k].name, sizeof(select_table[k].name), "%s",
-                                 (*(io->ptable + k)).name);
+                                 (*(io->pacptable + k)).name);
                         select_table[k].Selected = true;
                     }
                     signal(SIGINT, SIG_DFL);
@@ -2483,7 +2505,7 @@ int main_console(int argc, char** argv)
                     showCanceled = false;
                     while (true)
                     {
-                        for (int k = 0; k < io->part_count; k++)
+                        for (int k = 0; k < io->part_count_pac; k++)
                         {
                             DEG_LOG(I, "%s, toggle=%s", select_table[k].name,
                                     select_table[k].Selected ? "yes" : "no");
@@ -2500,7 +2522,7 @@ int main_console(int argc, char** argv)
                             break;
                         }
                         bool found = false;
-                        for (int k = 0; k < io->part_count; k++)
+                        for (int k = 0; k < io->part_count_pac; k++)
                         {
                             if (name == select_table[k].name)
                             {
@@ -2515,7 +2537,7 @@ int main_console(int argc, char** argv)
                         }
                     }
                     g_app_state.flash.selected_pacptable.clear();
-                    for (int l = 0; l < io->part_count; l++)
+                    for (int l = 0; l < io->part_count_pac; l++)
                     {
                         if (select_table[l].Selected)
                         {

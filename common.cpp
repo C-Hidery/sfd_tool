@@ -2085,24 +2085,60 @@ void load_partition(spdio_t* io, const char* name,
     fi.seek(0, SEEK_SET);
     DEG_LOG(I, "File Size : 0x%llx", (long long)len);
 
+    if (io->ptable)
+    {
+        for (int i = 0; i < io->part_count; i++)
+        {
+            if (strcmp(io->ptable[i].name, name) != 0) continue;
+            long long psize = io->ptable[i].size;
+            DEG_LOG(I, "Partition %s size: 0x%llx", name, (unsigned long long)psize);
+            if (psize > 0 && (unsigned long long)psize < len)
+            {
+                DEG_LOG(W, "Image size 0x%llx exceeds partition size 0x%llx, the device may reject the tail.",
+                        (unsigned long long)len, (unsigned long long)psize);
+            }
+            break;
+        }
+    }
+
     mode64 = len >> 32;
     select_partition(io, name, len, mode64, BSL_CMD_START_DATA);
     if (send_and_check(io)) { return; }
     if (isCancel) { return; }
     unsigned long long time_start = GetTickCount64();
-#if !USE_LIBUSB
     if (Da_Info.bSupportRawData)
     {
+        if (!Da_Info.dwFlushSize)
+        {
+            DEG_LOG(W, "Raw data mode reported without a flush size, falling back to framed transfer.");
+            Da_Info.bSupportRawData = 0;
+            goto fallback_load;
+        }
         if (Da_Info.bSupportRawData > 1)
         {
             encode_msg_nocpy(io, BSL_CMD_MIDST_RAW_START2, 0);
             if (send_and_check(io))
             {
+                DEG_LOG(W, "Raw data mode (level 2) failed to start, falling back to framed transfer.");
                 Da_Info.bSupportRawData = 0;
                 goto fallback_load;
             }
         }
-        step = Da_Info.dwFlushSize << 10;
+        unsigned flush_kb = Da_Info.dwFlushSize;
+        // Never silently change the advertised block size: some FDL2 raw engines
+        // desync when the host streams a different flush size than they report.
+        if (flush_kb > 8192)
+        {
+            DEG_LOG(W, "Raw data flush size %u KB is unreasonable, falling back to framed transfer.", flush_kb);
+            Da_Info.bSupportRawData = 0;
+            goto fallback_load;
+        }
+        step = flush_kb << 10;
+        // The default 3s BSL timeout is too tight for multi-MB raw bulk
+        // transfers when the device stalls on flash (eMMC GC).
+        int raw_timeout = io->timeout < 30000 ? 30000 : io->timeout;
+        DEG_LOG(OP, "Raw data mode: level %u, %u KB per block, raw timeout %d ms",
+                (unsigned)Da_Info.bSupportRawData, flush_kb, raw_timeout);
         uint8_t* rawbuf = NEWN uint8_t[step + 1];
         if (!rawbuf) ERR_EXIT("malloc failed\n");
 
@@ -2124,6 +2160,7 @@ void load_partition(spdio_t* io, const char* name,
                 encode_msg_nocpy(io, BSL_CMD_MIDST_RAW_START, 12);
                 if (send_and_check(io))
                 {
+                    DEG_LOG(E, "raw data start rejected at offset 0x%llx", (unsigned long long)offset);
                     if (offset) break;
                     else
                     {
@@ -2134,42 +2171,36 @@ void load_partition(spdio_t* io, const char* name,
                     }
                 }
             }
-            // �޸�������������⣬ȷ�� n ������ rawbuf ��ʵ�ʷ����С
-            if (n > step + 1)
-            {
-                // ���� n �����ֵ����ֹ���
-                n = step + 1;
-            }
             if (fi.read(rawbuf, 1, n) != n) ERR_EXIT("fread(load) failed\n");
-#if USE_LIBUSB
-    int err = libusb_bulk_transfer(io->dev_handle, io->endp_out, rawbuf, n, &ret, io->timeout);
-    //libusb will fail with rawbuf
-    if (err < 0) ERR_EXIT("usb_send failed : %s\n", libusb_error_name(err));
-#else
-    ret = call_Write(io->handle, rawbuf, n);
-#endif
-    if (io->verbose >= 1) DEG_LOG(OP, "send (%d)", n);
-    if (ret != (int)n)
-        ERR_EXIT("usb_send failed (%d / %d)\n", ret, n);
-    if (is_simg) ret = recv_msg_timeout(io, 100000);
-    else ret = recv_msg_timeout(io, 15000);
-    if (!ret)
-    {
-        if (n == n64) ERR_EXIT("signature verification of \"%s\" failed or timeout reached\n", name);
-        else ERR_EXIT("timeout reached\n");
+            int sent = usb_transport_send(spdio_get_transport(io), rawbuf, n, raw_timeout);
+            if (io->verbose >= 1) DEG_LOG(OP, "send raw (%d)", n);
+            if (sent != (int)n)
+            {
+                DEG_LOG(E, "raw data send failed (%d / %d)", sent, n);
+                delete[](rawbuf);
+                ERR_EXIT("raw data send failed at offset 0x%llx\n", (unsigned long long)offset);
+            }
+            if (is_simg) ret = recv_msg_timeout(io, 100000);
+            else ret = recv_msg_timeout(io, 15000);
+            if (!ret)
+            {
+                if (n == n64) ERR_EXIT("signature verification of \"%s\" failed or timeout reached\n", name);
+                else ERR_EXIT("timeout reached\n");
+            }
+            if ((ret = recv_type(io)) != BSL_REP_ACK)
+            {
+                const char* rname = get_bsl_enum_name(ret);
+                DEG_LOG(E, "raw data rejected at offset 0x%llx (%s : 0x%04x)", (unsigned long long)offset, rname, ret);
+                break;
+            }
+            print_progress_bar(io, offset + n, len, time_start);
+        }
+        delete[](rawbuf);
+        if (offset < len)
+            ERR_EXIT("raw data write incomplete at offset 0x%llx\n", (unsigned long long)offset);
     }
-    if ((ret = recv_type(io)) != BSL_REP_ACK)
+    else
     {
-        const char* name = get_bsl_enum_name(ret);
-        DEG_LOG(E, "unexpected response (%s : 0x%04x)", name, ret);
-        break;
-    }
-    print_progress_bar(io, offset + n, len, time_start);
-		}
-    delete[](rawbuf);
-	}
-	else {
-#endif
 fallback_load:
     for (offset = 0; (n64 = len - offset); offset += n)
     {
@@ -2194,9 +2225,7 @@ fallback_load:
         }
         print_progress_bar(io, offset + n, len, time_start);
     }
-#if !USE_LIBUSB
-	}
-#endif
+    } // end of framed fallback
     encode_msg_nocpy(io, BSL_CMD_END_DATA, 0);
     if (!send_and_check(io))
     {
