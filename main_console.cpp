@@ -2467,6 +2467,28 @@ int main_console(int argc, char** argv)
             {
                 if (!g_app_state.flash.isPacRdaTable && io->part_count > 0)
                 {
+                    if (Da_Info.bSupportRawData <= 0)
+                    {
+                        DEG_LOG(W, "Non-RDA PAC may need rawdata mode for stability, enable it(Y/n)?");
+                        std::string input;
+                        std::getline(std::cin, input);
+                        if (input == "Y" || input == "y")
+                        {
+                            DEG_LOG(I, "Enter rawdata level {1,2}:");
+                            std::string level_input;
+                            std::getline(std::cin, level_input);
+                            int level = std::stoi(level_input);
+                            if (level < 1 || level > 2)
+                            {
+                                DEG_LOG(W, "Invalid rawdata level, skipping.");
+                            }
+                            else
+                            {
+                                Da_Info.bSupportRawData = level;
+                                DEG_LOG(I, "Rawdata mode enabled at level %d.", level);
+                            }
+                        }
+                    }
                     select_table = NEWN pac_part_select_t[128];
                     if (!select_table)
                     {

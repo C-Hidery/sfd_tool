@@ -2468,6 +2468,28 @@ bool pac_flash(const char* folder)
                 return;
             }
         }
+        if (Da_Info.bSupportRawData <= 0 && isHelperInit)
+        {
+            bool ip = false;
+            ip = showConfirmDialogSyncInThread(GTK_WINDOW(helper.getWidget("main_window")),
+                _("Confirm"),
+                _("Non-RDA PAC may need rawdata mode for stability, enable it?"));
+            if (ip)
+            {
+                std::string value = showInputDialogSyncInThread(
+                    GTK_WINDOW(helper.getWidget("main_window")),
+                    _("Input"),
+                    _("Enter rawdata level {1,2}:"));
+                if (value == "1" || value == "2") Da_Info.bSupportRawData = static_cast<uint8_t>(std::stoi(value));
+                else
+                {
+                    showErrorDialogSyncInThread(
+                        GTK_WINDOW(helper.getWidget("main_window")),
+                        _("Error"),
+                        _("Invalid rawdata level, skipping."));
+                }
+            }
+        }
         if (isHelperInit)
         {
             if (!showConfirmDialogSyncInThread(GTK_WINDOW(helper.getWidget("main_window")),
