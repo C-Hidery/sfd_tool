@@ -2465,7 +2465,7 @@ int main_console(int argc, char** argv)
             pac_part_select_t* select_table = nullptr;
             if (!isToolMode && i_is)
             {
-                if (!g_app_state.flash.isPacRdaTable && io->part_count > 0)
+                if (!g_app_state.flash.isPacRdaTable && io->part_count_pac > 0)
                 {
                     if (Da_Info.bSupportRawData <= 0)
                     {
@@ -2494,10 +2494,10 @@ int main_console(int argc, char** argv)
                     {
                         ERR_EXIT("Memory allocation failed for partition selection table.");
                     }
-                    for (int k = 0; k < io->part_count; k++)
+                    for (int k = 0; k < io->part_count_pac; k++)
                     {
                         snprintf(select_table[k].name, sizeof(select_table[k].name), "%s",
-                                 (*(io->ptable + k)).name);
+                                 (*(io->pacptable + k)).name);
                         select_table[k].Selected = true;
                     }
                     signal(SIGINT, SIG_DFL);
@@ -2505,7 +2505,7 @@ int main_console(int argc, char** argv)
                     showCanceled = false;
                     while (true)
                     {
-                        for (int k = 0; k < io->part_count; k++)
+                        for (int k = 0; k < io->part_count_pac; k++)
                         {
                             DEG_LOG(I, "%s, toggle=%s", select_table[k].name,
                                     select_table[k].Selected ? "yes" : "no");
@@ -2522,7 +2522,7 @@ int main_console(int argc, char** argv)
                             break;
                         }
                         bool found = false;
-                        for (int k = 0; k < io->part_count; k++)
+                        for (int k = 0; k < io->part_count_pac; k++)
                         {
                             if (name == select_table[k].name)
                             {
@@ -2537,7 +2537,7 @@ int main_console(int argc, char** argv)
                         }
                     }
                     g_app_state.flash.selected_pacptable.clear();
-                    for (int l = 0; l < io->part_count; l++)
+                    for (int l = 0; l < io->part_count_pac; l++)
                     {
                         if (select_table[l].Selected)
                         {
