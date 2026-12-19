@@ -927,58 +927,41 @@ static bool pac_parse_loaded(const char* folder, bool from_folder)
         unpac.list(nullptr);
     }
 
-    if (partxml.empty())
+    // 与 RD 一致：RDA/地址模式不是看“有没有 <Partitions>”，而是按每个 <File Type> 判断
+    // （BMFileType.ini：CODE/NV/NV_NAND/BOOT_LOADER/EraseFlash/MiscDataCode 用 <Base> 地址，
+    //  *2/NV_COMM 用 <Block id>）。只要 XML 里存在地址型条目，就按地址模式处理（继续只给 CLI）。
+    bool has_address_mode = false;
     {
+        const std::vector<FileInfo> xml_files = pac_plan::xml_exec_order(unpac, g_app_state.pacXml);
+        for (const FileInfo& f : xml_files)
+        {
+            if (pac_plan::pac_op_mode_of(f.type) == pac_plan::PacOpMode::Address)
+            {
+                has_address_mode = true;
+                break;
+            }
+        }
+    }
+
+    if (partxml.empty() || has_address_mode)
+    {
+        g_app_state.flash.isPacRdaTable = true;
+        if (isHelperInit)
+        {
+            showErrorDialogSyncInThread(
+                GTK_WINDOW(helper.getWidget("main_window")), _("Error"),
+                _("RDA Table PAC detected, please operate in CLI mode (via '--no-gui' first parameter)."));
+            return false;
+        }
         if (from_folder)
         {
-            // 已解包目录没有 PAC 表里的 NV 物理地址可用于二次判断；
-            // 没有 <Partitions> 即按 RDA Table PAC 处理（与解包流程一致）。
-            g_app_state.flash.isPacRdaTable = true;
-            if (isHelperInit)
-            {
-                showErrorDialogSyncInThread(
-                    GTK_WINDOW(helper.getWidget("main_window")), _("Error"),
-                    _("RDA Table PAC detected, please operate in CLI mode (via '--no-gui' first parameter)."));
-                return false;
-            }
-            DEG_LOG(W, "RDA table PAC folder detected (no <Partitions> in XML).");
-            return true;
+            DEG_LOG(W, "RDA table PAC folder detected (address-mode entries or no <Partitions> in XML).");
         }
-        for (int k = 0; k < unpac.fileCount; ++k)
+        else
         {
-            const sprd_file_t& f = unpac.files[k];
-            if (strcmp(unpac.u16_to_u8(f.id, MAX_U16_SN).c_str(), "NV") == 0)
-            {
-                if (f.addr[0] != 0)
-                {
-                    // RDA Table PAC!!!
-                    if (isHelperInit)
-                    {
-                        showErrorDialogSyncInThread(
-                            GTK_WINDOW(helper.getWidget("main_window")), _("Error"),
-                            _("RDA Table PAC detected, please operate in CLI mode (via '--no-gui' first parameter)."));
-                        return false;
-                    }
-                    else
-                    {
-                        g_app_state.flash.isPacRdaTable = true;
-                        return true;
-                    }
-                }
-                else
-                {
-                    break;
-                }
-            }
+            DEG_LOG(I, "RDA/address-mode PAC detected (File Type uses <Base> address).");
         }
-        if (isHelperInit)
-            gui_idle_call_wait_drag([]()
-            {
-                showErrorDialog(
-                    GTK_WINDOW(helper.getWidget("main_window")), _("Error"), _("No partition info found in xml"));
-            },GTK_WINDOW(helper.getWidget("main_window")));
-        DEG_LOG(E, "No partition info found in xml");
-        return false;
+        return true;
     }
     if (!io->pacptable)
     {
@@ -1418,6 +1401,34 @@ void show_package_partition_check_dialog(
 // ---- 与 ResearchDownload 对齐：PAC 内 XML 的 File/Type 语义 ----
 
 // RD 的 EraseFlash* 操作：按分区 ID 擦除。
+// 与 RD 的 BMFileType.ini（R27）保持一致：Type 决定操作是 Download 还是 DownloadByID。
+pac_plan::PacOpMode pac_plan::pac_op_mode_of(const std::string& type)
+{
+    if (!my_stricmp(type.c_str(), "CODE2") || !my_stricmp(type.c_str(), "BOOT_LOADER2") ||
+        !my_stricmp(type.c_str(), "UBOOT_LOADER2") || !my_stricmp(type.c_str(), "YAFFS_IMG2") ||
+        !my_stricmp(type.c_str(), "NV_COMM") || !my_stricmp(type.c_str(), "NV_COMM_SLOT") ||
+        !my_stricmp(type.c_str(), "MiscDataCode2") || !my_stricmp(type.c_str(), "EraseFlash2") ||
+        !my_stricmp(type.c_str(), "ReadFlash2"))
+    {
+        return pac_plan::PacOpMode::ById;
+    }
+    if (!my_stricmp(type.c_str(), "CODE") || !my_stricmp(type.c_str(), "NV") ||
+        !my_stricmp(type.c_str(), "NV_SLOT") || !my_stricmp(type.c_str(), "NV_NAND") ||
+        !my_stricmp(type.c_str(), "NV_NAND_SLOT") || !my_stricmp(type.c_str(), "BOOT_LOADER") ||
+        !my_stricmp(type.c_str(), "UBOOT_LOADER") || !my_stricmp(type.c_str(), "EraseFlash") ||
+        !my_stricmp(type.c_str(), "ReadFlash") || !my_stricmp(type.c_str(), "MiscDataCode") ||
+        !my_stricmp(type.c_str(), "HOST_FDL"))
+    {
+        return pac_plan::PacOpMode::Address;
+    }
+    if (!my_stricmp(type.c_str(), "FDL") || !my_stricmp(type.c_str(), "NAND_FDL") ||
+        !my_stricmp(type.c_str(), "FDL1") || !my_stricmp(type.c_str(), "FDL2"))
+    {
+        return pac_plan::PacOpMode::BootStage;
+    }
+    return pac_plan::PacOpMode::Unknown;
+}
+
 static bool pac_type_is_erase(const std::string& type)
 {
     return !my_stricmp(type.c_str(), "EraseFlash") ||
@@ -1756,7 +1767,7 @@ void pac_print_offline_plan()
     }
     if (g_app_state.flash.isPacRdaTable)
     {
-        DEG_LOG(W, "RDA table PAC detected (no <Partitions> in XML).");
+        DEG_LOG(W, "RDA/address-mode PAC (File Type uses <Base> address).");
     }
 
     if (g_app_state.flash.isPacFromFolder)

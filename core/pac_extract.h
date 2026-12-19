@@ -98,6 +98,21 @@ std::string product_name(const PacFile& pac, const PacXMLParser& xml);
 // 按 PAC 头里的产品名选 Scheme，返回 XML 原始顺序的 File 列表。
 std::vector<FileInfo> xml_exec_order(const PacFile& pac, const PacXMLParser& xml);
 
+// RD 的操作方式（来自 BMFileType.ini 的 Type → 操作映射）：
+//   Address   : Download/EraseFlash/ReadFlash 用 <Block><Base>（地址模式）
+//   ById      : DownloadByID/EraseFlashByID/ReadFlashByID 用 <Block id>（分区模式）
+//   BootStage : FDL/FDL2 由引导阶段处理
+//   Unknown   : 未识别的 Type
+enum class PacOpMode
+{
+    Address,
+    ById,
+    BootStage,
+    Unknown
+};
+
+PacOpMode pac_op_mode_of(const std::string& type);
+
 // 生成执行计划：XML 顺序 + PAC 表匹配 + 类型分类 + 兜底补刷。
 //
 // storage_type：设备存储类型。当 PAC 同时提供 SPLLoaderEMMC / SPLLoaderUFS

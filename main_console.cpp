@@ -2938,10 +2938,14 @@ int main_console(int argc, char** argv)
                             if (base == 0 && f) base = f->addr[0];
                             const std::string& partition = it.partition;
                             const unsigned step = blk_size ? blk_size : DEFAULT_BLK_SIZE;
+                            // 与 RD 一致：按 Type（BMFileType.ini）决定 ByID 还是按地址。
+                            const pac_plan::PacOpMode op_mode = pac_plan::pac_op_mode_of(it.info.type);
+                            const bool by_id = (op_mode == pac_plan::PacOpMode::ById) ||
+                                               (op_mode == pac_plan::PacOpMode::Unknown && !partition.empty());
 
                             if (it.kind == pac_plan::Kind::Erase)
                             {
-                                if (!partition.empty())
+                                if (by_id)
                                 {
                                     // RD: EraseFlashByID
                                     DEG_LOG(OP, "RDA: erase partition %s", partition.c_str());
@@ -2975,7 +2979,7 @@ int main_console(int argc, char** argv)
 
                             if (it.kind == pac_plan::Kind::Unsupported)
                             {
-                                if (partition.empty())
+                                if (!by_id)
                                 {
                                     // 地址模式：RD 对 PhaseCheck/ISE 也是生成内容后按 <Base> 地址 Download。
                                     if (base != 0)
@@ -3053,6 +3057,12 @@ int main_console(int argc, char** argv)
                                             it.pac_id.c_str());
                                     continue;
                                 }
+                                if (partition.empty())
+                                {
+                                    DEG_LOG(W, "RDA: by-ID op %s has no Block id in XML, skipped",
+                                            it.pac_id.c_str());
+                                    continue;
+                                }
                                 pac_generate::run_operation(io, it.pac_id, it.info.type, partition, step,
                                                             isCMethod,
                                                             g_app_state.flash.isPacWritePhaseCheck,
@@ -3074,9 +3084,9 @@ int main_console(int argc, char** argv)
                                                   !my_stricmp(it.pac_id.c_str(), "NV");
                             rda_has_flash = true;
 
-                            if (!partition.empty())
+                            if (by_id)
                             {
-                                // 有 Block id：RD 的 DownloadByID 路径
+                                // Type 为 *2/NV_COMM 等：RD 的 DownloadByID 路径（需要 Block id）
                                 if (nv_entry && g_app_state.flash.isPacMergingNV)
                                 {
                                     if (!get_nvlist_xml(io, g_app_state.flash.pac_xmlPath.c_str()))
@@ -3122,6 +3132,12 @@ int main_console(int argc, char** argv)
                                         }
                                         continue;
                                     }
+                                }
+                                if (partition.empty())
+                                {
+                                    DEG_LOG(W, "RDA: by-ID entry %s has no Block id in XML, skipped",
+                                            it.pac_id.c_str());
+                                    continue;
                                 }
                                 load_partition_unify(io, partition.c_str(), file_path.c_str(), step, isCMethod);
                                 continue;
