@@ -844,6 +844,8 @@ bool pac_load_folder(const char* folder)
     DEG_LOG(W, "Loading an unpacked PAC folder: the original PAC file table is unavailable.");
     DEG_LOG(W, "  - IDs, file names, sizes and FDL/RDA addresses are inferred from XML and file names.");
     DEG_LOG(W, "  - Entries that cannot be matched reliably are skipped with a warning (no guessing).");
+    DEG_LOG(W, "  - Files are matched by filename/XML hints only (no forced matching). If the vendor uses "
+               "filenames unrelated to partition names/IDs, they cannot be matched and will be skipped.");
     DEG_LOG(W, "  - Features requiring the original PAC file (APR timestamp, PAC integrity/CRC checks, "
                "exact PAC table IDs) are skipped or degraded.");
     DEG_LOG(W, "  - Use the original .pac file when exact behavior is required.");
@@ -2466,28 +2468,6 @@ bool pac_flash(const char* folder)
                     }
                 }
                 return;
-            }
-        }
-        if (Da_Info.bSupportRawData <= 0 && isHelperInit)
-        {
-            bool ip = false;
-            ip = showConfirmDialogSyncInThread(GTK_WINDOW(helper.getWidget("main_window")),
-                _("Confirm"),
-                _("Non-RDA PAC may need rawdata mode for stability, enable it?"));
-            if (ip)
-            {
-                std::string value = showInputDialogSyncInThread(
-                    GTK_WINDOW(helper.getWidget("main_window")),
-                    _("Input"),
-                    _("Enter rawdata level {1,2}:"));
-                if (value == "1" || value == "2") Da_Info.bSupportRawData = static_cast<uint8_t>(std::stoi(value));
-                else
-                {
-                    showErrorDialogSyncInThread(
-                        GTK_WINDOW(helper.getWidget("main_window")),
-                        _("Error"),
-                        _("Invalid rawdata level, skipping."));
-                }
             }
         }
         if (isHelperInit)

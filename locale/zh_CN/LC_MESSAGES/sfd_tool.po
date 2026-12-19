@@ -1623,14 +1623,5 @@ msgstr "加载 PAC 文件夹失败。"
 msgid "Failed to load PAC folder: no usable XML/file information."
 msgstr "加载 PAC 文件夹失败：没有可用的 XML/文件信息。"
 
-msgid "Loading from an unpacked PAC folder has limitations:\n\n- The original PAC file table is unavailable; IDs, file names, sizes and FDL/RDA addresses are inferred from XML and file names.\n- Entries that cannot be matched reliably are skipped with a warning (no guessing).\n- Features that need the original PAC file, such as APR timestamp and PAC integrity/CRC checks, are skipped or degraded.\n\nUse the original .pac file when exact behavior is required."
-msgstr "从已解包 PAC 文件夹加载存在限制：\n\n- 无法获得原始 PAC 文件表；ID、文件名、大小以及 FDL/RDA 地址均根据 XML 和文件名推断。\n- 无法可靠匹配的条目会告警并跳过（不会强行猜测）。\n- 依赖原始 PAC 文件的功能（如 APR 时间戳、PAC 完整性/CRC 校验）会被跳过或降级。\n\n如需完全一致的行为，请使用原始 .pac 文件。"
-
-msgid "Non-RDA PAC may need rawdata mode for stability, enable it?"
-msgstr "非 RDA PAC 可能需要启用 rawdata 模式以保证稳定性，是否启用？"
-
-msgid "Enter rawdata level {1,2}:"
-msgstr "请输入 rawdata 等级 {1,2}："
-
-msgid "Invalid rawdata level, skipping."
-msgstr "无效的 rawdata 等级，已跳过。"
+msgid "Loading from an unpacked PAC folder has limitations:\n\n- The original PAC file table is unavailable; IDs, file names, sizes and FDL/RDA addresses are inferred from XML and file names.\n- Entries that cannot be matched reliably are skipped with a warning (no guessing).\n- Files are matched by filename/XML hints only (no forced matching). If the vendor uses filenames unrelated to partition names/IDs, they cannot be matched and will be skipped.\n- Features that need the original PAC file, such as APR timestamp and PAC integrity/CRC checks, are skipped or degraded.\n\nUse the original .pac file when exact behavior is required."
+msgstr "从已解包 PAC 文件夹加载存在限制：\n\n- 无法获得原始 PAC 文件表；ID、文件名、大小以及 FDL/RDA 地址均根据 XML 和文件名推断。\n- 无法可靠匹配的条目会告警并跳过（不会强行猜测）。\n- 仅根据文件名/XML 线索进行匹配（不会强行匹配）；如果厂商使用与分区名/ID 无关联的文件名，将无法匹配并被跳过。\n- 依赖原始 PAC 文件的功能（如 APR 时间戳、PAC 完整性/CRC 校验）会被跳过或降级。\n\n如需完全一致的行为，请使用原始 .pac 文件。"

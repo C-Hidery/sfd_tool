@@ -87,6 +87,8 @@ void on_button_clicked_pac_unpack(GtkWidgetHelper helper) {
 			  "- The original PAC file table is unavailable; IDs, file names, sizes and FDL/RDA "
 			  "addresses are inferred from XML and file names.\n"
 			  "- Entries that cannot be matched reliably are skipped with a warning (no guessing).\n"
+			  "- Files are matched by filename/XML hints only (no forced matching). If the vendor uses "
+			  "filenames unrelated to partition names/IDs, they cannot be matched and will be skipped.\n"
 			  "- Features that need the original PAC file, such as APR timestamp and PAC integrity/CRC "
 			  "checks, are skipped or degraded.\n\n"
 			  "Use the original .pac file when exact behavior is required."));

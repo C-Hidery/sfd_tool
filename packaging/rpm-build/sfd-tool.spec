@@ -9,7 +9,7 @@
 %global _lto_cflags %{nil}
 
 Name:           sfd-tool
-Version:        3.6.8
+Version:        3.7.0
 Release:        1%{?dist}
 Summary:        Spreadtrum Firmware Dumper Tool
 
@@ -65,6 +65,9 @@ DESTDIR="%{buildroot}" cmake --install build_cmake --prefix "%{_prefix}"
 %doc %{_datadir}/doc/%{name}/*
 
 %changelog
+* Sat Dec 19 2026 RyanCrepa <Ryan110413@outlook.com> - 3.7.0-1-ltv
+- 修复了一些已知问题
+
 * Sun Dec 13 2026 RyanCrepa <Ryan110413@outlook.com> - 3.6.8-1-ltv
 - 修复了libusb的rawdata传输(for PAC Flash)
 

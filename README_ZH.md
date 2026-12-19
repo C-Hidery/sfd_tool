@@ -159,6 +159,26 @@ termux-usb -e './sfd_tool --no-gui --usb-fd' /dev/bus/usb/xxx/xxx
  - 厂商魔改的PAC固件 (比如OPPO、Realme) 不支持
  - 已解包 PAC：GUI 勾选「Load from a folder」后选择目录；CLI 使用 `pac <目录>` 直接加载。
 
+
+### 已解包 PAC 文件夹加载
+
+除了 `.pac` 文件，也可以直接加载已经解包的 PAC 目录：
+
+- GUI：勾选「Load from a folder」后用「...」选择目录，再点击「Unpack PAC」；
+- CLI：`pac <目录>`，不需要提供解包路径。
+
+解包目录中没有原始 PAC 文件表，工具会按以下方式重建文件与 XML 条目的对应关系：
+
+1. 读取目录中的 XML，按产品名/Scheme 取出 `<File>` 列表（`ID`、`IDAlias`、`Type`、`Block id/Base`、`Flag` 等）；
+2. 枚举目录中的镜像文件，将文件名、去掉扩展名后的名称与 XML 的 `ID`、`IDAlias`、`Block id` 进行比较；
+3. 支持 FDL1/FDL2 前缀等特殊匹配；
+4. 优先采用高置信度匹配，证据不足时再使用低权重匹配；不会按目录顺序强行配对；
+5. 匹配不到的文件或 XML 条目会告警并跳过，不会写入错误分区；
+6. 没有 `<Partitions>` 的 XML 按 RDA Table PAC 处理，使用 XML 中的物理 `Base` 地址；
+7. 依赖原始 PAC 文件表的功能（APR 时间戳、PAC 完整性/CRC 校验等）会跳过或降级。
+
+**警告：此功能通过文件名和 XML 线索进行匹配（不会强行匹配）。如果厂商将文件名设为与分区名/ID 没有任何关联的信息，工具将无法可靠匹配这些文件，并会跳过它们。需要完全一致的行为时，请使用原始 `.pac` 文件。**
+
 ## 警告 - 禁用 VERITY 与 AVB
 
 **命令：** `dis_avb_tos [BACKUP FILE]` / `verity 0` / `bl 0` / `e_bl [BACKUP MISCDATA PATH]`

@@ -5,7 +5,7 @@
 
 SFD Tool GUI
 
-Version 3.6.8 LTV Edition
+Version 3.7.0 LTV Edition
 
 Copyright 2026 Ryan Crepa (ryan110413@outlook.com)
 
@@ -546,6 +546,9 @@ Remove unstable blk_size detection
 
 ---v 3.6.8---
 修复了libusb的rawdata传输(for PAC Flash)
+
+---v 3.7.0---
+修复了一些已知问题
 
 Under GPL v3 License
 Github: C-Hidery/sfd_tool
