@@ -129,6 +129,26 @@ Notice:
  - region/OCDT selection (e.g. OPPO/Realme PAC) not supported
  - Unpacked PAC: enable "Load from a folder" in the GUI and pick the directory; in CLI use `pac <folder>`.
 
+
+### Loading an unpacked PAC folder
+
+Besides a `.pac` file, you can load an already-unpacked PAC directory:
+
+- GUI: enable "Load from a folder", pick the directory with "..." and click "Unpack PAC";
+- CLI: `pac <folder>`, with no extraction path required.
+
+The unpacked folder has no original PAC file table, so the tool rebuilds the mapping between files and XML entries as follows:
+
+1. Read the XML in the folder and take the `<File>` list (`ID`, `IDAlias`, `Type`, `Block id/Base`, `Flag`, ...) for the selected product/scheme;
+2. Enumerate image files in the folder and compare their names and stems against the XML `ID`, `IDAlias` and `Block id`;
+3. Use special matching such as FDL1/FDL2 prefixes;
+4. Prefer high-confidence matches, then lower-confidence ones; never pair files by directory order;
+5. Files or XML entries that cannot be matched are skipped with a warning; nothing is written to a wrong partition;
+6. XML without `<Partitions>` is treated as an RDA Table PAC, using the physical `Base` addresses from the XML;
+7. Features that need the original PAC file table (APR timestamp, PAC integrity/CRC checks, ...) are skipped or degraded.
+
+**Warning: this feature matches by filename and XML hints only (no forced matching). If the vendor uses filenames that have no relation to partition names/IDs, the tool cannot match them reliably and will skip those files. Use the original `.pac` file when exact behavior is required.**
+
 ## WARNING - DISABLE VERITY & AVB
 
 **Command:** `dis_avb_tos [BACKUP FILE]` / `verity 0` / `bl 0` / `e_bl [BACKUP MISCDATA PATH]`
