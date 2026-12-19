@@ -462,3 +462,29 @@ TEST_CASE("pac_load_folder: rebuilds PAC table from XML and folder files")
     io = nullptr;
     fs::remove_all(dir, ec);
 }
+
+TEST_CASE("pac_plan: operation mode follows RD BMFileType.ini")
+{
+    using pac_plan::PacOpMode;
+    using pac_plan::pac_op_mode_of;
+
+    CHECK(pac_op_mode_of("CODE") == PacOpMode::Address);
+    CHECK(pac_op_mode_of("NV") == PacOpMode::Address);
+    CHECK(pac_op_mode_of("NV_NAND") == PacOpMode::Address);
+    CHECK(pac_op_mode_of("BOOT_LOADER") == PacOpMode::Address);
+    CHECK(pac_op_mode_of("EraseFlash") == PacOpMode::Address);
+    CHECK(pac_op_mode_of("MiscDataCode") == PacOpMode::Address);
+
+    CHECK(pac_op_mode_of("CODE2") == PacOpMode::ById);
+    CHECK(pac_op_mode_of("NV_COMM") == PacOpMode::ById);
+    CHECK(pac_op_mode_of("NV_COMM_SLOT") == PacOpMode::ById);
+    CHECK(pac_op_mode_of("UBOOT_LOADER2") == PacOpMode::ById);
+    CHECK(pac_op_mode_of("YAFFS_IMG2") == PacOpMode::ById);
+    CHECK(pac_op_mode_of("EraseFlash2") == PacOpMode::ById);
+    CHECK(pac_op_mode_of("MiscDataCode2") == PacOpMode::ById);
+
+    CHECK(pac_op_mode_of("FDL") == PacOpMode::BootStage);
+    CHECK(pac_op_mode_of("NAND_FDL") == PacOpMode::BootStage);
+    CHECK(pac_op_mode_of("PhaseCheck") == PacOpMode::Unknown);
+    CHECK(pac_op_mode_of("") == PacOpMode::Unknown);
+}
