@@ -12,6 +12,7 @@
 #include "version.h"
 #include "GenTosNoAvb.h"
 #include "core/flash_service.h"
+#include "core/pac_generate.h"
 #ifdef __linux__
 #include <unistd.h>
 #endif
@@ -2530,17 +2531,23 @@ int main_console(int argc, char** argv)
                 {
                     DEG_LOG(I, "RDA Table detected.");
 
-                    // RDA Table PAC 没有 XML 分区表，可刷写的“分区”就是 PAC 目录里
-                    // 带物理地址的文件条目。这里先按条目选择，再进入写入流程。
+                    // RD 的 RDA 逻辑：按 XML <Scheme/File> 顺序执行条目（不再按 PAC
+                    // 文件表顺序），并按 Type/Flag 分派：
+                    //   Flag=1 数据条目 → 按地址 Download（无 Block id）或 DownloadByID（有 id）
+                    //   EraseFlash      → 按地址/分区擦除
+                    //   Flag=0 操作     → PhaseCheck/ISE 交给生成器（需要 Block id）
                     PacFile& unpac = g_app_state.pacFile;
                     if (!pac_validate_required_files())
                     {
                         argc = 1;
                         continue;
                     }
+                    const std::vector<pac_plan::Item> rdaPlan =
+                        pac_plan::build(unpac, g_app_state.pacXml, 0);
                     struct RdaPacEntry
                     {
-                        int index = 0;
+                        int index = 0;   // rdaPlan 下标
+                        int kind = 0;    // pac_plan::Kind
                         std::string label;
                         std::string id;
                         std::string name;
@@ -2549,33 +2556,43 @@ int main_console(int argc, char** argv)
                         bool selected = true;
                     };
                     std::vector<RdaPacEntry> rdaEntries;
-                    for (int o = 0; o < unpac.fileCount; ++o)
+                    for (size_t pi = 0; pi < rdaPlan.size(); ++pi)
                     {
-                        const sprd_file_t& f = unpac.files[o];
-                        if (f.type == 0 || f.type == 0x101 || f.type == 2) continue; // No file or FDL or XML
-                        std::string id = unpac.u16_to_u8(f.id, MAX_U16_SN);
-                        if (my_strnicmp(id.c_str(), "FDL", 3) == 0) continue;
-                        std::string name = unpac.u16_to_u8(f.name, MAX_U16_SN);
-                        if (name.empty()) continue;
-                        if (!f.size)
+                        const pac_plan::Item& it = rdaPlan[pi];
+                        if (it.kind == pac_plan::Kind::Skip) continue;
+
+                        const sprd_file_t* f = (it.pac_index >= 0) ? &unpac.files[it.pac_index] : nullptr;
+                        uint32_t addr = 0;
+                        if (!it.info.blocks.empty() && !it.info.blocks.front().base.empty())
                         {
-                            DEG_LOG(W, "Skipping empty PAC entry: %s", id.empty() ? name.c_str() : id.c_str());
+                            addr = static_cast<uint32_t>(
+                                strtoul(it.info.blocks.front().base.c_str(), nullptr, 0));
+                        }
+                        if (addr == 0 && f) addr = f->addr[0];
+                        const uint32_t size = f ? f->size : 0;
+
+                        if (it.kind == pac_plan::Kind::Flash && size == 0)
+                        {
+                            DEG_LOG(W, "Skipping empty PAC entry: %s",
+                                    it.pac_id.empty() ? it.pac_name.c_str() : it.pac_id.c_str());
                             continue;
                         }
-                        if (f.addr[0] == 0)
+                        if (it.kind == pac_plan::Kind::Flash && addr == 0)
                         {
                             // RDA Table PAC 依赖物理地址；地址未知时写入 0 非常危险。
                             DEG_LOG(W, "Skipping RDA PAC entry without physical address: %s",
-                                    id.empty() ? name.c_str() : id.c_str());
+                                    it.pac_id.empty() ? it.pac_name.c_str() : it.pac_id.c_str());
                             continue;
                         }
+
                         RdaPacEntry e;
-                        e.index = o;
-                        e.id = id;
-                        e.name = name;
-                        e.addr = f.addr[0];
-                        e.size = f.size;
-                        e.label = id.empty() ? name : id;
+                        e.index = static_cast<int>(pi);
+                        e.kind = static_cast<int>(it.kind);
+                        e.id = it.pac_id;
+                        e.name = it.pac_name;
+                        e.addr = addr;
+                        e.size = size;
+                        e.label = it.pac_id.empty() ? it.pac_name : it.pac_id;
                         for (const auto& prev : rdaEntries)
                         {
                             if (prev.label == e.label)
@@ -2857,22 +2874,262 @@ int main_console(int argc, char** argv)
                             fdl2_executed = 1;
                             g_app_state.device.device_stage = FDL2;
                         }
+                        // 生成型操作的询问（与分区模式 CLI 一致，默认关闭）。
+                        {
+                            const std::vector<FileInfo> xml_files = pac_plan::xml_exec_order(unpac, g_app_state.pacXml);
+                            bool has_phasecheck = false;
+                            bool has_ise = false;
+                            for (const FileInfo& f : xml_files)
+                            {
+                                if (!my_stricmp(f.id.c_str(), "PhaseCheck") ||
+                                    (!f.idAlias.empty() && !my_stricmp(f.idAlias.c_str(), "PhaseCheck")))
+                                    has_phasecheck = true;
+                                if (!my_stricmp(f.id.c_str(), "ISE") || !my_stricmp(f.idAlias.c_str(), "ISE") ||
+                                    !my_stricmp(f.id.c_str(), "ISE_DATA") || !my_stricmp(f.idAlias.c_str(), "ISE_DATA"))
+                                    has_ise = true;
+                            }
+                            g_app_state.flash.isPacWritePhaseCheck = false;
+                            if (has_phasecheck)
+                            {
+                                std::cout << "Do you want to write PhaseCheck production info? (y/N): " << std::endl;
+                                std::string v;
+                                std::getline(std::cin, v);
+                                g_app_state.flash.isPacWritePhaseCheck = (v == "y" || v == "Y");
+                            }
+                            const std::string prd = pac_plan::product_name(unpac, g_app_state.pacXml);
+                            g_app_state.flash.isPacWriteApr = false;
+                            if (!prd.empty() && g_app_state.pacXml.getProductApr(prd) != 0)
+                            {
+                                std::cout << "Do you want to write APR info (PAC build time)? (y/N): " << std::endl;
+                                std::string v;
+                                std::getline(std::cin, v);
+                                g_app_state.flash.isPacWriteApr = (v == "y" || v == "Y");
+                            }
+                            g_app_state.flash.isPacWriteIse = false;
+                            if (has_ise)
+                            {
+                                std::cout << "Do you want to generate ISE from your PhaseCheck.ini? (y/N): " << std::endl;
+                                std::string v;
+                                std::getline(std::cin, v);
+                                g_app_state.flash.isPacWriteIse = (v == "y" || v == "Y");
+                            }
+                        }
+
                         pac_skip_empty_operations();
                         DEG_LOG(I, "Device is in FDL2 stage now, flash pac");
-                        for (int o = 0; o < unpac.fileCount; ++o)
+                        bool rda_has_flash = false;
+                        for (size_t pi = 0; pi < rdaPlan.size(); ++pi)
                         {
-                            const sprd_file_t& f = unpac.files[o];
-                            if (f.type == 0 || f.type == 0x101 || f.type == 2) continue; // No file or FDL or XML
-                            std::string id = unpac.u16_to_u8(f.id, MAX_U16_SN);
-                            if (my_strnicmp(id.c_str(), "FDL", 3) == 0) continue;
-                            if (!isRdaSelected(o))
+                            const pac_plan::Item& it = rdaPlan[pi];
+                            if (it.kind == pac_plan::Kind::Skip) continue;
+                            if (!isRdaSelected(static_cast<int>(pi)))
                             {
-                                DEG_LOG(I, "PAC entry #%d not selected for flashing, skipping.", o);
+                                DEG_LOG(I, "PAC entry #%d not selected for flashing, skipping.", static_cast<int>(pi));
                                 continue;
                             }
-                            if (!my_stricmp(id.c_str(), "NV"))
+
+                            const sprd_file_t* f = (it.pac_index >= 0) ? &unpac.files[it.pac_index] : nullptr;
+                            uint32_t base = 0;
+                            if (!it.info.blocks.empty() && !it.info.blocks.front().base.empty())
                             {
-                                // Merge NV process
+                                base = static_cast<uint32_t>(
+                                    strtoul(it.info.blocks.front().base.c_str(), nullptr, 0));
+                            }
+                            if (base == 0 && f) base = f->addr[0];
+                            const std::string& partition = it.partition;
+                            const unsigned step = blk_size ? blk_size : DEFAULT_BLK_SIZE;
+
+                            if (it.kind == pac_plan::Kind::Erase)
+                            {
+                                if (!partition.empty())
+                                {
+                                    // RD: EraseFlashByID
+                                    DEG_LOG(OP, "RDA: erase partition %s", partition.c_str());
+                                    erase_partition(io, partition.c_str(), isCMethod);
+                                    continue;
+                                }
+                                // RD: EraseFlash（按地址，大小取 XML <Block><Size>）
+                                uint32_t esize = 0;
+                                if (!it.info.blocks.empty() && !it.info.blocks.front().size.empty())
+                                {
+                                    esize = static_cast<uint32_t>(
+                                        strtoul(it.info.blocks.front().size.c_str(), nullptr, 0));
+                                }
+                                if (esize == 0 && f) esize = f->size;
+                                if (esize != 0xFFFFFFFF && (esize & 1)) esize++;  // RD: 奇数长度 +1
+                                if (base == 0)
+                                {
+                                    DEG_LOG(W, "RDA: erase entry %s skipped (no address)", it.pac_id.c_str());
+                                    continue;
+                                }
+                                uint32_t* data = (uint32_t*)io->temp_buf;
+                                WRITE32_BE(data, base);
+                                WRITE32_BE(data + 1, esize);
+                                encode_msg_nocpy(io, BSL_CMD_ERASE_FLASH, 4 * 2);
+                                if (!send_and_check(io))
+                                    DEG_LOG(OP, "Erase flash at 0x%08x, size 0x%x", base, esize);
+                                else
+                                    DEG_LOG(E, "Erase flash failed at 0x%08x", base);
+                                continue;
+                            }
+
+                            if (it.kind == pac_plan::Kind::Unsupported)
+                            {
+                                if (partition.empty())
+                                {
+                                    // 地址模式：RD 对 PhaseCheck/ISE 也是生成内容后按 <Base> 地址 Download。
+                                    if (base != 0)
+                                    {
+                                        if (!my_stricmp(it.pac_id.c_str(), "PhaseCheck"))
+                                        {
+                                            if (!g_app_state.flash.isPacWritePhaseCheck)
+                                            {
+                                                DEG_LOG(I, "PhaseCheck not selected on the PAC page, skipped");
+                                                continue;
+                                            }
+                                            std::string sn;
+                                            pac_generate::PhaseCheckFormat fmt =
+                                                pac_generate::PhaseCheckFormat::Sp09;
+                                            uint64_t old_size = 0;
+                                            TempFile old = dump_flash_to_temp(
+                                                io, base, 0,
+                                                static_cast<uint32_t>(pac_generate::kProductionInfoSize),
+                                                step, 0, &old_size);
+                                            if (!old.empty() && old_size > 0)
+                                            {
+                                                size_t n = 0;
+                                                uint8_t* d = loadfile(old.c_str(), &n, 0);
+                                                if (d)
+                                                {
+                                                    std::vector<uint8_t> data(d, d + n);
+                                                    delete[] d;
+                                                    data.resize(pac_generate::kProductionInfoSize, 0xFF);
+                                                    fmt = pac_generate::detect_phasecheck_format(data);
+                                                    sn = pac_generate::find_phasecheck_sn(data);
+                                                }
+                                            }
+                                            std::vector<uint8_t> buf =
+                                                pac_generate::build_phasecheck_buffer(sn, std::string(), fmt);
+                                            send_buf(io, base, end_data, step, buf.data(),
+                                                     static_cast<unsigned>(buf.size()));
+                                            DEG_LOG(OP, "PhaseCheck: wrote %zu bytes to 0x%08x",
+                                                    buf.size(), base);
+                                            continue;
+                                        }
+                                        if (!my_stricmp(it.pac_id.c_str(), "ISE") ||
+                                            !my_stricmp(it.pac_id.c_str(), "ISE_DATA"))
+                                        {
+                                            if (!g_app_state.flash.isPacWriteIse)
+                                            {
+                                                DEG_LOG(I, "%s: ISE generation disabled (shell only)",
+                                                        it.pac_id.c_str());
+                                                continue;
+                                            }
+                                            if (!pac_generate::ise_ini_usable(
+                                                    g_app_state.flash.phasecheckIniPath))
+                                            {
+                                                DEG_LOG(W, "%s: no usable ISE ini selected, skipped",
+                                                        it.pac_id.c_str());
+                                                continue;
+                                            }
+                                            std::vector<uint8_t> payload;
+                                            std::string err;
+                                            if (!pac_generate::build_ise_payload(
+                                                    g_app_state.flash.phasecheckIniPath, it.pac_id,
+                                                    payload, err))
+                                            {
+                                                DEG_LOG(W, "%s: cannot generate (%s), skipped",
+                                                        it.pac_id.c_str(), err.c_str());
+                                                continue;
+                                            }
+                                            send_buf(io, base, end_data, step, payload.data(),
+                                                     static_cast<unsigned>(payload.size()));
+                                            DEG_LOG(OP, "Generate %s: %zu bytes -> 0x%08x",
+                                                    it.pac_id.c_str(), payload.size(), base);
+                                            continue;
+                                        }
+                                    }
+                                    DEG_LOG(W, "RDA: generated op %s has no partition id/address, skipped",
+                                            it.pac_id.c_str());
+                                    continue;
+                                }
+                                pac_generate::run_operation(io, it.pac_id, it.info.type, partition, step,
+                                                            isCMethod,
+                                                            g_app_state.flash.isPacWritePhaseCheck,
+                                                            g_app_state.flash.isPacWriteIse,
+                                                            g_app_state.flash.phasecheckIniPath);
+                                continue;
+                            }
+
+                            // Kind::Flash
+                            if (!f) continue;
+                            std::string name = unpac.u16_to_u8(f->name, MAX_U16_SN);
+                            if (name.empty()) continue;
+#ifndef _WIN32
+                            std::string file_path = g_app_state.flash.pac_folder + "/" + name;
+#else
+                            std::string file_path = g_app_state.flash.pac_folder + "\\" + name;
+#endif
+                            const bool nv_entry = !my_strnicmp(it.info.type.c_str(), "NV", 2) ||
+                                                  !my_stricmp(it.pac_id.c_str(), "NV");
+                            rda_has_flash = true;
+
+                            if (!partition.empty())
+                            {
+                                // 有 Block id：RD 的 DownloadByID 路径
+                                if (nv_entry && g_app_state.flash.isPacMergingNV)
+                                {
+                                    if (!get_nvlist_xml(io, g_app_state.flash.pac_xmlPath.c_str()))
+                                    {
+                                        DEG_LOG(W, "NV merge: XML disables NV backup, writing %s unmerged",
+                                                partition.c_str());
+                                    }
+                                    else
+                                    {
+                                        get_partition_info(io, partition.c_str(), 1);
+                                        uint64_t old_size = 0;
+                                        TempFile old = dump_partition_to_temp(
+                                            io, partition.c_str(), 0,
+                                            static_cast<uint64_t>(gPartInfo.size), step, &old_size);
+                                        size_t a_size = 0;
+                                        size_t b_size = 0;
+                                        size_t c_size = 0;
+                                        uint8_t* a = (old.empty() || old_size == 0)
+                                                         ? nullptr
+                                                         : loadfile(old.c_str(), &a_size, 0);
+                                        uint8_t* b = loadfile(file_path.c_str(), &b_size, 0);
+                                        bool merged = false;
+                                        if (a && b)
+                                        {
+                                            uint8_t* c = (uint8_t*)malloc(a_size + b_size + MERGE_NV_SLACK);
+                                            if (c)
+                                            {
+                                                merged = merge_nv_rd(io, a, a_size, b, b_size, c,
+                                                                     a_size + b_size + MERGE_NV_SLACK, &c_size);
+                                                if (merged)
+                                                {
+                                                    load_merged_nv(io, partition.c_str(), c, c_size, step);
+                                                }
+                                                free(c);
+                                            }
+                                        }
+                                        if (a) delete[] a;
+                                        if (b) delete[] b;
+                                        if (!merged)
+                                        {
+                                            DEG_LOG(E, "NV merge failed for %s, aborting", partition.c_str());
+                                            ERR_EXIT("NV merge failed for %s", partition.c_str());
+                                        }
+                                        continue;
+                                    }
+                                }
+                                load_partition_unify(io, partition.c_str(), file_path.c_str(), step, isCMethod);
+                                continue;
+                            }
+
+                            // 无 Block id：RD 的 Download（地址）路径
+                            if (nv_entry && g_app_state.flash.isPacMergingNV)
+                            {
                                 bool mergenv = false;
                                 std::string res;
                                 std::cout << "Do you want to Merge NV partition(Y/n)?" << std::endl;
@@ -2881,77 +3138,79 @@ int main_console(int argc, char** argv)
                                 if (mergenv)
                                 {
                                     uint64_t size = 0;
-                                    // 默认步长 0x4000；f.size 只作为 PAC 容量参考。
-                                    const unsigned nv_step = blk_size ? blk_size : 0x4000;
-                                    TempFile NVpath = dump_flash_to_temp(io, f.addr[0], 0,
-                                                                         0, nv_step, 0, &size);
+                                    TempFile NVpath = dump_flash_to_temp(io, base, 0, 0, step, 0, &size);
                                     if (NVpath.empty() || !size)
                                     {
                                         DEG_LOG(E,
                                                 "Failed to read old NV from 0x%08x (PAC capacity 0x%x), skipping NV write.",
-                                                f.addr[0], f.size);
+                                                base, f->size);
                                         continue;
                                     }
-                                    if (size != f.size)
+                                    if (!get_nvlist_xml(io, g_app_state.flash.pac_xmlPath.c_str()))
                                     {
-                                        DEG_LOG(I,
-                                                "Old NV size: read 0x%llx, PAC capacity 0x%x.",
-                                                (unsigned long long)size, f.size);
+                                        DEG_LOG(W, "NV merge: XML disables NV backup, writing NV unmerged");
                                     }
-                                    if (size > f.size)
+                                    else
                                     {
-                                        DEG_LOG(W,
-                                                "Old NV read 0x%llx exceeds PAC capacity 0x%x; merge may include extra data.",
-                                                (unsigned long long)size, f.size);
-                                    }
-                                    std::string name = unpac.u16_to_u8(f.name, MAX_U16_SN);
-                                    if (name.empty()) continue;
-                                    if (get_nvlist_xml(io, g_app_state.flash.pac_xmlPath.c_str()))
-                                    {
-                                        size_t a_size = 0, b_size = 0, c_size = 0;
+                                        size_t a_size = 0;
+                                        size_t b_size = 0;
+                                        size_t c_size = 0;
                                         uint8_t* a = loadfile(NVpath.c_str(), &a_size, 0);
-#ifndef _WIN32
-                                        uint8_t* b = loadfile((g_app_state.flash.pac_folder + "/" + name).c_str(),
-                                                              &b_size, 0);
-#else
-                                        uint8_t* b = loadfile((g_app_state.flash.pac_folder + "\\" + name).c_str(),
-                                                              &b_size, 0);
-#endif
+                                        uint8_t* b = loadfile(file_path.c_str(), &b_size, 0);
                                         if (!a || !b)
                                         {
-                                            DEG_LOG(W, "Failed to load NV image for merge (%s), skipping NV write.",
-                                                    !a ? NVpath.c_str() : name.c_str());
-                                            delete[](a);
-                                            delete[](b);
+                                            DEG_LOG(W, "Failed to load NV image for merge, skipping NV write.");
+                                            if (a) delete[] a;
+                                            if (b) delete[] b;
                                             continue;
                                         }
                                         uint8_t* c = (uint8_t*)malloc(a_size + b_size + MERGE_NV_SLACK);
-                                        if (!merge_nv_rd(io, a, a_size, b, b_size, c, a_size + b_size + MERGE_NV_SLACK,
-                                                         &c_size))
+                                        if (!c || !merge_nv_rd(io, a, a_size, b, b_size, c,
+                                                               a_size + b_size + MERGE_NV_SLACK, &c_size))
                                         {
+                                            if (c) free(c);
+                                            delete[] a;
+                                            delete[] b;
                                             DEG_LOG(E, "RD-style NV merge failed, aborting");
                                             ERR_EXIT("RD-style NV merge failed");
                                         }
-                                        send_buf(io, f.addr[0], end_data, blk_size ? blk_size : DEFAULT_BLK_SIZE, c,
-                                                 c_size);
-                                        DEG_LOG(OP, "Sent 0x%x to 0x%x.", c_size, f.addr[0]);
-                                        delete[](a);
-                                        delete[](b);
+                                        send_buf(io, base, end_data, step, c, (unsigned)c_size);
+                                        DEG_LOG(OP, "Sent 0x%x to 0x%x.", (unsigned)c_size, base);
+                                        delete[] a;
+                                        delete[] b;
                                         free(c);
                                         continue;
                                     }
                                 }
                             }
-                            std::string name = unpac.u16_to_u8(f.name, MAX_U16_SN);
+
                             size_t b_size = 0;
-#ifndef _WIN32
-                            uint8_t* b = loadfile((g_app_state.flash.pac_folder + "/" + name).c_str(), &b_size, 0);
-#else
-                            uint8_t* b = loadfile((g_app_state.flash.pac_folder + "\\" + name).c_str(), &b_size, 0);
-#endif
-                            send_buf(io, f.addr[0], end_data, blk_size ? blk_size : DEFAULT_BLK_SIZE, b, b_size);
-                            DEG_LOG(OP, "Sent 0x%x to 0x%x.", b_size, f.addr[0]);
+                            uint8_t* b = loadfile(file_path.c_str(), &b_size, 0);
+                            if (!b)
+                            {
+                                DEG_LOG(E, "File %s does not exist.", file_path.c_str());
+                                continue;
+                            }
+                            send_buf(io, base, end_data, step, b, (unsigned)b_size);
+                            DEG_LOG(OP, "Sent 0x%x to 0x%x.", (unsigned)b_size, base);
                             delete[] b;
+                        }
+
+                        // RD: APR 在刷写结束后发送（需要至少一个 Flash 操作）。
+                        if (g_app_state.flash.isPacWriteApr && rda_has_flash)
+                        {
+                            const std::string prd_apr = pac_plan::product_name(unpac, g_app_state.pacXml);
+                            if (!prd_apr.empty() && g_app_state.pacXml.getProductApr(prd_apr) != 0)
+                            {
+                                if (g_app_state.flash.pacFilePath.empty())
+                                {
+                                    DEG_LOG(W, "APR: PAC file path unknown, skipped");
+                                }
+                                else if (!pac_generate::write_apr_info(io, g_app_state.flash.pacFilePath))
+                                {
+                                    DEG_LOG(W, "APR: writing PAC build time failed, continuing");
+                                }
+                            }
                         }
                     }
                 }
