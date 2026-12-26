@@ -1,0 +1,1627 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Português (Portugal) translation for SFD Tool.
+# Copyright (C) 2026 Ryan Crepa
+# This file is distributed under the same license as the SFD Tool package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sfd_tool\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 20:02\n"
+"PO-Revision-Date: 2026-12-26 20:02\n"
+"Last-Translator: SFD Tool contributors\n"
+"Language-Team: SFD Tool translators\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.cpp:342 main.cpp:349
+msgid "Program Crash"
+msgstr "Falha do programa"
+
+#: main.cpp:343 main.cpp:350
+msgid "The program encountered an unhandled exception, which may be caused by device connection issues or a bug in the program.\n\nIt is recommended to check the device connection, ensure the correct options are used, and try running the tool again.\nYou can save the output log in prompt window before close this dialog."
+msgstr "O programa encontrou uma exceção não tratada, que pode ser causada por problemas de ligação ao dispositivo ou por um erro no programa.\n\nRecomenda-se que verifique a ligação ao dispositivo, confirme que são utilizadas as opções corretas e tente executar a ferramenta novamente.\nPode guardar o registo de saída na janela de pedido antes de fechar esta caixa de diálogo."
+
+#: common.cpp:124 common.cpp:1903 pages/page_automated_task.cpp:723
+#: pages/page_automated_task.cpp:789 pages/page_automated_task.cpp:891
+#: pages/page_automated_task.cpp:965 pages/page_automated_task.cpp:978
+#: pages/page_automated_task.cpp:1016 pages/page_pac_flash.cpp:85
+#: pages/page_pac_flash.cpp:151 pages/page_partition.cpp:443
+msgid "Warning"
+msgstr "Aviso"
+
+#: common.cpp:125
+msgid "You are running this tool without root permission!\nIt may cause device connecting issue without device rule(80-spd.rules)."
+msgstr "Está a executar esta ferramenta sem permissões de root!\nIsto pode causar problemas de ligação ao dispositivo sem a regra de dispositivo (80-spd.rules)."
+
+#: common.cpp:1023 pages/page_connect.cpp:103 pages/page_connect.cpp:444
+#: pages/page_connect.cpp:1100 pages/page_partition.cpp:1958
+#: pages/page_partition.cpp:2884 core/pac_extract.cpp:2407
+#: core/pac_extract.cpp:2487
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: common.cpp:1024
+msgid "Do you want to repair the leftover w_force partition name?"
+msgstr "Pretende reparar o nome da partição w_force remanescente?"
+
+#: common.cpp:1904
+msgid "w_force partition detected in Compatibility-method mode, please check the partitions!"
+msgstr "Partição w_force detetada no modo do método de compatibilidade; verifique as partições!"
+
+#: ui/GtkWidgetHelper.cpp:327
+msgid "Select file"
+msgstr "Selecionar ficheiro"
+
+#: ui/GtkWidgetHelper.cpp:327
+msgid "Save file"
+msgstr "Guardar ficheiro"
+
+#: ui/GtkWidgetHelper.cpp:330 ui/GtkWidgetHelper.cpp:350
+#: ui/GtkWidgetHelper.cpp:433 pages/page_automated_task.cpp:464
+msgid "_Cancel"
+msgstr "_Cancelar"
+
+#: ui/GtkWidgetHelper.cpp:331 pages/page_automated_task.cpp:465
+msgid "_Open"
+msgstr "_Abrir"
+
+#: ui/GtkWidgetHelper.cpp:331 ui/GtkWidgetHelper.cpp:434
+msgid "_Save"
+msgstr "_Guardar"
+
+#: ui/GtkWidgetHelper.cpp:334 ui/GtkWidgetHelper.cpp:444
+#: pages/page_automated_task.cpp:474
+msgid "All files (*.*)"
+msgstr "Todos os ficheiros (*.*)"
+
+#: ui/GtkWidgetHelper.cpp:348
+msgid "Select folder"
+msgstr "Selecionar pasta"
+
+#: ui/GtkWidgetHelper.cpp:351
+msgid "_Select"
+msgstr "_Selecionar"
+
+#: ui/GtkWidgetHelper.cpp:431
+msgid "Saving files"
+msgstr "A guardar ficheiros"
+
+#: ui/ui_common.cpp:217 pages/page_advanced_set.cpp:159
+#: pages/page_advanced_set.cpp:184 pages/page_advanced_set.cpp:206
+#: pages/page_advanced_set.cpp:216 pages/page_advanced_set.cpp:789
+#: pages/page_advanced_set.cpp:805 pages/page_automated_task.cpp:672
+#: pages/page_automated_task.cpp:741 pages/page_automated_task.cpp:743
+#: pages/page_automated_task.cpp:756 pages/page_automated_task.cpp:764
+#: pages/page_automated_task.cpp:808 pages/page_automated_task.cpp:810
+#: pages/page_automated_task.cpp:848 pages/page_automated_task.cpp:859
+#: pages/page_automated_task.cpp:866 pages/page_automated_task.cpp:882
+#: pages/page_connect.cpp:91 pages/page_connect.cpp:116
+#: pages/page_connect.cpp:394 pages/page_connect.cpp:458
+#: pages/page_pac_flash.cpp:74 pages/page_pac_flash.cpp:107
+#: pages/page_pac_flash.cpp:118 pages/page_pac_flash.cpp:135
+#: pages/page_pac_flash.cpp:161 pages/page_partition.cpp:435
+#: pages/page_partition.cpp:462 pages/page_partition.cpp:899
+#: pages/page_partition.cpp:904 pages/page_partition.cpp:932
+#: pages/page_partition.cpp:962 pages/page_partition.cpp:967
+#: pages/page_partition.cpp:972 pages/page_partition.cpp:1005
+#: pages/page_partition.cpp:1043 pages/page_partition.cpp:1104
+#: pages/page_partition.cpp:1133 pages/page_partition.cpp:1144
+#: pages/page_partition.cpp:1150 pages/page_partition.cpp:1171
+#: pages/page_partition.cpp:1188 pages/page_partition.cpp:1250
+#: pages/page_partition.cpp:1336 pages/page_partition.cpp:1347
+#: pages/page_partition.cpp:1353 pages/page_partition.cpp:1365
+#: pages/page_partition.cpp:1378 pages/page_partition.cpp:1396
+#: pages/page_partition.cpp:1482 pages/page_partition.cpp:1524
+#: pages/page_partition.cpp:1549 pages/page_partition.cpp:1559
+#: pages/page_partition.cpp:1636 pages/page_partition.cpp:1677
+#: pages/page_partition.cpp:1687 pages/page_partition.cpp:1708
+#: pages/page_partition.cpp:1770 pages/page_partition.cpp:1821
+#: pages/page_partition.cpp:1830 pages/page_partition.cpp:1886
+#: pages/page_partition.cpp:1890 pages/page_partition.cpp:1933
+#: pages/page_partition.cpp:1937 pages/page_partition.cpp:2797
+#: pages/page_partition.cpp:2812 pages/page_partition.cpp:2953
+#: pages/page_partition.cpp:3006 pages/page_partition.cpp:3035
+#: pages/page_partition.cpp:3040 pages/page_partition.cpp:3082
+#: core/logging.cpp:58 core/logging.cpp:64 core/pac_extract.cpp:811
+#: core/pac_extract.cpp:824 core/pac_extract.cpp:875 core/pac_extract.cpp:921
+#: core/pac_extract.cpp:952 core/pac_extract.cpp:993 core/pac_extract.cpp:1946
+#: core/pac_extract.cpp:2065 core/pac_extract.cpp:2153
+#: core/pac_extract.cpp:2165 core/pac_extract.cpp:2243
+#: core/pac_extract.cpp:2255
+msgid "Error"
+msgstr "Erro"
+
+#: ui/ui_common.cpp:217
+msgid "Device unattached, exiting..."
+msgstr "Dispositivo não ligado, a sair..."
+
+#: ui/layout/bottom_bar.cpp:51
+msgid "POWEROFF"
+msgstr "DESLIGAR"
+
+#: ui/layout/bottom_bar.cpp:57
+msgid "REBOOT"
+msgstr "REINICIAR"
+
+#: ui/layout/bottom_bar.cpp:63
+msgid "BOOT TO RECOVERY"
+msgstr "ARRANCAR PARA RECOVERY"
+
+#: ui/layout/bottom_bar.cpp:69
+msgid "BOOT TO FASTBOOT"
+msgstr "ARRANCAR PARA FASTBOOT"
+
+#: ui/layout/bottom_bar.cpp:110
+msgid "Remaining:"
+msgstr "Restante:"
+
+#: ui/layout/bottom_bar.cpp:133 pages/page_connect.cpp:1563
+msgid "Status: "
+msgstr "Estado: "
+
+#: ui/layout/bottom_bar.cpp:138 pages/page_automated_task.cpp:971
+#: pages/page_connect.cpp:1568
+msgid "Not connected"
+msgstr "Não ligado"
+
+#: ui/layout/bottom_bar.cpp:152 pages/page_connect.cpp:1573
+msgid "Mode: "
+msgstr "Modo: "
+
+#: ui/layout/bottom_bar.cpp:157 pages/page_connect.cpp:1578
+msgid "BROM Not connected!!!"
+msgstr "BROM não ligado!!!"
+
+#: ui/layout/bottom_bar.cpp:210
+msgid "Progress:"
+msgstr "Progresso:"
+
+#: pages/page_about.cpp:16
+msgid "About"
+msgstr "Acerca de"
+
+#: pages/page_advanced_op.cpp:50 pages/page_advanced_op.cpp:65
+msgid "Device is not using VAB!"
+msgstr "O dispositivo não está a utilizar VAB!"
+
+#: pages/page_advanced_op.cpp:55 pages/page_advanced_op.cpp:70
+#: pages/page_connect.cpp:608 pages/page_connect.cpp:1083
+#: pages/page_connect.cpp:1087 pages/page_manual.cpp:202
+#: pages/page_partition.cpp:1810
+msgid "Tips"
+msgstr "Dicas"
+
+#: pages/page_advanced_op.cpp:55
+msgid "Current active partition set to Slot A!"
+msgstr "Partição ativa atual definida para o Slot A!"
+
+#: pages/page_advanced_op.cpp:70
+msgid "Current active partition set to Slot B!"
+msgstr "Partição ativa atual definida para o Slot B!"
+
+#: pages/page_advanced_op.cpp:87
+msgid "Repartition completed!"
+msgstr "Reparticionamento concluído!"
+
+#: pages/page_advanced_op.cpp:95 pages/page_advanced_set.cpp:67
+#: pages/page_advanced_set.cpp:68 pages/page_advanced_set.cpp:73
+#: pages/page_advanced_set.cpp:81 pages/page_advanced_set.cpp:88
+#: pages/page_advanced_set.cpp:93 pages/page_advanced_set.cpp:98
+#: pages/page_advanced_set.cpp:103 pages/page_advanced_set.cpp:108
+#: pages/page_advanced_set.cpp:128 pages/page_advanced_set.cpp:133
+#: pages/page_advanced_set.cpp:155 pages/page_advanced_set.cpp:180
+#: pages/page_advanced_set.cpp:202 pages/page_advanced_set.cpp:223
+#: pages/page_advanced_set.cpp:232 pages/page_automated_task.cpp:694
+#: pages/page_automated_task.cpp:737 pages/page_automated_task.cpp:804
+#: pages/page_automated_task.cpp:845 pages/page_automated_task.cpp:906
+#: pages/page_automated_task.cpp:1052 pages/page_connect.cpp:582
+#: pages/page_debug.cpp:56 pages/page_debug.cpp:76 pages/page_debug.cpp:93
+#: pages/page_debug.cpp:96 pages/page_pac_flash.cpp:115
+#: pages/page_partition.cpp:1328 pages/page_partition.cpp:1972
+#: pages/page_partition.cpp:2623 pages/page_partition.cpp:2853
+#: pages/page_partition.cpp:2878
+msgid "Info"
+msgstr "Informação"
+
+#: pages/page_advanced_op.cpp:95
+msgid "Repartition completed, and Compatibility-method mode disabled!"
+msgstr "Reparticionamento concluído e modo do método de compatibilidade desativado!"
+
+#: pages/page_advanced_op.cpp:102 pages/page_partition.cpp:1818
+msgid "XML files (*.xml)"
+msgstr "Ficheiros XML (*.xml)"
+
+#: pages/page_advanced_op.cpp:104 pages/page_log.cpp:14
+#: pages/page_manual.cpp:98 pages/page_partition.cpp:1821
+#: pages/page_partition.cpp:3035
+msgid "No save path selected!"
+msgstr "Nenhum caminho de gravação selecionado!"
+
+#: pages/page_advanced_op.cpp:116 pages/page_partition.cpp:1834
+msgid "Partition table export completed!"
+msgstr "Exportação da tabela de partições concluída!"
+
+#: pages/page_advanced_op.cpp:132
+msgid "Advanced Operation"
+msgstr "Operação Avançada"
+
+#: pages/page_advanced_op.cpp:161
+msgid "Toggle the A/B partition boot settings"
+msgstr "Alternar as definições de arranque das partições A/B"
+
+#: pages/page_advanced_op.cpp:173
+msgid "Boot A partitons"
+msgstr "Arrancar partições A"
+
+#: pages/page_advanced_op.cpp:178
+msgid "Boot B partitions"
+msgstr "Arrancar partições B"
+
+#: pages/page_advanced_op.cpp:193
+msgid "Repartition"
+msgstr "Reparticionar"
+
+#: pages/page_advanced_op.cpp:202
+msgid "XML part info file path"
+msgstr "Caminho do ficheiro de informação de partições XML"
+
+#: pages/page_advanced_op.cpp:225
+msgid "START"
+msgstr "INICIAR"
+
+#: pages/page_advanced_op.cpp:233 pages/page_partition.cpp:2145
+msgid "Extract part info to a XML file (if support)"
+msgstr "Extrair informação de partições para um ficheiro XML (se suportado)"
+
+#: pages/page_advanced_set.cpp:67
+msgid "Successfully enabled raw data mode"
+msgstr "Modo de dados em bruto ativado com êxito"
+
+#: pages/page_advanced_set.cpp:68
+msgid "Failed to enable raw data mode, please set value!"
+msgstr "Não foi possível ativar o modo de dados em bruto, defina o valor!"
+
+#: pages/page_advanced_set.cpp:73
+msgid "Successfully disabled raw data mode"
+msgstr "Modo de dados em bruto desativado com êxito"
+
+#: pages/page_advanced_set.cpp:81
+msgid "Enabled transcode successfully"
+msgstr "Transcodificação ativada com êxito"
+
+#: pages/page_advanced_set.cpp:88
+msgid "Disabled transcode successfully"
+msgstr "Transcodificação desativada com êxito"
+
+#: pages/page_advanced_set.cpp:93 pages/page_advanced_set.cpp:98
+#: pages/page_advanced_set.cpp:103 pages/page_advanced_set.cpp:108
+msgid "Set successfully"
+msgstr "Definido com êxito"
+
+#: pages/page_advanced_set.cpp:128
+msgid "Force flash enabled"
+msgstr "Gravação forçada ativada"
+
+#: pages/page_advanced_set.cpp:133
+msgid "Force flash disabled"
+msgstr "Gravação forçada desativada"
+
+#: pages/page_advanced_set.cpp:155
+msgid "Config cleaned successfully, please restart program."
+msgstr "Configuração limpa com êxito, reinicie o programa."
+
+#: pages/page_advanced_set.cpp:159 pages/page_advanced_set.cpp:206
+msgid "Could not load config"
+msgstr "Não foi possível carregar a configuração"
+
+#: pages/page_advanced_set.cpp:180
+msgid "Config imported successfully, please restart program."
+msgstr "Configuração importada com êxito, reinicie o programa."
+
+#: pages/page_advanced_set.cpp:184
+msgid "Could not import config"
+msgstr "Não foi possível importar a configuração"
+
+#: pages/page_advanced_set.cpp:202
+msgid "Config saved successfully."
+msgstr "Configuração guardada com êxito."
+
+#: pages/page_advanced_set.cpp:216
+msgid "NAND ID cannot be empty."
+msgstr "O ID NAND não pode estar vazio."
+
+#: pages/page_advanced_set.cpp:223
+msgid "NAND ID set successfully."
+msgstr "ID NAND definido com êxito."
+
+#: pages/page_advanced_set.cpp:232
+msgid "NAND ID recovered successfully."
+msgstr "ID NAND recuperado com êxito."
+
+#: pages/page_advanced_set.cpp:240
+msgid "Advanced Settings"
+msgstr "Definições Avançadas"
+
+#: pages/page_advanced_set.cpp:309
+msgid "Data block size"
+msgstr "Tamanho do bloco de dados"
+
+#: pages/page_advanced_set.cpp:338 pages/page_advanced_set.cpp:386
+#: pages/page_advanced_set.cpp:613
+msgid "Value:"
+msgstr "Valor:"
+
+#: pages/page_advanced_set.cpp:355
+msgid "Reset to default block size"
+msgstr "Repor tamanho de bloco predefinido"
+
+#: pages/page_advanced_set.cpp:367
+msgid "Rawdata Mode --- Value support: {1, 2}"
+msgstr "Modo Rawdata --- Valores suportados: {1, 2}"
+
+#: pages/page_advanced_set.cpp:376
+msgid "Enable Rawdata mode"
+msgstr "Ativar modo Rawdata"
+
+#: pages/page_advanced_set.cpp:381
+msgid "Disable Rawdata mode"
+msgstr "Desativar modo Rawdata"
+
+#: pages/page_advanced_set.cpp:413
+msgid "Transcode --- FDL1/2"
+msgstr "Transcodificação --- FDL1/2"
+
+#: pages/page_advanced_set.cpp:422
+msgid "Enable transcode - FDL1"
+msgstr "Ativar transcodificação - FDL1"
+
+#: pages/page_advanced_set.cpp:427
+msgid "Disable transcode --- FDL2"
+msgstr "Desativar transcodificação --- FDL2"
+
+#: pages/page_advanced_set.cpp:443
+msgid "Charging Mode --- BROM"
+msgstr "Modo de carregamento --- BROM"
+
+#: pages/page_advanced_set.cpp:452
+msgid "Enable Charging mode --- BROM"
+msgstr "Ativar modo de carregamento --- BROM"
+
+#: pages/page_advanced_set.cpp:457
+msgid "Disable Charging mode --- BROM"
+msgstr "Desativar modo de carregamento --- BROM"
+
+#: pages/page_advanced_set.cpp:473
+msgid "Send End Data"
+msgstr "Enviar End Data"
+
+#: pages/page_advanced_set.cpp:482
+msgid "Enable sending end data"
+msgstr "Ativar envio de End Data"
+
+#: pages/page_advanced_set.cpp:487
+msgid "Disable sending end data"
+msgstr "Desativar envio de End Data"
+
+#: pages/page_advanced_set.cpp:503
+msgid "Operation timeout"
+msgstr "Tempo limite da operação"
+
+#: pages/page_advanced_set.cpp:528
+msgid "A/B Part read/flash manually set --- FDL2"
+msgstr "Definição manual de leitura/gravação de partições A/B --- FDL2"
+
+#: pages/page_advanced_set.cpp:537
+msgid "Not VAB --- FDL2"
+msgstr "Não VAB --- FDL2"
+
+#: pages/page_advanced_set.cpp:542
+msgid "A Parts --- FDL2"
+msgstr "Partições A --- FDL2"
+
+#: pages/page_advanced_set.cpp:547
+msgid "B Parts --- FDL2"
+msgstr "Partições B --- FDL2"
+
+#: pages/page_advanced_set.cpp:564
+msgid "Force flash Settings"
+msgstr "Definições de gravação forçada"
+
+#: pages/page_advanced_set.cpp:573
+msgid "Enable Force Flash"
+msgstr "Ativar gravação forçada"
+
+#: pages/page_advanced_set.cpp:578
+msgid "Disable Force Flash"
+msgstr "Desativar gravação forçada"
+
+#: pages/page_advanced_set.cpp:594
+msgid "NAND ID Settings"
+msgstr "Definições do ID NAND"
+
+#: pages/page_advanced_set.cpp:603
+msgid "Set NAND ID"
+msgstr "Definir ID NAND"
+
+#: pages/page_advanced_set.cpp:608
+msgid "Recover default NAND ID"
+msgstr "Recuperar ID NAND predefinido"
+
+#: pages/page_advanced_set.cpp:641
+msgid "Config Settings"
+msgstr "Definições de configuração"
+
+#: pages/page_advanced_set.cpp:650
+msgid "Clean config settings"
+msgstr "Limpar definições de configuração"
+
+#: pages/page_advanced_set.cpp:655
+msgid "Import config settings"
+msgstr "Importar definições de configuração"
+
+#: pages/page_advanced_set.cpp:660
+msgid "Save config settings to file"
+msgstr "Guardar definições de configuração num ficheiro"
+
+#: pages/page_advanced_set.cpp:790
+msgid "Failed to create config service."
+msgstr "Não foi possível criar o serviço de configuração."
+
+#: pages/page_automated_task.cpp:98
+msgid "Partition size is empty."
+msgstr "O tamanho da partição está vazio."
+
+#: pages/page_automated_task.cpp:106 pages/page_automated_task.cpp:120
+msgid "Invalid partition size: "
+msgstr "Tamanho de partição inválido: "
+
+#: pages/page_automated_task.cpp:125
+msgid "Partition size is too large: "
+msgstr "Tamanho de partição demasiado grande: "
+
+#: pages/page_automated_task.cpp:191
+msgid "package.json is missing in the ZIP archive."
+msgstr "package.json não existe no ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:198
+msgid "Failed to parse package.json: "
+msgstr "Não foi possível analisar o package.json: "
+
+#: pages/page_automated_task.cpp:201
+msgid "package.json must be a JSON object."
+msgstr "O package.json tem de ser um objeto JSON."
+
+#: pages/page_automated_task.cpp:209
+msgid "package.json field must be a string: "
+msgstr "O campo do package.json tem de ser uma cadeia de caracteres: "
+
+#: pages/page_automated_task.cpp:222
+msgid "package.json field \"type\" is required."
+msgstr "O campo \"type\" do package.json é obrigatório."
+
+#: pages/page_automated_task.cpp:227
+msgid "Unsupported package type: "
+msgstr "Tipo de pacote não suportado: "
+
+#: pages/page_automated_task.cpp:229
+msgid " (expected write_part, single_act, fdl_exec or fdl_exec_wpart)."
+msgstr " (esperado write_part, single_act, fdl_exec ou fdl_exec_wpart)."
+
+#: pages/page_automated_task.cpp:235
+msgid "package.json field \"actions\" must be a non-empty array."
+msgstr "O campo \"actions\" do package.json tem de ser uma matriz não vazia."
+
+#: pages/page_automated_task.cpp:243
+msgid "package.json field \"partitions\" must be an array."
+msgstr "O campo \"partitions\" do package.json tem de ser uma matriz."
+
+#: pages/page_automated_task.cpp:249
+msgid "package.json partitions entries must be [name, size] pairs."
+msgstr "As entradas de partições do package.json têm de ser pares [nome, tamanho]."
+
+#: pages/page_automated_task.cpp:257
+msgid "package.json partition name must not be empty."
+msgstr "O nome da partição no package.json não pode estar vazio."
+
+#: pages/page_automated_task.cpp:261
+msgid "The package partition list must not contain splloader."
+msgstr "A lista de partições do pacote não pode conter splloader."
+
+#: pages/page_automated_task.cpp:286
+msgid "write_part package requires an images folder in the ZIP archive."
+msgstr "O pacote write_part requer uma pasta images no ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:301
+msgid "fdl_exec package requires at least one fdl command."
+msgstr "O pacote fdl_exec requer pelo menos um comando fdl."
+
+#: pages/page_automated_task.cpp:318
+msgid "fdl_exec_wpart package requires a fdl folder in the ZIP archive."
+msgstr "O pacote fdl_exec_wpart requer uma pasta fdl no ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:319
+msgid "fdl_exec package requires a fdl folder in the ZIP archive."
+msgstr "O pacote fdl_exec requer uma pasta fdl no ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:323
+msgid "fdl_exec_wpart package requires an images folder in the ZIP archive."
+msgstr "O pacote fdl_exec_wpart requer uma pasta images no ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:336 pages/page_automated_task.cpp:1093
+#: pages/page_automated_task.cpp:1271
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: pages/page_automated_task.cpp:463
+msgid "Select ZIP archive"
+msgstr "Selecionar ficheiro ZIP"
+
+#: pages/page_automated_task.cpp:468 pages/page_automated_task.cpp:821
+msgid "ZIP archive (*.zip)"
+msgstr "Ficheiro ZIP (*.zip)"
+
+#: pages/page_automated_task.cpp:672 pages/page_automated_task.cpp:756
+msgid "Please select a ZIP archive first."
+msgstr "Selecione primeiro um ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:694
+msgid "Please select a folder to extract the ZIP archive."
+msgstr "Selecione uma pasta para extrair o ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:724 pages/page_automated_task.cpp:790
+#: pages/page_automated_task.cpp:1017
+msgid "Cannot verify package compatibility: device is not connected or the partition table is empty."
+msgstr "Não é possível verificar a compatibilidade do pacote: o dispositivo não está ligado ou a tabela de partições está vazia."
+
+#: pages/page_automated_task.cpp:738
+msgid "ZIP archive extracted successfully."
+msgstr "Ficheiro ZIP extraído com êxito."
+
+#: pages/page_automated_task.cpp:744
+msgid "Failed to extract ZIP archive."
+msgstr "Não foi possível extrair o ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:764 pages/page_automated_task.cpp:860
+msgid "The package has not been extracted yet."
+msgstr "O pacote ainda não foi extraído."
+
+#: pages/page_automated_task.cpp:805
+msgid "Package check passed. Start unlocked."
+msgstr "Verificação do pacote aprovada. Início desbloqueado."
+
+#: pages/page_automated_task.cpp:811
+msgid "Failed to re-check ZIP archive."
+msgstr "Não foi possível reverificar o ficheiro ZIP."
+
+#: pages/page_automated_task.cpp:846
+msgid "Example ZIP archive created successfully."
+msgstr "Ficheiro ZIP de exemplo criado com êxito."
+
+#: pages/page_automated_task.cpp:866
+msgid "Please select at least one task."
+msgstr "Selecione pelo menos uma tarefa."
+
+#: pages/page_automated_task.cpp:883
+msgid "The fdl command must be selected before the compatibility check."
+msgstr "O comando fdl tem de ser selecionado antes da verificação de compatibilidade."
+
+#: pages/page_automated_task.cpp:892
+msgid "Please confirm that this package's actions and partition images are harmless. Flashing a wrong or corrupted automated task may damage the device.\nDevice damage caused by this automated package is solely the user's responsibility."
+msgstr "Confirme que as ações e as imagens de partição deste pacote são inofensivas. Gravar uma tarefa automatizada errada ou corrompida pode danificar o dispositivo.\nOs danos no dispositivo causados por este pacote automatizado são da exclusiva responsabilidade do utilizador."
+
+#: pages/page_automated_task.cpp:914
+msgid "Automated task running..."
+msgstr "Tarefa automatizada em execução..."
+
+#: pages/page_automated_task.cpp:929
+msgid "Automated task: "
+msgstr "Tarefa automatizada: "
+
+#: pages/page_automated_task.cpp:962
+msgid "Automated task failed"
+msgstr "Tarefa automatizada falhou"
+
+#: pages/page_automated_task.cpp:964
+msgid "Automated task failed: "
+msgstr "Tarefa automatizada falhou: "
+
+#: pages/page_automated_task.cpp:970
+msgid "Device disconnected"
+msgstr "Dispositivo desconectado"
+
+#: pages/page_automated_task.cpp:979
+msgid "Device disconnected. All controls have been disabled. Please reconnect the device and restart the tool."
+msgstr "Dispositivo desconectado. Todos os controlos foram desativados. Volte a ligar o dispositivo e reinicie a ferramenta."
+
+#: pages/page_automated_task.cpp:1003
+msgid "Checking package compatibility..."
+msgstr "A verificar a compatibilidade do pacote..."
+
+#: pages/page_automated_task.cpp:1030
+msgid "Package compatibility check failed"
+msgstr "Verificação de compatibilidade do pacote falhou"
+
+#: pages/page_automated_task.cpp:1049 pages/page_automated_task.cpp:1053
+msgid "Automated task completed."
+msgstr "Tarefa automatizada concluída."
+
+#: pages/page_automated_task.cpp:1061
+msgid "Failed to execute automated task."
+msgstr "Não foi possível executar a tarefa automatizada."
+
+#: pages/page_automated_task.cpp:1165
+msgid "Automated task"
+msgstr "Tarefa automatizada"
+
+#: pages/page_automated_task.cpp:1172
+msgid "Partition List"
+msgstr "Lista de Partições"
+
+#: pages/page_automated_task.cpp:1190 pages/page_pac_flash.cpp:279
+#: pages/page_partition.cpp:2077 pages/page_partition.cpp:2561
+#: pages/page_partition.cpp:2681 core/pac_extract.cpp:1324
+msgid "Partition Name"
+msgstr "Nome da Partição"
+
+#: pages/page_automated_task.cpp:1191 pages/page_pac_flash.cpp:280
+#: pages/page_partition.cpp:2078
+msgid "Size"
+msgstr "Tamanho"
+
+#: pages/page_automated_task.cpp:1192 pages/page_automated_task.cpp:1287
+#: pages/page_pac_flash.cpp:281 pages/page_partition.cpp:2079
+msgid "Type"
+msgstr "Tipo"
+
+#: pages/page_automated_task.cpp:1193 core/pac_extract.cpp:1325
+msgid "Device Size"
+msgstr "Tamanho do Dispositivo"
+
+#: pages/page_automated_task.cpp:1215
+msgid "Package File Path"
+msgstr "Caminho do Ficheiro do Pacote"
+
+#: pages/page_automated_task.cpp:1233
+msgid "Load"
+msgstr "Carregar"
+
+#: pages/page_automated_task.cpp:1243
+msgid "Create Example ZIP"
+msgstr "Criar ZIP de Exemplo"
+
+#: pages/page_automated_task.cpp:1253
+msgid "Package Info"
+msgstr "Informação do Pacote"
+
+#: pages/page_automated_task.cpp:1283
+msgid "Package name"
+msgstr "Nome do pacote"
+
+#: pages/page_automated_task.cpp:1284
+msgid "Author"
+msgstr "Autor"
+
+#: pages/page_automated_task.cpp:1285
+msgid "Version"
+msgstr "Versão"
+
+#: pages/page_automated_task.cpp:1286
+msgid "Contact"
+msgstr "Contacto"
+
+#: pages/page_automated_task.cpp:1292
+msgid "Task Selection"
+msgstr "Seleção de Tarefas"
+
+#: pages/page_automated_task.cpp:1307 pages/page_pac_flash.cpp:278
+msgid "Select"
+msgstr "Selecionar"
+
+#: pages/page_automated_task.cpp:1308
+msgid "Task Name"
+msgstr "Nome da Tarefa"
+
+#: pages/page_automated_task.cpp:1315
+msgid "Re-check Package"
+msgstr "Reverificar Pacote"
+
+#: pages/page_automated_task.cpp:1323
+msgid "Start"
+msgstr "Iniciar"
+
+#: pages/page_automated_task.cpp:1335 pages/page_log.cpp:38
+msgid "Log"
+msgstr "Registo"
+
+#: pages/page_connect.cpp:91 pages/page_connect.cpp:116
+#: pages/page_connect.cpp:394 pages/page_connect.cpp:458
+#: pages/page_pac_flash.cpp:74 core/pac_extract.cpp:2165
+#: core/pac_extract.cpp:2255
+msgid "File does not exist."
+msgstr "O ficheiro não existe."
+
+#: pages/page_connect.cpp:104 pages/page_connect.cpp:445
+msgid "Device can be booted without FDL in SPRD4 mode, continue?"
+msgstr "É possível iniciar o dispositivo sem FDL no modo SPRD4. Continuar?"
+
+#: pages/page_connect.cpp:336
+msgid "FDL2 Executed"
+msgstr "FDL2 Executado"
+
+#: pages/page_connect.cpp:337
+msgid "FDL2 executed successfully!"
+msgstr "FDL2 executado com êxito!"
+
+#: pages/page_connect.cpp:515
+msgid "High Speed Mode Enabled"
+msgstr "Modo de Alta Velocidade Ativado"
+
+#: pages/page_connect.cpp:516
+msgid "Do not set block size manually in high speed mode!"
+msgstr "Não defina o tamanho do bloco manualmente no modo de alta velocidade!"
+
+#: pages/page_connect.cpp:571
+msgid "FDL1 Executed"
+msgstr "FDL1 Executado"
+
+#: pages/page_connect.cpp:571
+msgid "FDL1 executed successfully!"
+msgstr "FDL1 executado com êxito!"
+
+#: pages/page_connect.cpp:583
+msgid "Force flash enabled due to EXEC_ADDR mode set."
+msgstr "Gravação forçada ativada devido ao modo EXEC_ADDR definido."
+
+#: pages/page_connect.cpp:610
+msgid "You have entered Reconnect Mode, which only supports compatibility-method partition list retrieval, and [storage mode/slot mode] can not be gotten!"
+msgstr "Entrou no Modo de Religação, que apenas suporta a obtenção da lista de partições pelo método de compatibilidade, e não é possível obter [modo de armazenamento/modo de slot]!"
+
+#: pages/page_connect.cpp:1000
+msgid "Successfully connected"
+msgstr "Ligado com êxito"
+
+#: pages/page_connect.cpp:1001
+msgid "Device already connected! Some advanced settings opened!"
+msgstr "O dispositivo já está ligado! Foram abertas algumas definições avançadas!"
+
+#: pages/page_connect.cpp:1083
+msgid "Please execute FDL file to continue!"
+msgstr "Execute o ficheiro FDL para continuar!"
+
+#: pages/page_connect.cpp:1089
+msgid "Since your device is in SPRD4 mode, you can choose to skip FDL setting and directly execute FDL, but not all devices support that, please proceed with caution!"
+msgstr "Como o dispositivo está no modo SPRD4, pode optar por ignorar a definição do FDL e executar diretamente o FDL, mas nem todos os dispositivos o suportam; prossiga com cautela!"
+
+#: pages/page_connect.cpp:1101
+msgid "Last FDL path and addr Info detected, do you want to load FDL to FDL2 mode automatically?"
+msgstr "Detetadas as últimas informações de caminho e endereço do FDL. Pretende carregar o FDL para o modo FDL2 automaticamente?"
+
+#: pages/page_connect.cpp:1152
+msgid "Connect"
+msgstr "Ligar"
+
+#: pages/page_connect.cpp:1173
+msgid "Welcome to SFD Tool GUI!"
+msgstr "Bem-vindo à interface gráfica do SFD Tool!"
+
+#: pages/page_connect.cpp:1182
+msgid "Please connect your device with BROM mode"
+msgstr "Ligue o dispositivo no modo BROM"
+
+#: pages/page_connect.cpp:1190
+msgid "Press and hold the volume up or down keys and the power key to connect"
+msgstr "Prima e mantenha premidas as teclas de volume para cima ou para baixo e a tecla de energia para ligar"
+
+#: pages/page_connect.cpp:1209
+msgid "FDL Send Settings"
+msgstr "Definições de Envio do FDL"
+
+#: pages/page_connect.cpp:1222
+msgid "FDL File Path :"
+msgstr "Caminho do ficheiro FDL :"
+
+#: pages/page_connect.cpp:1256
+msgid "FDL Send Address :"
+msgstr "Endereço de envio do FDL :"
+
+#: pages/page_connect.cpp:1283
+msgid "Execute"
+msgstr "Executar"
+
+#: pages/page_connect.cpp:1304
+msgid "EXEC_ADDR Options"
+msgstr "Opções EXEC_ADDR"
+
+#: pages/page_connect.cpp:1318
+msgid "Try to use EXEC_ADDR"
+msgstr "Tentar utilizar EXEC_ADDR"
+
+#: pages/page_connect.cpp:1344
+msgid "Enable EXEC_ADDR v2"
+msgstr "Ativar EXEC_ADDR v2"
+
+#: pages/page_connect.cpp:1370
+msgid "EXEC_ADDR Binary File Address"
+msgstr "Endereço do ficheiro binário EXEC_ADDR"
+
+#: pages/page_connect.cpp:1410
+msgid "SPRD4 Options"
+msgstr "Opções SPRD4"
+
+#: pages/page_connect.cpp:1424
+msgid "Kick device to SPRD4"
+msgstr "Forçar dispositivo para SPRD4"
+
+#: pages/page_connect.cpp:1441
+msgid "Kick One-time Mode"
+msgstr "Forçar Modo Único"
+
+#: pages/page_connect.cpp:1458
+msgid "EXEC_ADDR executable Addr"
+msgstr "Endereço executável EXEC_ADDR"
+
+#: pages/page_connect.cpp:1495
+msgid "CONNECT"
+msgstr "LIGAR"
+
+#: pages/page_connect.cpp:1504
+msgid "Wait connection time (s):"
+msgstr "Tempo de espera de ligação (s):"
+
+#: pages/page_debug.cpp:105
+msgid "Debug Options"
+msgstr "Opções de Depuração"
+
+#: pages/page_debug.cpp:137
+msgid "Pactime"
+msgstr "Pactime"
+
+#: pages/page_debug.cpp:146
+msgid "Get pactime"
+msgstr "Obter pactime"
+
+#: pages/page_debug.cpp:158
+msgid "Chip UID"
+msgstr "UID do Chip"
+
+#: pages/page_debug.cpp:167
+msgid "Get chip UID"
+msgstr "Obter UID do chip"
+
+#: pages/page_debug.cpp:179
+msgid "Storage Check"
+msgstr "Verificação de Armazenamento"
+
+#: pages/page_debug.cpp:188
+msgid "Check if NAND Storage"
+msgstr "Verificar se é Armazenamento NAND"
+
+#: pages/page_debug.cpp:198
+msgid "Debug Options Page\nThis page contains device debugging functions"
+msgstr "Página de Opções de Depuração\nEsta página contém funções de depuração do dispositivo"
+
+#: pages/page_log.cpp:12
+msgid "Text files (*.txt)"
+msgstr "Ficheiros de texto (*.txt)"
+
+#: pages/page_log.cpp:21
+msgid "Failed to save log file!"
+msgstr "Não foi possível guardar o ficheiro de registo!"
+
+#: pages/page_log.cpp:25
+msgid "Log export completed!"
+msgstr "Exportação do registo concluída!"
+
+#: pages/page_log.cpp:72
+msgid "Export"
+msgstr "Exportar"
+
+#: pages/page_log.cpp:77
+msgid "Clear"
+msgstr "Limpar"
+
+#: pages/page_manual.cpp:45
+msgid "No partition image file selected!"
+msgstr "Nenhum ficheiro de imagem de partição selecionado!"
+
+#: pages/page_manual.cpp:49 pages/page_manual.cpp:102 pages/page_manual.cpp:168
+msgid "No partition name specified!"
+msgstr "Nenhum nome de partição especificado!"
+
+#: pages/page_manual.cpp:75 pages/page_partition.cpp:936
+msgid "Partition write completed!"
+msgstr "Gravação da partição concluída!"
+
+#: pages/page_manual.cpp:146
+msgid "Partition read completed!"
+msgstr "Leitura da partição concluída!"
+
+#: pages/page_manual.cpp:182 pages/page_partition.cpp:1047
+msgid "Partition erase completed!"
+msgstr "Apagamento da partição concluído!"
+
+#: pages/page_manual.cpp:202 pages/page_partition.cpp:1810
+msgid "Current partition operation cancelled!"
+msgstr "Operação da partição atual cancelada!"
+
+#: pages/page_manual.cpp:210
+msgid "Manually Operate"
+msgstr "Operar Manualmente"
+
+#: pages/page_manual.cpp:244
+msgid "Write partition"
+msgstr "Gravar partição"
+
+#: pages/page_manual.cpp:255 pages/page_manual.cpp:327
+#: pages/page_manual.cpp:369
+msgid "Partition name:"
+msgstr "Nome da partição:"
+
+#: pages/page_manual.cpp:272 pages/page_partition.cpp:2562
+#: pages/page_partition.cpp:2682
+msgid "Image file path:"
+msgstr "Caminho do ficheiro de imagem:"
+
+#: pages/page_manual.cpp:301 pages/page_partition.cpp:2100
+#: pages/page_partition.cpp:2185 pages/page_partition.cpp:2535
+msgid "WRITE"
+msgstr "GRAVAR"
+
+#: pages/page_manual.cpp:316
+msgid "Extract partition"
+msgstr "Extrair partição"
+
+#: pages/page_manual.cpp:343 pages/page_partition.cpp:2115
+#: pages/page_partition.cpp:2211
+msgid "EXTRACT"
+msgstr "EXTRAIR"
+
+#: pages/page_manual.cpp:358
+msgid "Erase partition"
+msgstr "Apagar partição"
+
+#: pages/page_manual.cpp:385 pages/page_partition.cpp:2110
+#: pages/page_partition.cpp:2242
+msgid "ERASE"
+msgstr "APAGAR"
+
+#: pages/page_manual.cpp:397 pages/page_partition.cpp:2150
+#: pages/page_partition.cpp:2534
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: pages/page_pac_flash.cpp:86
+msgid "Loading from an unpacked PAC folder has limitations:\n\n- The original PAC file table is unavailable; IDs, file names, sizes and FDL/RDA addresses are inferred from XML and file names.\n- Entries that cannot be matched reliably are skipped with a warning (no guessing).\n- Files are matched by filename/XML hints only (no forced matching). If the vendor uses filenames unrelated to partition names/IDs, they cannot be matched and will be skipped.\n- Features that need the original PAC file, such as APR timestamp and PAC integrity/CRC checks, are skipped or degraded.\n\nUse the original .pac file when exact behavior is required."
+msgstr "Carregar de uma pasta PAC descompactada tem limitações:\n\n- A tabela do ficheiro PAC original não está disponível; os IDs, nomes de ficheiros, tamanhos e endereços FDL/RDA são inferidos a partir do XML e dos nomes de ficheiros.\n- As entradas que não podem ser correspondidas de forma fiável são ignoradas com um aviso (sem adivinhação).\n- Os ficheiros são correspondidos apenas por indicações de nome de ficheiro/XML (sem correspondência forçada). Se o fabricante utilizar nomes de ficheiros sem relação com os nomes/IDs das partições, não podem ser correspondidos e serão ignorados.\n- As funcionalidades que necessitam do ficheiro PAC original, como a marca temporal APR e as verificações de integridade/CRC do PAC, são ignoradas ou degradadas.\n\nUtilize o ficheiro .pac original quando for necessário um comportamento exato."
+
+#: pages/page_pac_flash.cpp:102 pages/page_pac_flash.cpp:128
+#: core/pac_extract.cpp:2931
+msgid "Success"
+msgstr "Sucesso"
+
+#: pages/page_pac_flash.cpp:102
+msgid "PAC folder loaded successfully."
+msgstr "Pasta PAC carregada com êxito."
+
+#: pages/page_pac_flash.cpp:107
+msgid "Failed to load PAC folder."
+msgstr "Não foi possível carregar a pasta PAC."
+
+#: pages/page_pac_flash.cpp:115
+msgid "Please select a folder to unpack the PAC file."
+msgstr "Selecione uma pasta para descompactar o ficheiro PAC."
+
+#: pages/page_pac_flash.cpp:118
+msgid "No folder selected."
+msgstr "Nenhuma pasta selecionada."
+
+#: pages/page_pac_flash.cpp:128
+msgid "PAC unpacked successfully."
+msgstr "PAC descompactado com êxito."
+
+#: pages/page_pac_flash.cpp:135
+msgid "Failed to unpack PAC."
+msgstr "Não foi possível descompactar o PAC."
+
+#: pages/page_pac_flash.cpp:152
+msgid "This ini has no usable [ISE]/[ISE_DATA] section (Data/File/Size). ISE generation will be skipped."
+msgstr "Este ini não tem uma secção [ISE]/[ISE_DATA] utilizável (Data/File/Size). A geração de ISE será ignorada."
+
+#: pages/page_pac_flash.cpp:161
+msgid "Please unpack the PAC file first."
+msgstr "Descompacte primeiro o ficheiro PAC."
+
+#: pages/page_pac_flash.cpp:186
+msgid "PAC Flash"
+msgstr "Gravação de PAC"
+
+#: pages/page_pac_flash.cpp:203
+msgid "PAC File"
+msgstr "Ficheiro PAC"
+
+#: pages/page_pac_flash.cpp:213
+msgid "PAC File Path"
+msgstr "Caminho do ficheiro PAC"
+
+#: pages/page_pac_flash.cpp:237
+msgid "Unpack PAC"
+msgstr "Descompactar PAC"
+
+#: pages/page_pac_flash.cpp:247
+msgid "Load from a folder"
+msgstr "Carregar de uma pasta"
+
+#: pages/page_pac_flash.cpp:251
+msgid "Load an already-unpacked PAC directory. The '...' button then selects a folder and no extraction path is requested."
+msgstr "Carregar um diretório PAC já descompactado. O botão '...' seleciona então uma pasta e não é pedido um caminho de extração."
+
+#: pages/page_pac_flash.cpp:260
+msgid "Please check partitions to flash"
+msgstr "Selecione as partições a gravar"
+
+#: pages/page_pac_flash.cpp:292
+msgid "Flash Operation"
+msgstr "Operação de Gravação"
+
+#: pages/page_pac_flash.cpp:300
+msgid "Merge NV if supported"
+msgstr "Fundir NV se suportado"
+
+#: pages/page_pac_flash.cpp:305
+msgid "Repartition if needed"
+msgstr "Reparticionar se necessário"
+
+#: pages/page_pac_flash.cpp:311
+msgid "Write PhaseCheck (production info)"
+msgstr "Gravar PhaseCheck (informação de produção)"
+
+#: pages/page_pac_flash.cpp:314
+msgid "Generate 8K phase-check data with the built-in PhaseCheck.ini default and write it to miscdata."
+msgstr "Gerar dados de phase-check de 8K com a predefinição integrada PhaseCheck.ini e gravá-los em miscdata."
+
+#: pages/page_pac_flash.cpp:319
+msgid "Write ProdNV (overwrites IMEI/SN)"
+msgstr "Gravar ProdNV (substitui IMEI/SN)"
+
+#: pages/page_pac_flash.cpp:322
+msgid "Write the ProdNV image from the PAC. It overwrites the device IMEI/SN and production data; off by default."
+msgstr "Gravar a imagem ProdNV do PAC. Substitui o IMEI/SN do dispositivo e os dados de produção; desativado por predefinição."
+
+#: pages/page_pac_flash.cpp:326
+msgid "Write APR info (PAC build time)"
+msgstr "Gravar informação APR (hora de compilação do PAC)"
+
+#: pages/page_pac_flash.cpp:329
+msgid "Send BSL_CMD_WRITE_APR_INFO with the PAC file build time (needs <APR>1</APR> in the PAC XML)."
+msgstr "Enviar BSL_CMD_WRITE_APR_INFO com a hora de compilação do ficheiro PAC (requer <APR>1</APR> no XML do PAC)."
+
+#: pages/page_pac_flash.cpp:335
+msgid "Select ISE ini (optional)"
+msgstr "Selecionar ini ISE (opcional)"
+
+#: pages/page_pac_flash.cpp:339
+msgid "No ini selected"
+msgstr "Nenhum ini selecionado"
+
+#: pages/page_pac_flash.cpp:351
+msgid "Write ISE (generate from [ISE] section of the selected ini)"
+msgstr "Gravar ISE (gerar a partir da secção [ISE] do ini selecionado)"
+
+#: pages/page_pac_flash.cpp:354
+msgid "Off: keep the shell warning and write nothing. On: read [ISE]/[ISE_DATA] from the selected ini (Data=<hex>, File=<path> or Size=<bytes>) and write it to the ISE partitions."
+msgstr "Desligado: manter o aviso da consola e não gravar nada. Ligado: ler [ISE]/[ISE_DATA] do ini selecionado (Data=<hex>, File=<path> ou Size=<bytes>) e gravá-lo nas partições ISE."
+
+#: pages/page_pac_flash.cpp:359
+msgid "START PAC Flash"
+msgstr "INICIAR Gravação de PAC"
+
+#: pages/page_partition.cpp:64 pages/page_partition.cpp:65
+#: pages/page_partition.cpp:66 pages/page_partition.cpp:67
+msgid "Processing..."
+msgstr "A processar..."
+
+#: pages/page_partition.cpp:68
+msgid "Modify partition table"
+msgstr "Modificar tabela de partições"
+
+#: pages/page_partition.cpp:76 pages/page_partition.cpp:77
+#: pages/page_partition.cpp:79 pages/page_partition.cpp:2334
+#: pages/page_partition.cpp:2394 pages/page_partition.cpp:2471
+msgid "Modify"
+msgstr "Modificar"
+
+#: pages/page_partition.cpp:78 pages/page_partition.cpp:2430
+msgid "Delete"
+msgstr "Eliminar"
+
+#: pages/page_partition.cpp:435
+msgid "Device context not ready."
+msgstr "O contexto do dispositivo não está pronto."
+
+#: pages/page_partition.cpp:444 pages/page_partition.cpp:463
+msgid "No partition table loaded on the current device."
+msgstr "Nenhuma tabela de partições carregada no dispositivo atual."
+
+#: pages/page_partition.cpp:513
+msgid "Failed to open image file."
+msgstr "Não foi possível abrir o ficheiro de imagem."
+
+#: pages/page_partition.cpp:525
+msgid "Failed to read image file."
+msgstr "Não foi possível ler o ficheiro de imagem."
+
+#: pages/page_partition.cpp:587 pages/page_partition.cpp:661
+msgid "Image file is empty."
+msgstr "O ficheiro de imagem está vazio."
+
+#: pages/page_partition.cpp:588 pages/page_partition.cpp:665
+msgid "Image size does not match the current partition size."
+msgstr "O tamanho da imagem não corresponde ao tamanho da partição atual."
+
+#: pages/page_partition.cpp:592 pages/page_partition.cpp:669
+msgid "All bytes are 0x00; this may be normal for an empty or erased partition."
+msgstr "Todos os bytes são 0x00; isto pode ser normal para uma partição vazia ou apagada."
+
+#: pages/page_partition.cpp:664
+msgid "Partition size is unknown or partition does not exist."
+msgstr "O tamanho da partição é desconhecido ou a partição não existe."
+
+#: pages/page_partition.cpp:713
+msgid "Missing Critical"
+msgstr "Crítica em falta"
+
+#: pages/page_partition.cpp:714
+msgid "Unmatched"
+msgstr "Sem correspondência"
+
+#: pages/page_partition.cpp:715
+msgid "Empty"
+msgstr "Vazia"
+
+#: pages/page_partition.cpp:716
+msgid "Size Mismatch"
+msgstr "Tamanho incompatível"
+
+#: pages/page_partition.cpp:717
+msgid "Unchecked"
+msgstr "Não verificado"
+
+#: pages/page_partition.cpp:718
+msgid "All Zero"
+msgstr "Todos zero"
+
+#: pages/page_partition.cpp:719 core/pac_extract.cpp:1335
+msgid "OK"
+msgstr "OK"
+
+#: pages/page_partition.cpp:899 pages/page_partition.cpp:962
+msgid "No partition list file selected!"
+msgstr "Nenhum ficheiro de lista de partições selecionado!"
+
+#: pages/page_partition.cpp:904 pages/page_partition.cpp:967
+#: pages/page_partition.cpp:2953 pages/page_partition.cpp:3040
+msgid "No partition table loaded, cannot write partition list!"
+msgstr "Nenhuma tabela de partições carregada; não é possível gravar a lista de partições!"
+
+#: pages/page_partition.cpp:973
+msgid "Force write is disabled for stability, please enable in Advanced Settings."
+msgstr "A gravação forçada está desativada por estabilidade; ative-a nas Definições Avançadas."
+
+#: pages/page_partition.cpp:985
+msgid "Force writing partitions may brick the device, do you want to continue?"
+msgstr "Forçar a gravação de partições pode inutilizar o dispositivo; pretende continuar?"
+
+#: pages/page_partition.cpp:1009
+msgid "Partition force write completed!"
+msgstr "Gravação forçada da partição concluída!"
+
+#: pages/page_partition.cpp:1108
+msgid "Erase ALL partitions completed!"
+msgstr "Apagamento de TODAS as partições concluído!"
+
+#: pages/page_partition.cpp:1134 pages/page_partition.cpp:1337
+#: pages/page_partition.cpp:1525 pages/page_partition.cpp:1678
+msgid "No partition table loaded or now in compatibility-method-PartList mode, cannot modify partition size!"
+msgstr "Nenhuma tabela de partições carregada ou agora no modo PartList do método de compatibilidade; não é possível modificar o tamanho da partição!"
+
+#: pages/page_partition.cpp:1144 pages/page_partition.cpp:1347
+#: pages/page_partition.cpp:1687
+msgid "Please fill in complete modification info!"
+msgstr "Preencha todas as informações de modificação!"
+
+#: pages/page_partition.cpp:1150 pages/page_partition.cpp:1353
+msgid "Please enter a valid new size!"
+msgstr "Introduza um novo tamanho válido!"
+
+#: pages/page_partition.cpp:1171
+msgid "Partition does not exist!"
+msgstr "A partição não existe!"
+
+#: pages/page_partition.cpp:1188 pages/page_partition.cpp:1549
+#: pages/page_partition.cpp:1708
+msgid "Second partition does not exist!"
+msgstr "A segunda partição não existe!"
+
+#: pages/page_partition.cpp:1250 pages/page_partition.cpp:1482
+#: pages/page_partition.cpp:1636 pages/page_partition.cpp:1770
+msgid "Failed to parse modified partition table!"
+msgstr "Não foi possível analisar a tabela de partições modificada!"
+
+#: pages/page_partition.cpp:1282 pages/page_partition.cpp:1513
+#: pages/page_partition.cpp:1666 pages/page_partition.cpp:1799
+#: pages/page_partition.cpp:1897 pages/page_partition.cpp:1944
+msgid "Completed"
+msgstr "Concluído"
+
+#: pages/page_partition.cpp:1282 pages/page_partition.cpp:1513
+#: pages/page_partition.cpp:1666 pages/page_partition.cpp:1799
+msgid "Partition modification completed!"
+msgstr "Modificação da partição concluída!"
+
+#: pages/page_partition.cpp:1328
+msgid "Read completed, and Compatibility-method mode disabled!"
+msgstr "Leitura concluída e modo do método de compatibilidade desativado!"
+
+#: pages/page_partition.cpp:1365 pages/page_partition.cpp:1559
+msgid "Memory allocation failed!"
+msgstr "Falha na alocação de memória!"
+
+#: pages/page_partition.cpp:1378
+msgid "Partition already exists!"
+msgstr "A partição já existe!"
+
+#: pages/page_partition.cpp:1396
+msgid "Partition after does not exist!"
+msgstr "A partição seguinte não existe!"
+
+#: pages/page_partition.cpp:1886 pages/page_partition.cpp:1933
+msgid "partition backup cancelled"
+msgstr "cópia de segurança da partição cancelada"
+
+#: pages/page_partition.cpp:1896 pages/page_partition.cpp:1943
+msgid "Partition backup completed! Saved to: "
+msgstr "Cópia de segurança da partição concluída! Guardada em: "
+
+#: pages/page_partition.cpp:1960
+msgid "No partition table found on current device, read partition list through compatibility method?\nWarn: This mode may not find all partitions on your device, use caution with force write!"
+msgstr "Nenhuma tabela de partições encontrada no dispositivo atual. Ler a lista de partições através do método de compatibilidade?\nAviso: este modo pode não encontrar todas as partições do dispositivo; tenha cuidado com a gravação forçada!"
+
+#: pages/page_partition.cpp:1973
+msgid "Partition list found in device, compatibility-method mode is disabled."
+msgstr "Lista de partições encontrada no dispositivo; o modo do método de compatibilidade está desativado."
+
+#: pages/page_partition.cpp:2030
+msgid "Partition Operation"
+msgstr "Operação de Partição"
+
+#: pages/page_partition.cpp:2046
+msgid "Please check a partition"
+msgstr "Selecione uma partição"
+
+#: pages/page_partition.cpp:2056
+msgid "Disk GUID"
+msgstr "GUID do Disco"
+
+#: pages/page_partition.cpp:2080
+msgid "UUID"
+msgstr "UUID"
+
+#: pages/page_partition.cpp:2090
+msgid "Operation"
+msgstr "Operação"
+
+#: pages/page_partition.cpp:2105
+msgid "FORCE WRITE"
+msgstr "GRAVAÇÃO FORÇADA"
+
+#: pages/page_partition.cpp:2120 pages/page_partition.cpp:2244
+msgid "ERASE ALL"
+msgstr "APAGAR TUDO"
+
+#: pages/page_partition.cpp:2125 pages/page_partition.cpp:2213
+msgid "Backup All"
+msgstr "Cópia de Segurança de Tudo"
+
+#: pages/page_partition.cpp:2130
+msgid "Check Backup Integrity"
+msgstr "Verificar Integridade da Cópia de Segurança"
+
+#: pages/page_partition.cpp:2135 pages/page_partition.cpp:2187
+#: pages/page_partition.cpp:2531
+msgid "Restore From Folder"
+msgstr "Restaurar a Partir de Pasta"
+
+#: pages/page_partition.cpp:2140
+msgid "Get partition table through scanning an Xml file"
+msgstr "Obter tabela de partições através da análise de um ficheiro XML"
+
+#: pages/page_partition.cpp:2288
+msgid "Modify Partition Table"
+msgstr "Modificar Tabela de Partições"
+
+#: pages/page_partition.cpp:2303
+msgid "Change size"
+msgstr "Alterar tamanho"
+
+#: pages/page_partition.cpp:2311
+msgid "Please check a partition you want to change"
+msgstr "Selecione a partição que pretende alterar"
+
+#: pages/page_partition.cpp:2318
+msgid "Second-change partition"
+msgstr "Segunda partição a alterar"
+
+#: pages/page_partition.cpp:2326
+msgid "New size (MB)"
+msgstr "Novo tamanho (MB)"
+
+#: pages/page_partition.cpp:2355
+msgid "Add partition"
+msgstr "Adicionar partição"
+
+#: pages/page_partition.cpp:2363
+msgid "Enter partition name:"
+msgstr "Introduza o nome da partição:"
+
+#: pages/page_partition.cpp:2370
+msgid "Part name:"
+msgstr "Nome da partição:"
+
+#: pages/page_partition.cpp:2378
+msgid "Size (MB):"
+msgstr "Tamanho (MB):"
+
+#: pages/page_partition.cpp:2386
+msgid "Part after this new part:"
+msgstr "Partição após esta nova partição:"
+
+#: pages/page_partition.cpp:2417
+msgid "Remove partition"
+msgstr "Remover partição"
+
+#: pages/page_partition.cpp:2425
+msgid "Please check a partition you want to remove"
+msgstr "Selecione a partição que pretende remover"
+
+#: pages/page_partition.cpp:2448
+msgid "Rename partition"
+msgstr "Mudar nome da partição"
+
+#: pages/page_partition.cpp:2456
+msgid "Please check a partition you want to rename"
+msgstr "Selecione a partição cujo nome pretende mudar"
+
+#: pages/page_partition.cpp:2463
+msgid "New name"
+msgstr "Novo nome"
+
+#: pages/page_partition.cpp:2510 pages/page_partition.cpp:2565
+msgid "Critical"
+msgstr "Crítica"
+
+#: pages/page_partition.cpp:2548
+msgid "Select All"
+msgstr "Selecionar Tudo"
+
+#: pages/page_partition.cpp:2549
+msgid "Unselect All"
+msgstr "Desmarcar Tudo"
+
+#: pages/page_partition.cpp:2563 pages/page_partition.cpp:2683
+msgid "Partition Size"
+msgstr "Tamanho da Partição"
+
+#: pages/page_partition.cpp:2564 pages/page_partition.cpp:2684
+msgid "File Size"
+msgstr "Tamanho do Ficheiro"
+
+#: pages/page_partition.cpp:2623
+msgid "No partitions selected to flash."
+msgstr "Nenhuma partição selecionada para gravação."
+
+#: pages/page_partition.cpp:2638
+msgid "Backup Integrity Check"
+msgstr "Verificação de Integridade da Cópia de Segurança"
+
+#: pages/page_partition.cpp:2641 core/pac_extract.cpp:1277
+msgid "Close"
+msgstr "Fechar"
+
+#: pages/page_partition.cpp:2662
+msgid "Items shown: "
+msgstr "Itens apresentados: "
+
+#: pages/page_partition.cpp:2664
+msgid ", OK: "
+msgstr ", OK: "
+
+#: pages/page_partition.cpp:2666
+msgid ", Need attention: "
+msgstr ", Requer atenção: "
+
+#: pages/page_partition.cpp:2680 core/pac_extract.cpp:1323
+msgid "Status"
+msgstr "Estado"
+
+#: pages/page_partition.cpp:2685
+msgid "Note"
+msgstr "Nota"
+
+#: pages/page_partition.cpp:2810
+msgid "Failed to reset metadata after flashing super: "
+msgstr "Não foi possível repor os metadados após gravar o super: "
+
+#: pages/page_partition.cpp:2854
+msgid "No partition images matching the current partition table were found in the selected folder."
+msgstr "Não foram encontradas na pasta selecionada imagens de partições correspondentes à tabela de partições atual."
+
+#: pages/page_partition.cpp:2879
+msgid "No partitions were selected to flash from the folder."
+msgstr "Nenhuma partição foi selecionada para gravação a partir da pasta."
+
+#: pages/page_partition.cpp:2885
+msgid "Start flashing the selected partitions from the folder?"
+msgstr "Começar a gravar as partições selecionadas a partir da pasta?"
+
+#: pages/page_partition.cpp:2926
+msgid "Checking backup integrity..."
+msgstr "A verificar a integridade da cópia de segurança..."
+
+#: pages/page_partition.cpp:3010 pages/page_partition.cpp:3086
+msgid "Partition read completed! Saved to: "
+msgstr "Leitura da partição concluída! Guardado em: "
+
+#: core/logging.cpp:59 core/logging.cpp:65
+msgid "An error occurred. The widget of the program has been disabled.\nYou have to restart the program."
+msgstr "Ocorreu um erro. O widget do programa foi desativado.\nTem de reiniciar o programa."
+
+#: core/pac_extract.cpp:60 core/pac_extract.cpp:73
+msgid "Failed to parse XML file."
+msgstr "Não foi possível analisar o ficheiro XML."
+
+#: core/pac_extract.cpp:90
+msgid "No <Partitions> element in XML."
+msgstr "Nenhum elemento <Partitions> no XML."
+
+#: core/pac_extract.cpp:103
+msgid "More than one partition list found in XML file."
+msgstr "Foi encontrada mais do que uma lista de partições no ficheiro XML."
+
+#: core/pac_extract.cpp:122
+msgid "No <Partition> elements inside <Partitions>."
+msgstr "Nenhum elemento <Partition> dentro de <Partitions>."
+
+#: core/pac_extract.cpp:148
+msgid "Partition element missing 'id' attribute."
+msgstr "Falta o atributo 'id' no elemento Partition."
+
+#: core/pac_extract.cpp:166
+msgid "Partition element missing 'size' attribute."
+msgstr "Falta o atributo 'size' no elemento Partition."
+
+#: core/pac_extract.cpp:185
+msgid "Invalid size value in Partition."
+msgstr "Valor de tamanho inválido em Partition."
+
+#: core/pac_extract.cpp:202
+msgid "Too many partitions in XML file."
+msgstr "Demasiadas partições no ficheiro XML."
+
+#: core/pac_extract.cpp:811
+msgid "Failed to open PAC file."
+msgstr "Não foi possível abrir o ficheiro PAC."
+
+#: core/pac_extract.cpp:825
+msgid "Failed to extract files from PAC file."
+msgstr "Não foi possível extrair ficheiros do ficheiro PAC."
+
+#: core/pac_extract.cpp:876 core/pac_extract.cpp:1947
+msgid "No XML file found in the extracted folder."
+msgstr "Nenhum ficheiro XML encontrado na pasta extraída."
+
+#: core/pac_extract.cpp:922
+msgid "Failed to load PAC folder: no usable XML/file information."
+msgstr "Não foi possível carregar a pasta PAC: nenhuma informação XML/de ficheiro utilizável."
+
+#: core/pac_extract.cpp:953
+msgid "RDA Table PAC detected, please operate in CLI mode (via '--no-gui' first parameter)."
+msgstr "Detetado PAC de Tabela RDA; opere no modo CLI (através do primeiro parâmetro '--no-gui')."
+
+#: core/pac_extract.cpp:993
+msgid "Partition list view not found."
+msgstr "Vista da lista de partições não encontrada."
+
+#: core/pac_extract.cpp:1274
+msgid "Partition Table Comparison"
+msgstr "Comparação de Tabelas de Partições"
+
+#: core/pac_extract.cpp:1282
+msgid "Device partitions: "
+msgstr "Partições do dispositivo: "
+
+#: core/pac_extract.cpp:1286
+msgid ", Package partitions: "
+msgstr ", Partições do pacote: "
+
+#: core/pac_extract.cpp:1288
+msgid ", Missing on device: "
+msgstr ", Em falta no dispositivo: "
+
+#: core/pac_extract.cpp:1290 core/pac_extract.cpp:1301
+msgid ", Size mismatch: "
+msgstr ", Tamanho incompatível: "
+
+#: core/pac_extract.cpp:1295
+msgid ", PAC partitions: "
+msgstr ", Partições PAC: "
+
+#: core/pac_extract.cpp:1297
+msgid ", Missing in PAC: "
+msgstr ", Em falta no PAC: "
+
+#: core/pac_extract.cpp:1299
+msgid ", Extra in PAC: "
+msgstr ", Extra no PAC: "
+
+#: core/pac_extract.cpp:1310
+msgid "Package rejected because the device and package partition tables are inconsistent."
+msgstr "Pacote rejeitado porque as tabelas de partições do dispositivo e do pacote são inconsistentes."
+
+#: core/pac_extract.cpp:1311
+msgid "PAC flashing has been aborted because the device and PAC partition tables are inconsistent."
+msgstr "A gravação do PAC foi abortada porque as tabelas de partições do dispositivo e do PAC são inconsistentes."
+
+#: core/pac_extract.cpp:1326
+msgid "Package Size"
+msgstr "Tamanho do Pacote"
+
+#: core/pac_extract.cpp:1326
+msgid "PAC Size"
+msgstr "Tamanho do PAC"
+
+#: core/pac_extract.cpp:1338
+msgid "Missing on device"
+msgstr "Em falta no dispositivo"
+
+#: core/pac_extract.cpp:1338
+msgid "Missing in PAC"
+msgstr "Em falta no PAC"
+
+#: core/pac_extract.cpp:1341
+msgid "Extra in package"
+msgstr "Extra no pacote"
+
+#: core/pac_extract.cpp:1341
+msgid "Extra in PAC"
+msgstr "Extra no PAC"
+
+#: core/pac_extract.cpp:1344
+msgid "Size mismatch"
+msgstr "Tamanho incompatível"
+
+#: core/pac_extract.cpp:2066
+msgid "A required file is missing in the PAC."
+msgstr "Falta um ficheiro obrigatório no PAC."
+
+#: core/pac_extract.cpp:2154
+msgid "Can not read FDL1 info from PAC, please execute FDL manually."
+msgstr "Não é possível ler a informação do FDL1 do PAC; execute o FDL manualmente."
+
+#: core/pac_extract.cpp:2244
+msgid "Can not read FDL2 info from PAC, please execute FDL manually."
+msgstr "Não é possível ler a informação do FDL2 do PAC; execute o FDL manualmente."
+
+#: core/pac_extract.cpp:2408
+msgid "No partition table found on device, cannot verify if PAC is compatible. Do you want to continue flashing?"
+msgstr "Nenhuma tabela de partições encontrada no dispositivo; não é possível verificar se o PAC é compatível. Pretende continuar a gravação?"
+
+#: core/pac_extract.cpp:2487
+msgid "Do you really want to start flashing PAC firmware?"
+msgstr "Tem a certeza de que pretende começar a gravar o firmware do PAC?"
+
+#: core/pac_extract.cpp:2932
+msgid "PAC flashed successfully, please check your device.\nWidgets of the program has been disabled, you can close the program now."
+msgstr "PAC gravado com êxito; verifique o dispositivo.\nOs widgets do programa foram desativados; já pode fechar o programa."

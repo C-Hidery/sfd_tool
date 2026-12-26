@@ -13,7 +13,7 @@ set -euo pipefail
 # This script:
 #   - Ensures a Release build exists in build_cmake/
 #   - Creates dist/SFD\ Tool.app with binary + resources
-#   - Copies the zh_CN .mo file into Contents/Resources/locale
+#   - Copies all locale .mo files into Contents/Resources/locale
 #   - Generates SFDTool.icns (if possible) and Info.plist
 #   - Bundles Homebrew-based dylibs into Contents/Frameworks and
 #     rewrites library paths so the app can run on a machine
@@ -36,8 +36,9 @@ APP_MACOS="$APP_ROOT/Contents/MacOS"
 APP_RES="$APP_ROOT/Contents/Resources"
 APP_FW="$APP_ROOT/Contents/Frameworks"
 
-# 始终从干净的构建/打包目录开始，避免权限残留或陈旧文件导致奇怪问题
-rm -rf "$BUILD_DIR" "$DIST_DIR"
+# 打包目录始终从干净状态开始；构建目录由 CMake 生成，已存在时直接复用
+# （CI 中可以先构建再调用本脚本，避免重复编译）。
+rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR"
 
 # 1. Ensure we have a Release build available
@@ -58,7 +59,7 @@ fi
 
 # 2. Create basic .app structure and copy core resources
 rm -rf "$APP_ROOT"
-mkdir -p "$APP_MACOS" "$APP_RES/locale/zh_CN/LC_MESSAGES" "$APP_FW"
+mkdir -p "$APP_MACOS" "$APP_RES/locale" "$APP_FW"
 
 BIN="$APP_MACOS/sfd_tool"
 cp "$BUILD_DIR/sfd_tool" "$BIN"
@@ -69,12 +70,20 @@ if [[ -f "docs/VERSION_LOG.md" ]]; then
   cp "docs/VERSION_LOG.md" "$APP_RES/VERSION_LOG.md"
 fi
 
-# zh_CN locale
-MO_BUILD="$BUILD_DIR/locale/zh_CN/LC_MESSAGES/sfd_tool.mo"
-if [[ -f "$MO_BUILD" ]]; then
-  cp "$MO_BUILD" "$APP_RES/locale/zh_CN/LC_MESSAGES/sfd_tool.mo"
+# All locale .mo files
+LOCALE_COUNT=0
+if [[ -d "$BUILD_DIR/locale" ]]; then
+  while IFS= read -r -d '' mo; do
+    rel="${mo#"$BUILD_DIR"/locale/}"
+    mkdir -p "$APP_RES/locale/$(dirname "$rel")"
+    cp "$mo" "$APP_RES/locale/$rel"
+    LOCALE_COUNT=$((LOCALE_COUNT + 1))
+  done < <(find "$BUILD_DIR/locale" -type f -name 'sfd_tool.mo' -print0)
+fi
+if [[ "$LOCALE_COUNT" -eq 0 ]]; then
+  echo "[macos-app] Warning: no locale/sfd_tool.mo found under $BUILD_DIR/locale; About/i18n may fall back to system paths." >&2
 else
-  echo "[macos-app] Warning: $MO_BUILD not found; About/i18n may fall back to system paths." >&2
+  echo "[macos-app] Bundled $LOCALE_COUNT locale catalog(s)."
 fi
 
 # 3. Generate or reuse SFDTool.icns
@@ -234,6 +243,8 @@ fi
 if [[ -f "LICENSE.txt" ]]; then
   cp LICENSE.txt "$DMG_ROOT/" 2>/dev/null || true
 fi
+# 提供 Applications 快捷方式，方便拖拽安装
+ln -sfn /Applications "$DMG_ROOT/Applications"
 
 DMG_PATH="$DIST_DIR/sfd_tool_macos.dmg"
 rm -f "$DMG_PATH"

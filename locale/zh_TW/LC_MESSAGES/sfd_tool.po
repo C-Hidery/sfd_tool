@@ -1,0 +1,1627 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 繁體中文 translation for SFD Tool.
+# Copyright (C) 2026 Ryan Crepa
+# This file is distributed under the same license as the SFD Tool package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sfd_tool\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 20:02\n"
+"PO-Revision-Date: 2026-12-26 20:02\n"
+"Last-Translator: SFD Tool contributors\n"
+"Language-Team: SFD Tool translators\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.cpp:342 main.cpp:349
+msgid "Program Crash"
+msgstr "程式當機"
+
+#: main.cpp:343 main.cpp:350
+msgid "The program encountered an unhandled exception, which may be caused by device connection issues or a bug in the program.\n\nIt is recommended to check the device connection, ensure the correct options are used, and try running the tool again.\nYou can save the output log in prompt window before close this dialog."
+msgstr "程式發生未處理的例外，可能是裝置連線問題或程式錯誤所造成。\n\n建議檢查裝置連線、確認使用正確的選項，並再次執行工具。\n關閉此對話框前，您可以在提示視窗中儲存輸出記錄。"
+
+#: common.cpp:124 common.cpp:1903 pages/page_automated_task.cpp:723
+#: pages/page_automated_task.cpp:789 pages/page_automated_task.cpp:891
+#: pages/page_automated_task.cpp:965 pages/page_automated_task.cpp:978
+#: pages/page_automated_task.cpp:1016 pages/page_pac_flash.cpp:85
+#: pages/page_pac_flash.cpp:151 pages/page_partition.cpp:443
+msgid "Warning"
+msgstr "警告"
+
+#: common.cpp:125
+msgid "You are running this tool without root permission!\nIt may cause device connecting issue without device rule(80-spd.rules)."
+msgstr "您目前以非 root 權限執行此工具！\n若缺少裝置規則 (80-spd.rules)，可能會發生裝置連線問題。"
+
+#: common.cpp:1023 pages/page_connect.cpp:103 pages/page_connect.cpp:444
+#: pages/page_connect.cpp:1100 pages/page_partition.cpp:1958
+#: pages/page_partition.cpp:2884 core/pac_extract.cpp:2407
+#: core/pac_extract.cpp:2487
+msgid "Confirm"
+msgstr "確認"
+
+#: common.cpp:1024
+msgid "Do you want to repair the leftover w_force partition name?"
+msgstr "是否要修復殘留的 w_force 分割區名稱？"
+
+#: common.cpp:1904
+msgid "w_force partition detected in Compatibility-method mode, please check the partitions!"
+msgstr "在相容性模式中偵測到 w_force 分割區，請檢查分割區！"
+
+#: ui/GtkWidgetHelper.cpp:327
+msgid "Select file"
+msgstr "選擇檔案"
+
+#: ui/GtkWidgetHelper.cpp:327
+msgid "Save file"
+msgstr "儲存檔案"
+
+#: ui/GtkWidgetHelper.cpp:330 ui/GtkWidgetHelper.cpp:350
+#: ui/GtkWidgetHelper.cpp:433 pages/page_automated_task.cpp:464
+msgid "_Cancel"
+msgstr "_取消"
+
+#: ui/GtkWidgetHelper.cpp:331 pages/page_automated_task.cpp:465
+msgid "_Open"
+msgstr "_開啟"
+
+#: ui/GtkWidgetHelper.cpp:331 ui/GtkWidgetHelper.cpp:434
+msgid "_Save"
+msgstr "_儲存"
+
+#: ui/GtkWidgetHelper.cpp:334 ui/GtkWidgetHelper.cpp:444
+#: pages/page_automated_task.cpp:474
+msgid "All files (*.*)"
+msgstr "所有檔案 (*.*)"
+
+#: ui/GtkWidgetHelper.cpp:348
+msgid "Select folder"
+msgstr "選擇資料夾"
+
+#: ui/GtkWidgetHelper.cpp:351
+msgid "_Select"
+msgstr "_選擇"
+
+#: ui/GtkWidgetHelper.cpp:431
+msgid "Saving files"
+msgstr "正在儲存檔案"
+
+#: ui/ui_common.cpp:217 pages/page_advanced_set.cpp:159
+#: pages/page_advanced_set.cpp:184 pages/page_advanced_set.cpp:206
+#: pages/page_advanced_set.cpp:216 pages/page_advanced_set.cpp:789
+#: pages/page_advanced_set.cpp:805 pages/page_automated_task.cpp:672
+#: pages/page_automated_task.cpp:741 pages/page_automated_task.cpp:743
+#: pages/page_automated_task.cpp:756 pages/page_automated_task.cpp:764
+#: pages/page_automated_task.cpp:808 pages/page_automated_task.cpp:810
+#: pages/page_automated_task.cpp:848 pages/page_automated_task.cpp:859
+#: pages/page_automated_task.cpp:866 pages/page_automated_task.cpp:882
+#: pages/page_connect.cpp:91 pages/page_connect.cpp:116
+#: pages/page_connect.cpp:394 pages/page_connect.cpp:458
+#: pages/page_pac_flash.cpp:74 pages/page_pac_flash.cpp:107
+#: pages/page_pac_flash.cpp:118 pages/page_pac_flash.cpp:135
+#: pages/page_pac_flash.cpp:161 pages/page_partition.cpp:435
+#: pages/page_partition.cpp:462 pages/page_partition.cpp:899
+#: pages/page_partition.cpp:904 pages/page_partition.cpp:932
+#: pages/page_partition.cpp:962 pages/page_partition.cpp:967
+#: pages/page_partition.cpp:972 pages/page_partition.cpp:1005
+#: pages/page_partition.cpp:1043 pages/page_partition.cpp:1104
+#: pages/page_partition.cpp:1133 pages/page_partition.cpp:1144
+#: pages/page_partition.cpp:1150 pages/page_partition.cpp:1171
+#: pages/page_partition.cpp:1188 pages/page_partition.cpp:1250
+#: pages/page_partition.cpp:1336 pages/page_partition.cpp:1347
+#: pages/page_partition.cpp:1353 pages/page_partition.cpp:1365
+#: pages/page_partition.cpp:1378 pages/page_partition.cpp:1396
+#: pages/page_partition.cpp:1482 pages/page_partition.cpp:1524
+#: pages/page_partition.cpp:1549 pages/page_partition.cpp:1559
+#: pages/page_partition.cpp:1636 pages/page_partition.cpp:1677
+#: pages/page_partition.cpp:1687 pages/page_partition.cpp:1708
+#: pages/page_partition.cpp:1770 pages/page_partition.cpp:1821
+#: pages/page_partition.cpp:1830 pages/page_partition.cpp:1886
+#: pages/page_partition.cpp:1890 pages/page_partition.cpp:1933
+#: pages/page_partition.cpp:1937 pages/page_partition.cpp:2797
+#: pages/page_partition.cpp:2812 pages/page_partition.cpp:2953
+#: pages/page_partition.cpp:3006 pages/page_partition.cpp:3035
+#: pages/page_partition.cpp:3040 pages/page_partition.cpp:3082
+#: core/logging.cpp:58 core/logging.cpp:64 core/pac_extract.cpp:811
+#: core/pac_extract.cpp:824 core/pac_extract.cpp:875 core/pac_extract.cpp:921
+#: core/pac_extract.cpp:952 core/pac_extract.cpp:993 core/pac_extract.cpp:1946
+#: core/pac_extract.cpp:2065 core/pac_extract.cpp:2153
+#: core/pac_extract.cpp:2165 core/pac_extract.cpp:2243
+#: core/pac_extract.cpp:2255
+msgid "Error"
+msgstr "錯誤"
+
+#: ui/ui_common.cpp:217
+msgid "Device unattached, exiting..."
+msgstr "裝置已中斷連接，正在結束..."
+
+#: ui/layout/bottom_bar.cpp:51
+msgid "POWEROFF"
+msgstr "關機"
+
+#: ui/layout/bottom_bar.cpp:57
+msgid "REBOOT"
+msgstr "重新開機"
+
+#: ui/layout/bottom_bar.cpp:63
+msgid "BOOT TO RECOVERY"
+msgstr "啟動至復原模式"
+
+#: ui/layout/bottom_bar.cpp:69
+msgid "BOOT TO FASTBOOT"
+msgstr "啟動至 Fastboot 模式"
+
+#: ui/layout/bottom_bar.cpp:110
+msgid "Remaining:"
+msgstr "剩餘："
+
+#: ui/layout/bottom_bar.cpp:133 pages/page_connect.cpp:1563
+msgid "Status: "
+msgstr "狀態： "
+
+#: ui/layout/bottom_bar.cpp:138 pages/page_automated_task.cpp:971
+#: pages/page_connect.cpp:1568
+msgid "Not connected"
+msgstr "未連線"
+
+#: ui/layout/bottom_bar.cpp:152 pages/page_connect.cpp:1573
+msgid "Mode: "
+msgstr "模式： "
+
+#: ui/layout/bottom_bar.cpp:157 pages/page_connect.cpp:1578
+msgid "BROM Not connected!!!"
+msgstr "BROM 未連線!!!"
+
+#: ui/layout/bottom_bar.cpp:210
+msgid "Progress:"
+msgstr "進度："
+
+#: pages/page_about.cpp:16
+msgid "About"
+msgstr "關於"
+
+#: pages/page_advanced_op.cpp:50 pages/page_advanced_op.cpp:65
+msgid "Device is not using VAB!"
+msgstr "裝置未使用 VAB！"
+
+#: pages/page_advanced_op.cpp:55 pages/page_advanced_op.cpp:70
+#: pages/page_connect.cpp:608 pages/page_connect.cpp:1083
+#: pages/page_connect.cpp:1087 pages/page_manual.cpp:202
+#: pages/page_partition.cpp:1810
+msgid "Tips"
+msgstr "提示"
+
+#: pages/page_advanced_op.cpp:55
+msgid "Current active partition set to Slot A!"
+msgstr "目前的活動分割區已設為 Slot A！"
+
+#: pages/page_advanced_op.cpp:70
+msgid "Current active partition set to Slot B!"
+msgstr "目前的活動分割區已設為 Slot B！"
+
+#: pages/page_advanced_op.cpp:87
+msgid "Repartition completed!"
+msgstr "重新分割完成！"
+
+#: pages/page_advanced_op.cpp:95 pages/page_advanced_set.cpp:67
+#: pages/page_advanced_set.cpp:68 pages/page_advanced_set.cpp:73
+#: pages/page_advanced_set.cpp:81 pages/page_advanced_set.cpp:88
+#: pages/page_advanced_set.cpp:93 pages/page_advanced_set.cpp:98
+#: pages/page_advanced_set.cpp:103 pages/page_advanced_set.cpp:108
+#: pages/page_advanced_set.cpp:128 pages/page_advanced_set.cpp:133
+#: pages/page_advanced_set.cpp:155 pages/page_advanced_set.cpp:180
+#: pages/page_advanced_set.cpp:202 pages/page_advanced_set.cpp:223
+#: pages/page_advanced_set.cpp:232 pages/page_automated_task.cpp:694
+#: pages/page_automated_task.cpp:737 pages/page_automated_task.cpp:804
+#: pages/page_automated_task.cpp:845 pages/page_automated_task.cpp:906
+#: pages/page_automated_task.cpp:1052 pages/page_connect.cpp:582
+#: pages/page_debug.cpp:56 pages/page_debug.cpp:76 pages/page_debug.cpp:93
+#: pages/page_debug.cpp:96 pages/page_pac_flash.cpp:115
+#: pages/page_partition.cpp:1328 pages/page_partition.cpp:1972
+#: pages/page_partition.cpp:2623 pages/page_partition.cpp:2853
+#: pages/page_partition.cpp:2878
+msgid "Info"
+msgstr "資訊"
+
+#: pages/page_advanced_op.cpp:95
+msgid "Repartition completed, and Compatibility-method mode disabled!"
+msgstr "重新分割完成，且已停用相容性模式！"
+
+#: pages/page_advanced_op.cpp:102 pages/page_partition.cpp:1818
+msgid "XML files (*.xml)"
+msgstr "XML 檔案 (*.xml)"
+
+#: pages/page_advanced_op.cpp:104 pages/page_log.cpp:14
+#: pages/page_manual.cpp:98 pages/page_partition.cpp:1821
+#: pages/page_partition.cpp:3035
+msgid "No save path selected!"
+msgstr "未選擇儲存路徑！"
+
+#: pages/page_advanced_op.cpp:116 pages/page_partition.cpp:1834
+msgid "Partition table export completed!"
+msgstr "分割區表匯出完成！"
+
+#: pages/page_advanced_op.cpp:132
+msgid "Advanced Operation"
+msgstr "進階操作"
+
+#: pages/page_advanced_op.cpp:161
+msgid "Toggle the A/B partition boot settings"
+msgstr "切換 A/B 分割區開機設定"
+
+#: pages/page_advanced_op.cpp:173
+msgid "Boot A partitons"
+msgstr "啟動 A 分割區"
+
+#: pages/page_advanced_op.cpp:178
+msgid "Boot B partitions"
+msgstr "啟動 B 分割區"
+
+#: pages/page_advanced_op.cpp:193
+msgid "Repartition"
+msgstr "重新分割"
+
+#: pages/page_advanced_op.cpp:202
+msgid "XML part info file path"
+msgstr "XML 分割區資訊檔案路徑"
+
+#: pages/page_advanced_op.cpp:225
+msgid "START"
+msgstr "開始"
+
+#: pages/page_advanced_op.cpp:233 pages/page_partition.cpp:2145
+msgid "Extract part info to a XML file (if support)"
+msgstr "擷取分割區資訊至 XML 檔案 (若支援)"
+
+#: pages/page_advanced_set.cpp:67
+msgid "Successfully enabled raw data mode"
+msgstr "已成功啟用 Rawdata 模式"
+
+#: pages/page_advanced_set.cpp:68
+msgid "Failed to enable raw data mode, please set value!"
+msgstr "啟用 Rawdata 模式失敗，請設定數值！"
+
+#: pages/page_advanced_set.cpp:73
+msgid "Successfully disabled raw data mode"
+msgstr "已成功停用 Rawdata 模式"
+
+#: pages/page_advanced_set.cpp:81
+msgid "Enabled transcode successfully"
+msgstr "已成功啟用轉碼"
+
+#: pages/page_advanced_set.cpp:88
+msgid "Disabled transcode successfully"
+msgstr "已成功停用轉碼"
+
+#: pages/page_advanced_set.cpp:93 pages/page_advanced_set.cpp:98
+#: pages/page_advanced_set.cpp:103 pages/page_advanced_set.cpp:108
+msgid "Set successfully"
+msgstr "設定成功"
+
+#: pages/page_advanced_set.cpp:128
+msgid "Force flash enabled"
+msgstr "已啟用強制燒錄"
+
+#: pages/page_advanced_set.cpp:133
+msgid "Force flash disabled"
+msgstr "已停用強制燒錄"
+
+#: pages/page_advanced_set.cpp:155
+msgid "Config cleaned successfully, please restart program."
+msgstr "設定清理成功，請重新啟動程式。"
+
+#: pages/page_advanced_set.cpp:159 pages/page_advanced_set.cpp:206
+msgid "Could not load config"
+msgstr "無法載入設定"
+
+#: pages/page_advanced_set.cpp:180
+msgid "Config imported successfully, please restart program."
+msgstr "設定匯入成功，請重新啟動程式。"
+
+#: pages/page_advanced_set.cpp:184
+msgid "Could not import config"
+msgstr "無法匯入設定"
+
+#: pages/page_advanced_set.cpp:202
+msgid "Config saved successfully."
+msgstr "設定儲存成功。"
+
+#: pages/page_advanced_set.cpp:216
+msgid "NAND ID cannot be empty."
+msgstr "NAND ID 不可為空。"
+
+#: pages/page_advanced_set.cpp:223
+msgid "NAND ID set successfully."
+msgstr "NAND ID 設定成功。"
+
+#: pages/page_advanced_set.cpp:232
+msgid "NAND ID recovered successfully."
+msgstr "NAND ID 復原成功。"
+
+#: pages/page_advanced_set.cpp:240
+msgid "Advanced Settings"
+msgstr "進階設定"
+
+#: pages/page_advanced_set.cpp:309
+msgid "Data block size"
+msgstr "資料區塊大小"
+
+#: pages/page_advanced_set.cpp:338 pages/page_advanced_set.cpp:386
+#: pages/page_advanced_set.cpp:613
+msgid "Value:"
+msgstr "數值："
+
+#: pages/page_advanced_set.cpp:355
+msgid "Reset to default block size"
+msgstr "重設為預設區塊大小"
+
+#: pages/page_advanced_set.cpp:367
+msgid "Rawdata Mode --- Value support: {1, 2}"
+msgstr "Rawdata 模式 --- 支援數值：{1, 2}"
+
+#: pages/page_advanced_set.cpp:376
+msgid "Enable Rawdata mode"
+msgstr "啟用 Rawdata 模式"
+
+#: pages/page_advanced_set.cpp:381
+msgid "Disable Rawdata mode"
+msgstr "停用 Rawdata 模式"
+
+#: pages/page_advanced_set.cpp:413
+msgid "Transcode --- FDL1/2"
+msgstr "轉碼 --- FDL1/2"
+
+#: pages/page_advanced_set.cpp:422
+msgid "Enable transcode - FDL1"
+msgstr "啟用轉碼 - FDL1"
+
+#: pages/page_advanced_set.cpp:427
+msgid "Disable transcode --- FDL2"
+msgstr "停用轉碼 --- FDL2"
+
+#: pages/page_advanced_set.cpp:443
+msgid "Charging Mode --- BROM"
+msgstr "充電模式 --- BROM"
+
+#: pages/page_advanced_set.cpp:452
+msgid "Enable Charging mode --- BROM"
+msgstr "啟用充電模式 --- BROM"
+
+#: pages/page_advanced_set.cpp:457
+msgid "Disable Charging mode --- BROM"
+msgstr "停用充電模式 --- BROM"
+
+#: pages/page_advanced_set.cpp:473
+msgid "Send End Data"
+msgstr "傳送 End Data"
+
+#: pages/page_advanced_set.cpp:482
+msgid "Enable sending end data"
+msgstr "啟用傳送 End Data"
+
+#: pages/page_advanced_set.cpp:487
+msgid "Disable sending end data"
+msgstr "停用傳送 End Data"
+
+#: pages/page_advanced_set.cpp:503
+msgid "Operation timeout"
+msgstr "操作逾時"
+
+#: pages/page_advanced_set.cpp:528
+msgid "A/B Part read/flash manually set --- FDL2"
+msgstr "A/B 分割區讀取/燒錄手動設定 --- FDL2"
+
+#: pages/page_advanced_set.cpp:537
+msgid "Not VAB --- FDL2"
+msgstr "非 VAB --- FDL2"
+
+#: pages/page_advanced_set.cpp:542
+msgid "A Parts --- FDL2"
+msgstr "A 分割區 --- FDL2"
+
+#: pages/page_advanced_set.cpp:547
+msgid "B Parts --- FDL2"
+msgstr "B 分割區 --- FDL2"
+
+#: pages/page_advanced_set.cpp:564
+msgid "Force flash Settings"
+msgstr "強制燒錄設定"
+
+#: pages/page_advanced_set.cpp:573
+msgid "Enable Force Flash"
+msgstr "啟用強制燒錄"
+
+#: pages/page_advanced_set.cpp:578
+msgid "Disable Force Flash"
+msgstr "停用強制燒錄"
+
+#: pages/page_advanced_set.cpp:594
+msgid "NAND ID Settings"
+msgstr "NAND ID 設定"
+
+#: pages/page_advanced_set.cpp:603
+msgid "Set NAND ID"
+msgstr "設定 NAND ID"
+
+#: pages/page_advanced_set.cpp:608
+msgid "Recover default NAND ID"
+msgstr "復原預設 NAND ID"
+
+#: pages/page_advanced_set.cpp:641
+msgid "Config Settings"
+msgstr "設定選項"
+
+#: pages/page_advanced_set.cpp:650
+msgid "Clean config settings"
+msgstr "清除設定"
+
+#: pages/page_advanced_set.cpp:655
+msgid "Import config settings"
+msgstr "匯入設定"
+
+#: pages/page_advanced_set.cpp:660
+msgid "Save config settings to file"
+msgstr "將設定儲存至檔案"
+
+#: pages/page_advanced_set.cpp:790
+msgid "Failed to create config service."
+msgstr "建立設定服務失敗。"
+
+#: pages/page_automated_task.cpp:98
+msgid "Partition size is empty."
+msgstr "分割區大小為空。"
+
+#: pages/page_automated_task.cpp:106 pages/page_automated_task.cpp:120
+msgid "Invalid partition size: "
+msgstr "分割區大小無效： "
+
+#: pages/page_automated_task.cpp:125
+msgid "Partition size is too large: "
+msgstr "分割區大小過大： "
+
+#: pages/page_automated_task.cpp:191
+msgid "package.json is missing in the ZIP archive."
+msgstr "ZIP 壓縮檔中缺少 package.json。"
+
+#: pages/page_automated_task.cpp:198
+msgid "Failed to parse package.json: "
+msgstr "解析 package.json 失敗： "
+
+#: pages/page_automated_task.cpp:201
+msgid "package.json must be a JSON object."
+msgstr "package.json 必須是 JSON 物件。"
+
+#: pages/page_automated_task.cpp:209
+msgid "package.json field must be a string: "
+msgstr "package.json 欄位必須是字串： "
+
+#: pages/page_automated_task.cpp:222
+msgid "package.json field \"type\" is required."
+msgstr "package.json 欄位 \"type\" 為必填。"
+
+#: pages/page_automated_task.cpp:227
+msgid "Unsupported package type: "
+msgstr "不支援的套件類型： "
+
+#: pages/page_automated_task.cpp:229
+msgid " (expected write_part, single_act, fdl_exec or fdl_exec_wpart)."
+msgstr " (預期為 write_part、single_act、fdl_exec 或 fdl_exec_wpart)。"
+
+#: pages/page_automated_task.cpp:235
+msgid "package.json field \"actions\" must be a non-empty array."
+msgstr "package.json 欄位 \"actions\" 必須是非空陣列。"
+
+#: pages/page_automated_task.cpp:243
+msgid "package.json field \"partitions\" must be an array."
+msgstr "package.json 欄位 \"partitions\" 必須是陣列。"
+
+#: pages/page_automated_task.cpp:249
+msgid "package.json partitions entries must be [name, size] pairs."
+msgstr "package.json 的 partitions 項目必須是 [name, size] 配對。"
+
+#: pages/page_automated_task.cpp:257
+msgid "package.json partition name must not be empty."
+msgstr "package.json 的分割區名稱不可為空。"
+
+#: pages/page_automated_task.cpp:261
+msgid "The package partition list must not contain splloader."
+msgstr "套件的分割區清單不可包含 splloader。"
+
+#: pages/page_automated_task.cpp:286
+msgid "write_part package requires an images folder in the ZIP archive."
+msgstr "write_part 套件需要在 ZIP 壓縮檔中包含 images 資料夾。"
+
+#: pages/page_automated_task.cpp:301
+msgid "fdl_exec package requires at least one fdl command."
+msgstr "fdl_exec 套件至少需要一個 fdl 命令。"
+
+#: pages/page_automated_task.cpp:318
+msgid "fdl_exec_wpart package requires a fdl folder in the ZIP archive."
+msgstr "fdl_exec_wpart 套件需要在 ZIP 壓縮檔中包含 fdl 資料夾。"
+
+#: pages/page_automated_task.cpp:319
+msgid "fdl_exec package requires a fdl folder in the ZIP archive."
+msgstr "fdl_exec 套件需要在 ZIP 壓縮檔中包含 fdl 資料夾。"
+
+#: pages/page_automated_task.cpp:323
+msgid "fdl_exec_wpart package requires an images folder in the ZIP archive."
+msgstr "fdl_exec_wpart 套件需要在 ZIP 壓縮檔中包含 images 資料夾。"
+
+#: pages/page_automated_task.cpp:336 pages/page_automated_task.cpp:1093
+#: pages/page_automated_task.cpp:1271
+msgid "Unknown"
+msgstr "未知"
+
+#: pages/page_automated_task.cpp:463
+msgid "Select ZIP archive"
+msgstr "選擇 ZIP 壓縮檔"
+
+#: pages/page_automated_task.cpp:468 pages/page_automated_task.cpp:821
+msgid "ZIP archive (*.zip)"
+msgstr "ZIP 壓縮檔 (*.zip)"
+
+#: pages/page_automated_task.cpp:672 pages/page_automated_task.cpp:756
+msgid "Please select a ZIP archive first."
+msgstr "請先選擇 ZIP 壓縮檔。"
+
+#: pages/page_automated_task.cpp:694
+msgid "Please select a folder to extract the ZIP archive."
+msgstr "請選擇要解壓縮 ZIP 壓縮檔的資料夾。"
+
+#: pages/page_automated_task.cpp:724 pages/page_automated_task.cpp:790
+#: pages/page_automated_task.cpp:1017
+msgid "Cannot verify package compatibility: device is not connected or the partition table is empty."
+msgstr "無法驗證套件相容性：裝置未連線或分割區表為空。"
+
+#: pages/page_automated_task.cpp:738
+msgid "ZIP archive extracted successfully."
+msgstr "ZIP 壓縮檔解壓縮成功。"
+
+#: pages/page_automated_task.cpp:744
+msgid "Failed to extract ZIP archive."
+msgstr "解壓縮 ZIP 壓縮檔失敗。"
+
+#: pages/page_automated_task.cpp:764 pages/page_automated_task.cpp:860
+msgid "The package has not been extracted yet."
+msgstr "套件尚未解壓縮。"
+
+#: pages/page_automated_task.cpp:805
+msgid "Package check passed. Start unlocked."
+msgstr "套件檢查通過。開始按鈕已解鎖。"
+
+#: pages/page_automated_task.cpp:811
+msgid "Failed to re-check ZIP archive."
+msgstr "重新檢查 ZIP 壓縮檔失敗。"
+
+#: pages/page_automated_task.cpp:846
+msgid "Example ZIP archive created successfully."
+msgstr "範例 ZIP 壓縮檔建立成功。"
+
+#: pages/page_automated_task.cpp:866
+msgid "Please select at least one task."
+msgstr "請至少選擇一個任務。"
+
+#: pages/page_automated_task.cpp:883
+msgid "The fdl command must be selected before the compatibility check."
+msgstr "相容性檢查前必須先選擇 fdl 命令。"
+
+#: pages/page_automated_task.cpp:892
+msgid "Please confirm that this package's actions and partition images are harmless. Flashing a wrong or corrupted automated task may damage the device.\nDevice damage caused by this automated package is solely the user's responsibility."
+msgstr "請確認此套件的動作與分割區映像檔無害。燒錄錯誤或損壞的自動化任務可能會損壞裝置。\n因使用此自動化套件而造成的裝置損壞，完全由使用者自行負責。"
+
+#: pages/page_automated_task.cpp:914
+msgid "Automated task running..."
+msgstr "自動化任務執行中..."
+
+#: pages/page_automated_task.cpp:929
+msgid "Automated task: "
+msgstr "自動化任務： "
+
+#: pages/page_automated_task.cpp:962
+msgid "Automated task failed"
+msgstr "自動化任務失敗"
+
+#: pages/page_automated_task.cpp:964
+msgid "Automated task failed: "
+msgstr "自動化任務失敗： "
+
+#: pages/page_automated_task.cpp:970
+msgid "Device disconnected"
+msgstr "裝置已中斷連線"
+
+#: pages/page_automated_task.cpp:979
+msgid "Device disconnected. All controls have been disabled. Please reconnect the device and restart the tool."
+msgstr "裝置已中斷連線。所有控制項均已停用。請重新連接裝置並重新啟動工具。"
+
+#: pages/page_automated_task.cpp:1003
+msgid "Checking package compatibility..."
+msgstr "正在檢查套件相容性..."
+
+#: pages/page_automated_task.cpp:1030
+msgid "Package compatibility check failed"
+msgstr "套件相容性檢查失敗"
+
+#: pages/page_automated_task.cpp:1049 pages/page_automated_task.cpp:1053
+msgid "Automated task completed."
+msgstr "自動化任務完成。"
+
+#: pages/page_automated_task.cpp:1061
+msgid "Failed to execute automated task."
+msgstr "執行自動化任務失敗。"
+
+#: pages/page_automated_task.cpp:1165
+msgid "Automated task"
+msgstr "自動化任務"
+
+#: pages/page_automated_task.cpp:1172
+msgid "Partition List"
+msgstr "分割區清單"
+
+#: pages/page_automated_task.cpp:1190 pages/page_pac_flash.cpp:279
+#: pages/page_partition.cpp:2077 pages/page_partition.cpp:2561
+#: pages/page_partition.cpp:2681 core/pac_extract.cpp:1324
+msgid "Partition Name"
+msgstr "分割區名稱"
+
+#: pages/page_automated_task.cpp:1191 pages/page_pac_flash.cpp:280
+#: pages/page_partition.cpp:2078
+msgid "Size"
+msgstr "大小"
+
+#: pages/page_automated_task.cpp:1192 pages/page_automated_task.cpp:1287
+#: pages/page_pac_flash.cpp:281 pages/page_partition.cpp:2079
+msgid "Type"
+msgstr "類型"
+
+#: pages/page_automated_task.cpp:1193 core/pac_extract.cpp:1325
+msgid "Device Size"
+msgstr "裝置大小"
+
+#: pages/page_automated_task.cpp:1215
+msgid "Package File Path"
+msgstr "套件檔案路徑"
+
+#: pages/page_automated_task.cpp:1233
+msgid "Load"
+msgstr "載入"
+
+#: pages/page_automated_task.cpp:1243
+msgid "Create Example ZIP"
+msgstr "建立範例 ZIP"
+
+#: pages/page_automated_task.cpp:1253
+msgid "Package Info"
+msgstr "套件資訊"
+
+#: pages/page_automated_task.cpp:1283
+msgid "Package name"
+msgstr "套件名稱"
+
+#: pages/page_automated_task.cpp:1284
+msgid "Author"
+msgstr "作者"
+
+#: pages/page_automated_task.cpp:1285
+msgid "Version"
+msgstr "版本"
+
+#: pages/page_automated_task.cpp:1286
+msgid "Contact"
+msgstr "聯絡資訊"
+
+#: pages/page_automated_task.cpp:1292
+msgid "Task Selection"
+msgstr "任務選擇"
+
+#: pages/page_automated_task.cpp:1307 pages/page_pac_flash.cpp:278
+msgid "Select"
+msgstr "選擇"
+
+#: pages/page_automated_task.cpp:1308
+msgid "Task Name"
+msgstr "任務名稱"
+
+#: pages/page_automated_task.cpp:1315
+msgid "Re-check Package"
+msgstr "重新檢查套件"
+
+#: pages/page_automated_task.cpp:1323
+msgid "Start"
+msgstr "開始"
+
+#: pages/page_automated_task.cpp:1335 pages/page_log.cpp:38
+msgid "Log"
+msgstr "記錄"
+
+#: pages/page_connect.cpp:91 pages/page_connect.cpp:116
+#: pages/page_connect.cpp:394 pages/page_connect.cpp:458
+#: pages/page_pac_flash.cpp:74 core/pac_extract.cpp:2165
+#: core/pac_extract.cpp:2255
+msgid "File does not exist."
+msgstr "檔案不存在。"
+
+#: pages/page_connect.cpp:104 pages/page_connect.cpp:445
+msgid "Device can be booted without FDL in SPRD4 mode, continue?"
+msgstr "在 SPRD4 模式下，裝置可在沒有 FDL 的情況下開機，是否繼續？"
+
+#: pages/page_connect.cpp:336
+msgid "FDL2 Executed"
+msgstr "FDL2 已執行"
+
+#: pages/page_connect.cpp:337
+msgid "FDL2 executed successfully!"
+msgstr "FDL2 執行成功！"
+
+#: pages/page_connect.cpp:515
+msgid "High Speed Mode Enabled"
+msgstr "已啟用高速模式"
+
+#: pages/page_connect.cpp:516
+msgid "Do not set block size manually in high speed mode!"
+msgstr "高速模式下請勿手動設定區塊大小！"
+
+#: pages/page_connect.cpp:571
+msgid "FDL1 Executed"
+msgstr "FDL1 已執行"
+
+#: pages/page_connect.cpp:571
+msgid "FDL1 executed successfully!"
+msgstr "FDL1 執行成功！"
+
+#: pages/page_connect.cpp:583
+msgid "Force flash enabled due to EXEC_ADDR mode set."
+msgstr "因已設定 EXEC_ADDR 模式，強制燒錄已啟用。"
+
+#: pages/page_connect.cpp:610
+msgid "You have entered Reconnect Mode, which only supports compatibility-method partition list retrieval, and [storage mode/slot mode] can not be gotten!"
+msgstr "您已進入重新連線模式，此模式僅支援以相容性方式取得分割區清單，無法取得 [儲存模式/slot 模式]！"
+
+#: pages/page_connect.cpp:1000
+msgid "Successfully connected"
+msgstr "連線成功"
+
+#: pages/page_connect.cpp:1001
+msgid "Device already connected! Some advanced settings opened!"
+msgstr "裝置已連線！部分進階設定已開啟！"
+
+#: pages/page_connect.cpp:1083
+msgid "Please execute FDL file to continue!"
+msgstr "請執行 FDL 檔案以繼續！"
+
+#: pages/page_connect.cpp:1089
+msgid "Since your device is in SPRD4 mode, you can choose to skip FDL setting and directly execute FDL, but not all devices support that, please proceed with caution!"
+msgstr "由於您的裝置處於 SPRD4 模式，您可以選擇略過 FDL 設定並直接執行 FDL，但並非所有裝置都支援，請謹慎操作！"
+
+#: pages/page_connect.cpp:1101
+msgid "Last FDL path and addr Info detected, do you want to load FDL to FDL2 mode automatically?"
+msgstr "偵測到上次的 FDL 路徑與位址資訊，是否要自動載入 FDL 至 FDL2 模式？"
+
+#: pages/page_connect.cpp:1152
+msgid "Connect"
+msgstr "連線"
+
+#: pages/page_connect.cpp:1173
+msgid "Welcome to SFD Tool GUI!"
+msgstr "歡迎使用 SFD Tool GUI！"
+
+#: pages/page_connect.cpp:1182
+msgid "Please connect your device with BROM mode"
+msgstr "請以 BROM 模式連接您的裝置"
+
+#: pages/page_connect.cpp:1190
+msgid "Press and hold the volume up or down keys and the power key to connect"
+msgstr "按住音量增加或減少鍵以及電源鍵以連接"
+
+#: pages/page_connect.cpp:1209
+msgid "FDL Send Settings"
+msgstr "FDL 傳送設定"
+
+#: pages/page_connect.cpp:1222
+msgid "FDL File Path :"
+msgstr "FDL 檔案路徑："
+
+#: pages/page_connect.cpp:1256
+msgid "FDL Send Address :"
+msgstr "FDL 傳送位址："
+
+#: pages/page_connect.cpp:1283
+msgid "Execute"
+msgstr "執行"
+
+#: pages/page_connect.cpp:1304
+msgid "EXEC_ADDR Options"
+msgstr "EXEC_ADDR 選項"
+
+#: pages/page_connect.cpp:1318
+msgid "Try to use EXEC_ADDR"
+msgstr "嘗試使用 EXEC_ADDR"
+
+#: pages/page_connect.cpp:1344
+msgid "Enable EXEC_ADDR v2"
+msgstr "啟用 EXEC_ADDR v2"
+
+#: pages/page_connect.cpp:1370
+msgid "EXEC_ADDR Binary File Address"
+msgstr "EXEC_ADDR 二進位檔位址"
+
+#: pages/page_connect.cpp:1410
+msgid "SPRD4 Options"
+msgstr "SPRD4 選項"
+
+#: pages/page_connect.cpp:1424
+msgid "Kick device to SPRD4"
+msgstr "讓裝置進入 SPRD4"
+
+#: pages/page_connect.cpp:1441
+msgid "Kick One-time Mode"
+msgstr "觸發單次模式"
+
+#: pages/page_connect.cpp:1458
+msgid "EXEC_ADDR executable Addr"
+msgstr "EXEC_ADDR 可執行檔位址"
+
+#: pages/page_connect.cpp:1495
+msgid "CONNECT"
+msgstr "連線"
+
+#: pages/page_connect.cpp:1504
+msgid "Wait connection time (s):"
+msgstr "等待連線時間 (秒)："
+
+#: pages/page_debug.cpp:105
+msgid "Debug Options"
+msgstr "除錯選項"
+
+#: pages/page_debug.cpp:137
+msgid "Pactime"
+msgstr "PAC 時間"
+
+#: pages/page_debug.cpp:146
+msgid "Get pactime"
+msgstr "取得 PAC 時間"
+
+#: pages/page_debug.cpp:158
+msgid "Chip UID"
+msgstr "晶片 UID"
+
+#: pages/page_debug.cpp:167
+msgid "Get chip UID"
+msgstr "取得晶片 UID"
+
+#: pages/page_debug.cpp:179
+msgid "Storage Check"
+msgstr "儲存裝置檢查"
+
+#: pages/page_debug.cpp:188
+msgid "Check if NAND Storage"
+msgstr "檢查是否為 NAND 儲存裝置"
+
+#: pages/page_debug.cpp:198
+msgid "Debug Options Page\nThis page contains device debugging functions"
+msgstr "除錯選項頁面\n此頁面包含裝置除錯功能"
+
+#: pages/page_log.cpp:12
+msgid "Text files (*.txt)"
+msgstr "文字檔 (*.txt)"
+
+#: pages/page_log.cpp:21
+msgid "Failed to save log file!"
+msgstr "儲存記錄檔失敗！"
+
+#: pages/page_log.cpp:25
+msgid "Log export completed!"
+msgstr "記錄匯出完成！"
+
+#: pages/page_log.cpp:72
+msgid "Export"
+msgstr "匯出"
+
+#: pages/page_log.cpp:77
+msgid "Clear"
+msgstr "清除"
+
+#: pages/page_manual.cpp:45
+msgid "No partition image file selected!"
+msgstr "未選擇分割區映像檔！"
+
+#: pages/page_manual.cpp:49 pages/page_manual.cpp:102 pages/page_manual.cpp:168
+msgid "No partition name specified!"
+msgstr "未指定分割區名稱！"
+
+#: pages/page_manual.cpp:75 pages/page_partition.cpp:936
+msgid "Partition write completed!"
+msgstr "分割區寫入完成！"
+
+#: pages/page_manual.cpp:146
+msgid "Partition read completed!"
+msgstr "分割區讀取完成！"
+
+#: pages/page_manual.cpp:182 pages/page_partition.cpp:1047
+msgid "Partition erase completed!"
+msgstr "分割區抹除完成！"
+
+#: pages/page_manual.cpp:202 pages/page_partition.cpp:1810
+msgid "Current partition operation cancelled!"
+msgstr "目前的分割區操作已取消！"
+
+#: pages/page_manual.cpp:210
+msgid "Manually Operate"
+msgstr "手動操作"
+
+#: pages/page_manual.cpp:244
+msgid "Write partition"
+msgstr "寫入分割區"
+
+#: pages/page_manual.cpp:255 pages/page_manual.cpp:327
+#: pages/page_manual.cpp:369
+msgid "Partition name:"
+msgstr "分割區名稱："
+
+#: pages/page_manual.cpp:272 pages/page_partition.cpp:2562
+#: pages/page_partition.cpp:2682
+msgid "Image file path:"
+msgstr "映像檔路徑："
+
+#: pages/page_manual.cpp:301 pages/page_partition.cpp:2100
+#: pages/page_partition.cpp:2185 pages/page_partition.cpp:2535
+msgid "WRITE"
+msgstr "寫入"
+
+#: pages/page_manual.cpp:316
+msgid "Extract partition"
+msgstr "擷取分割區"
+
+#: pages/page_manual.cpp:343 pages/page_partition.cpp:2115
+#: pages/page_partition.cpp:2211
+msgid "EXTRACT"
+msgstr "擷取"
+
+#: pages/page_manual.cpp:358
+msgid "Erase partition"
+msgstr "抹除分割區"
+
+#: pages/page_manual.cpp:385 pages/page_partition.cpp:2110
+#: pages/page_partition.cpp:2242
+msgid "ERASE"
+msgstr "抹除"
+
+#: pages/page_manual.cpp:397 pages/page_partition.cpp:2150
+#: pages/page_partition.cpp:2534
+msgid "Cancel"
+msgstr "取消"
+
+#: pages/page_pac_flash.cpp:86
+msgid "Loading from an unpacked PAC folder has limitations:\n\n- The original PAC file table is unavailable; IDs, file names, sizes and FDL/RDA addresses are inferred from XML and file names.\n- Entries that cannot be matched reliably are skipped with a warning (no guessing).\n- Files are matched by filename/XML hints only (no forced matching). If the vendor uses filenames unrelated to partition names/IDs, they cannot be matched and will be skipped.\n- Features that need the original PAC file, such as APR timestamp and PAC integrity/CRC checks, are skipped or degraded.\n\nUse the original .pac file when exact behavior is required."
+msgstr "從已解壓縮的 PAC 資料夾載入有其限制：\n\n- 無法取得原始 PAC 檔案表；ID、檔案名稱、大小與 FDL/RDA 位址是依據 XML 與檔案名稱推斷。\n- 無法可靠比對的項目會略過並發出警告（不作猜測）。\n- 檔案僅依檔案名稱/XML 提示進行比對（不強制比對）。如果廠商使用的檔案名稱與分割區名稱/ID 無關，就無法比對並會被略過。\n- 需要原始 PAC 檔案的功能（例如 APR 時間戳記與 PAC 完整性/CRC 檢查）會略過或降級。\n\n若需要精確的行為，請使用原始的 .pac 檔案。"
+
+#: pages/page_pac_flash.cpp:102 pages/page_pac_flash.cpp:128
+#: core/pac_extract.cpp:2931
+msgid "Success"
+msgstr "成功"
+
+#: pages/page_pac_flash.cpp:102
+msgid "PAC folder loaded successfully."
+msgstr "PAC 資料夾載入成功。"
+
+#: pages/page_pac_flash.cpp:107
+msgid "Failed to load PAC folder."
+msgstr "PAC 資料夾載入失敗。"
+
+#: pages/page_pac_flash.cpp:115
+msgid "Please select a folder to unpack the PAC file."
+msgstr "請選擇要解壓縮 PAC 檔案的資料夾。"
+
+#: pages/page_pac_flash.cpp:118
+msgid "No folder selected."
+msgstr "未選擇資料夾。"
+
+#: pages/page_pac_flash.cpp:128
+msgid "PAC unpacked successfully."
+msgstr "PAC 解壓縮成功。"
+
+#: pages/page_pac_flash.cpp:135
+msgid "Failed to unpack PAC."
+msgstr "PAC 解壓縮失敗。"
+
+#: pages/page_pac_flash.cpp:152
+msgid "This ini has no usable [ISE]/[ISE_DATA] section (Data/File/Size). ISE generation will be skipped."
+msgstr "此 ini 沒有可用的 [ISE]/[ISE_DATA] 區段 (Data/File/Size)。將略過 ISE 產生。"
+
+#: pages/page_pac_flash.cpp:161
+msgid "Please unpack the PAC file first."
+msgstr "請先解壓縮 PAC 檔案。"
+
+#: pages/page_pac_flash.cpp:186
+msgid "PAC Flash"
+msgstr "PAC 燒錄"
+
+#: pages/page_pac_flash.cpp:203
+msgid "PAC File"
+msgstr "PAC 檔案"
+
+#: pages/page_pac_flash.cpp:213
+msgid "PAC File Path"
+msgstr "PAC 檔案路徑"
+
+#: pages/page_pac_flash.cpp:237
+msgid "Unpack PAC"
+msgstr "解壓縮 PAC"
+
+#: pages/page_pac_flash.cpp:247
+msgid "Load from a folder"
+msgstr "從資料夾載入"
+
+#: pages/page_pac_flash.cpp:251
+msgid "Load an already-unpacked PAC directory. The '...' button then selects a folder and no extraction path is requested."
+msgstr "載入已解壓縮的 PAC 目錄。此時按 '...' 按鈕會選擇資料夾，且不會要求輸入解壓縮路徑。"
+
+#: pages/page_pac_flash.cpp:260
+msgid "Please check partitions to flash"
+msgstr "請勾選要燒錄的分割區"
+
+#: pages/page_pac_flash.cpp:292
+msgid "Flash Operation"
+msgstr "燒錄操作"
+
+#: pages/page_pac_flash.cpp:300
+msgid "Merge NV if supported"
+msgstr "若支援則合併 NV"
+
+#: pages/page_pac_flash.cpp:305
+msgid "Repartition if needed"
+msgstr "視需要重新分割"
+
+#: pages/page_pac_flash.cpp:311
+msgid "Write PhaseCheck (production info)"
+msgstr "寫入 PhaseCheck (生產資訊)"
+
+#: pages/page_pac_flash.cpp:314
+msgid "Generate 8K phase-check data with the built-in PhaseCheck.ini default and write it to miscdata."
+msgstr "使用內建的 PhaseCheck.ini 預設值產生 8K PhaseCheck 資料，並寫入 miscdata。"
+
+#: pages/page_pac_flash.cpp:319
+msgid "Write ProdNV (overwrites IMEI/SN)"
+msgstr "寫入 ProdNV (覆寫 IMEI/SN)"
+
+#: pages/page_pac_flash.cpp:322
+msgid "Write the ProdNV image from the PAC. It overwrites the device IMEI/SN and production data; off by default."
+msgstr "從 PAC 寫入 ProdNV 映像檔。此操作會覆寫裝置的 IMEI/SN 與生產資料；預設為關閉。"
+
+#: pages/page_pac_flash.cpp:326
+msgid "Write APR info (PAC build time)"
+msgstr "寫入 APR 資訊 (PAC 建置時間)"
+
+#: pages/page_pac_flash.cpp:329
+msgid "Send BSL_CMD_WRITE_APR_INFO with the PAC file build time (needs <APR>1</APR> in the PAC XML)."
+msgstr "傳送 BSL_CMD_WRITE_APR_INFO 並附上 PAC 檔案建置時間 (PAC XML 中需有 <APR>1</APR>)。"
+
+#: pages/page_pac_flash.cpp:335
+msgid "Select ISE ini (optional)"
+msgstr "選擇 ISE ini (選填)"
+
+#: pages/page_pac_flash.cpp:339
+msgid "No ini selected"
+msgstr "未選擇 ini"
+
+#: pages/page_pac_flash.cpp:351
+msgid "Write ISE (generate from [ISE] section of the selected ini)"
+msgstr "寫入 ISE (從所選 ini 的 [ISE] 區段產生)"
+
+#: pages/page_pac_flash.cpp:354
+msgid "Off: keep the shell warning and write nothing. On: read [ISE]/[ISE_DATA] from the selected ini (Data=<hex>, File=<path> or Size=<bytes>) and write it to the ISE partitions."
+msgstr "關閉：保留 shell 警告且不寫入任何內容。開啟：從所選 ini 讀取 [ISE]/[ISE_DATA] (Data=<hex>、File=<path> 或 Size=<bytes>)，並寫入 ISE 分割區。"
+
+#: pages/page_pac_flash.cpp:359
+msgid "START PAC Flash"
+msgstr "開始 PAC 燒錄"
+
+#: pages/page_partition.cpp:64 pages/page_partition.cpp:65
+#: pages/page_partition.cpp:66 pages/page_partition.cpp:67
+msgid "Processing..."
+msgstr "處理中..."
+
+#: pages/page_partition.cpp:68
+msgid "Modify partition table"
+msgstr "修改分割區表"
+
+#: pages/page_partition.cpp:76 pages/page_partition.cpp:77
+#: pages/page_partition.cpp:79 pages/page_partition.cpp:2334
+#: pages/page_partition.cpp:2394 pages/page_partition.cpp:2471
+msgid "Modify"
+msgstr "修改"
+
+#: pages/page_partition.cpp:78 pages/page_partition.cpp:2430
+msgid "Delete"
+msgstr "刪除"
+
+#: pages/page_partition.cpp:435
+msgid "Device context not ready."
+msgstr "裝置內容未就緒。"
+
+#: pages/page_partition.cpp:444 pages/page_partition.cpp:463
+msgid "No partition table loaded on the current device."
+msgstr "目前的裝置未載入分割區表。"
+
+#: pages/page_partition.cpp:513
+msgid "Failed to open image file."
+msgstr "開啟映像檔失敗。"
+
+#: pages/page_partition.cpp:525
+msgid "Failed to read image file."
+msgstr "讀取映像檔失敗。"
+
+#: pages/page_partition.cpp:587 pages/page_partition.cpp:661
+msgid "Image file is empty."
+msgstr "映像檔為空。"
+
+#: pages/page_partition.cpp:588 pages/page_partition.cpp:665
+msgid "Image size does not match the current partition size."
+msgstr "映像檔大小與目前的分割區大小不符。"
+
+#: pages/page_partition.cpp:592 pages/page_partition.cpp:669
+msgid "All bytes are 0x00; this may be normal for an empty or erased partition."
+msgstr "所有位元組均為 0x00；對於空白或已抹除的分割區而言，這可能是正常現象。"
+
+#: pages/page_partition.cpp:664
+msgid "Partition size is unknown or partition does not exist."
+msgstr "分割區大小未知或分割區不存在。"
+
+#: pages/page_partition.cpp:713
+msgid "Missing Critical"
+msgstr "缺少關鍵分割區"
+
+#: pages/page_partition.cpp:714
+msgid "Unmatched"
+msgstr "未比對"
+
+#: pages/page_partition.cpp:715
+msgid "Empty"
+msgstr "空白"
+
+#: pages/page_partition.cpp:716
+msgid "Size Mismatch"
+msgstr "大小不符"
+
+#: pages/page_partition.cpp:717
+msgid "Unchecked"
+msgstr "未勾選"
+
+#: pages/page_partition.cpp:718
+msgid "All Zero"
+msgstr "全為 0"
+
+#: pages/page_partition.cpp:719 core/pac_extract.cpp:1335
+msgid "OK"
+msgstr "正常"
+
+#: pages/page_partition.cpp:899 pages/page_partition.cpp:962
+msgid "No partition list file selected!"
+msgstr "未選擇分割區清單檔案！"
+
+#: pages/page_partition.cpp:904 pages/page_partition.cpp:967
+#: pages/page_partition.cpp:2953 pages/page_partition.cpp:3040
+msgid "No partition table loaded, cannot write partition list!"
+msgstr "未載入分割區表，無法寫入分割區清單！"
+
+#: pages/page_partition.cpp:973
+msgid "Force write is disabled for stability, please enable in Advanced Settings."
+msgstr "為維持穩定性，強制寫入已停用，請在進階設定中啟用。"
+
+#: pages/page_partition.cpp:985
+msgid "Force writing partitions may brick the device, do you want to continue?"
+msgstr "強制寫入分割區可能會導致裝置變磚，是否要繼續？"
+
+#: pages/page_partition.cpp:1009
+msgid "Partition force write completed!"
+msgstr "分割區強制寫入完成！"
+
+#: pages/page_partition.cpp:1108
+msgid "Erase ALL partitions completed!"
+msgstr "所有分割區抹除完成！"
+
+#: pages/page_partition.cpp:1134 pages/page_partition.cpp:1337
+#: pages/page_partition.cpp:1525 pages/page_partition.cpp:1678
+msgid "No partition table loaded or now in compatibility-method-PartList mode, cannot modify partition size!"
+msgstr "未載入分割區表，或目前處於相容性 PartList 模式，無法修改分割區大小！"
+
+#: pages/page_partition.cpp:1144 pages/page_partition.cpp:1347
+#: pages/page_partition.cpp:1687
+msgid "Please fill in complete modification info!"
+msgstr "請填寫完整的修改資訊！"
+
+#: pages/page_partition.cpp:1150 pages/page_partition.cpp:1353
+msgid "Please enter a valid new size!"
+msgstr "請輸入有效的新大小！"
+
+#: pages/page_partition.cpp:1171
+msgid "Partition does not exist!"
+msgstr "分割區不存在！"
+
+#: pages/page_partition.cpp:1188 pages/page_partition.cpp:1549
+#: pages/page_partition.cpp:1708
+msgid "Second partition does not exist!"
+msgstr "第二個分割區不存在！"
+
+#: pages/page_partition.cpp:1250 pages/page_partition.cpp:1482
+#: pages/page_partition.cpp:1636 pages/page_partition.cpp:1770
+msgid "Failed to parse modified partition table!"
+msgstr "解析修改後的分割區表失敗！"
+
+#: pages/page_partition.cpp:1282 pages/page_partition.cpp:1513
+#: pages/page_partition.cpp:1666 pages/page_partition.cpp:1799
+#: pages/page_partition.cpp:1897 pages/page_partition.cpp:1944
+msgid "Completed"
+msgstr "已完成"
+
+#: pages/page_partition.cpp:1282 pages/page_partition.cpp:1513
+#: pages/page_partition.cpp:1666 pages/page_partition.cpp:1799
+msgid "Partition modification completed!"
+msgstr "分割區修改完成！"
+
+#: pages/page_partition.cpp:1328
+msgid "Read completed, and Compatibility-method mode disabled!"
+msgstr "讀取完成，且已停用相容性模式！"
+
+#: pages/page_partition.cpp:1365 pages/page_partition.cpp:1559
+msgid "Memory allocation failed!"
+msgstr "記憶體配置失敗！"
+
+#: pages/page_partition.cpp:1378
+msgid "Partition already exists!"
+msgstr "分割區已存在！"
+
+#: pages/page_partition.cpp:1396
+msgid "Partition after does not exist!"
+msgstr "後續分割區不存在！"
+
+#: pages/page_partition.cpp:1886 pages/page_partition.cpp:1933
+msgid "partition backup cancelled"
+msgstr "分割區備份已取消"
+
+#: pages/page_partition.cpp:1896 pages/page_partition.cpp:1943
+msgid "Partition backup completed! Saved to: "
+msgstr "分割區備份完成！已儲存至： "
+
+#: pages/page_partition.cpp:1960
+msgid "No partition table found on current device, read partition list through compatibility method?\nWarn: This mode may not find all partitions on your device, use caution with force write!"
+msgstr "目前的裝置找不到分割區表，是否透過相容性方式讀取分割區清單？\n警告：此模式可能無法找到您裝置上的所有分割區，使用強制寫入時請務必謹慎！"
+
+#: pages/page_partition.cpp:1973
+msgid "Partition list found in device, compatibility-method mode is disabled."
+msgstr "在裝置中找到分割區清單，已停用相容性模式。"
+
+#: pages/page_partition.cpp:2030
+msgid "Partition Operation"
+msgstr "分割區操作"
+
+#: pages/page_partition.cpp:2046
+msgid "Please check a partition"
+msgstr "請勾選一個分割區"
+
+#: pages/page_partition.cpp:2056
+msgid "Disk GUID"
+msgstr "磁碟 GUID"
+
+#: pages/page_partition.cpp:2080
+msgid "UUID"
+msgstr "UUID"
+
+#: pages/page_partition.cpp:2090
+msgid "Operation"
+msgstr "操作"
+
+#: pages/page_partition.cpp:2105
+msgid "FORCE WRITE"
+msgstr "強制寫入"
+
+#: pages/page_partition.cpp:2120 pages/page_partition.cpp:2244
+msgid "ERASE ALL"
+msgstr "全部抹除"
+
+#: pages/page_partition.cpp:2125 pages/page_partition.cpp:2213
+msgid "Backup All"
+msgstr "全部備份"
+
+#: pages/page_partition.cpp:2130
+msgid "Check Backup Integrity"
+msgstr "檢查備份完整性"
+
+#: pages/page_partition.cpp:2135 pages/page_partition.cpp:2187
+#: pages/page_partition.cpp:2531
+msgid "Restore From Folder"
+msgstr "從資料夾還原"
+
+#: pages/page_partition.cpp:2140
+msgid "Get partition table through scanning an Xml file"
+msgstr "透過掃描 XML 檔案取得分割區表"
+
+#: pages/page_partition.cpp:2288
+msgid "Modify Partition Table"
+msgstr "修改分割區表"
+
+#: pages/page_partition.cpp:2303
+msgid "Change size"
+msgstr "變更大小"
+
+#: pages/page_partition.cpp:2311
+msgid "Please check a partition you want to change"
+msgstr "請勾選要變更的分割區"
+
+#: pages/page_partition.cpp:2318
+msgid "Second-change partition"
+msgstr "第二個要變更的分割區"
+
+#: pages/page_partition.cpp:2326
+msgid "New size (MB)"
+msgstr "新大小 (MB)"
+
+#: pages/page_partition.cpp:2355
+msgid "Add partition"
+msgstr "新增分割區"
+
+#: pages/page_partition.cpp:2363
+msgid "Enter partition name:"
+msgstr "輸入分割區名稱："
+
+#: pages/page_partition.cpp:2370
+msgid "Part name:"
+msgstr "分割區名稱："
+
+#: pages/page_partition.cpp:2378
+msgid "Size (MB):"
+msgstr "大小 (MB)："
+
+#: pages/page_partition.cpp:2386
+msgid "Part after this new part:"
+msgstr "此新分割區之後的分割區："
+
+#: pages/page_partition.cpp:2417
+msgid "Remove partition"
+msgstr "移除分割區"
+
+#: pages/page_partition.cpp:2425
+msgid "Please check a partition you want to remove"
+msgstr "請勾選要移除的分割區"
+
+#: pages/page_partition.cpp:2448
+msgid "Rename partition"
+msgstr "重新命名分割區"
+
+#: pages/page_partition.cpp:2456
+msgid "Please check a partition you want to rename"
+msgstr "請勾選要重新命名的分割區"
+
+#: pages/page_partition.cpp:2463
+msgid "New name"
+msgstr "新名稱"
+
+#: pages/page_partition.cpp:2510 pages/page_partition.cpp:2565
+msgid "Critical"
+msgstr "關鍵"
+
+#: pages/page_partition.cpp:2548
+msgid "Select All"
+msgstr "全選"
+
+#: pages/page_partition.cpp:2549
+msgid "Unselect All"
+msgstr "取消全選"
+
+#: pages/page_partition.cpp:2563 pages/page_partition.cpp:2683
+msgid "Partition Size"
+msgstr "分割區大小"
+
+#: pages/page_partition.cpp:2564 pages/page_partition.cpp:2684
+msgid "File Size"
+msgstr "檔案大小"
+
+#: pages/page_partition.cpp:2623
+msgid "No partitions selected to flash."
+msgstr "未選擇要燒錄的分割區。"
+
+#: pages/page_partition.cpp:2638
+msgid "Backup Integrity Check"
+msgstr "備份完整性檢查"
+
+#: pages/page_partition.cpp:2641 core/pac_extract.cpp:1277
+msgid "Close"
+msgstr "關閉"
+
+#: pages/page_partition.cpp:2662
+msgid "Items shown: "
+msgstr "顯示項目： "
+
+#: pages/page_partition.cpp:2664
+msgid ", OK: "
+msgstr "，正常： "
+
+#: pages/page_partition.cpp:2666
+msgid ", Need attention: "
+msgstr "，需要注意： "
+
+#: pages/page_partition.cpp:2680 core/pac_extract.cpp:1323
+msgid "Status"
+msgstr "狀態"
+
+#: pages/page_partition.cpp:2685
+msgid "Note"
+msgstr "備註"
+
+#: pages/page_partition.cpp:2810
+msgid "Failed to reset metadata after flashing super: "
+msgstr "燒錄 super 後重設中繼資料失敗： "
+
+#: pages/page_partition.cpp:2854
+msgid "No partition images matching the current partition table were found in the selected folder."
+msgstr "在所選資料夾中找不到與目前分割區表相符的分割區映像檔。"
+
+#: pages/page_partition.cpp:2879
+msgid "No partitions were selected to flash from the folder."
+msgstr "未從資料夾中選擇任何要燒錄的分割區。"
+
+#: pages/page_partition.cpp:2885
+msgid "Start flashing the selected partitions from the folder?"
+msgstr "要開始從資料夾燒錄所選的分割區嗎？"
+
+#: pages/page_partition.cpp:2926
+msgid "Checking backup integrity..."
+msgstr "正在檢查備份完整性..."
+
+#: pages/page_partition.cpp:3010 pages/page_partition.cpp:3086
+msgid "Partition read completed! Saved to: "
+msgstr "分割區讀取完成！已儲存至： "
+
+#: core/logging.cpp:59 core/logging.cpp:65
+msgid "An error occurred. The widget of the program has been disabled.\nYou have to restart the program."
+msgstr "發生錯誤。程式的控制項已停用。\n您必須重新啟動程式。"
+
+#: core/pac_extract.cpp:60 core/pac_extract.cpp:73
+msgid "Failed to parse XML file."
+msgstr "解析 XML 檔案失敗。"
+
+#: core/pac_extract.cpp:90
+msgid "No <Partitions> element in XML."
+msgstr "XML 中沒有 <Partitions> 元素。"
+
+#: core/pac_extract.cpp:103
+msgid "More than one partition list found in XML file."
+msgstr "XML 檔案中找到多個分割區清單。"
+
+#: core/pac_extract.cpp:122
+msgid "No <Partition> elements inside <Partitions>."
+msgstr "<Partitions> 內沒有 <Partition> 元素。"
+
+#: core/pac_extract.cpp:148
+msgid "Partition element missing 'id' attribute."
+msgstr "分割區元素缺少 'id' 屬性。"
+
+#: core/pac_extract.cpp:166
+msgid "Partition element missing 'size' attribute."
+msgstr "分割區元素缺少 'size' 屬性。"
+
+#: core/pac_extract.cpp:185
+msgid "Invalid size value in Partition."
+msgstr "Partition 中的 size 值無效。"
+
+#: core/pac_extract.cpp:202
+msgid "Too many partitions in XML file."
+msgstr "XML 檔案中的分割區過多。"
+
+#: core/pac_extract.cpp:811
+msgid "Failed to open PAC file."
+msgstr "開啟 PAC 檔案失敗。"
+
+#: core/pac_extract.cpp:825
+msgid "Failed to extract files from PAC file."
+msgstr "從 PAC 檔案擷取檔案失敗。"
+
+#: core/pac_extract.cpp:876 core/pac_extract.cpp:1947
+msgid "No XML file found in the extracted folder."
+msgstr "解壓縮後的資料夾中找不到 XML 檔案。"
+
+#: core/pac_extract.cpp:922
+msgid "Failed to load PAC folder: no usable XML/file information."
+msgstr "載入 PAC 資料夾失敗：沒有可用的 XML/檔案資訊。"
+
+#: core/pac_extract.cpp:953
+msgid "RDA Table PAC detected, please operate in CLI mode (via '--no-gui' first parameter)."
+msgstr "偵測到 RDA Table PAC，請以 CLI 模式操作 (使用 '--no-gui' 作為第一個參數)。"
+
+#: core/pac_extract.cpp:993
+msgid "Partition list view not found."
+msgstr "找不到分割區清單檢視。"
+
+#: core/pac_extract.cpp:1274
+msgid "Partition Table Comparison"
+msgstr "分割區表比較"
+
+#: core/pac_extract.cpp:1282
+msgid "Device partitions: "
+msgstr "裝置分割區： "
+
+#: core/pac_extract.cpp:1286
+msgid ", Package partitions: "
+msgstr "，套件分割區： "
+
+#: core/pac_extract.cpp:1288
+msgid ", Missing on device: "
+msgstr "，裝置缺少： "
+
+#: core/pac_extract.cpp:1290 core/pac_extract.cpp:1301
+msgid ", Size mismatch: "
+msgstr "，大小不符： "
+
+#: core/pac_extract.cpp:1295
+msgid ", PAC partitions: "
+msgstr "，PAC 分割區： "
+
+#: core/pac_extract.cpp:1297
+msgid ", Missing in PAC: "
+msgstr "，PAC 中缺少： "
+
+#: core/pac_extract.cpp:1299
+msgid ", Extra in PAC: "
+msgstr "，PAC 中多出： "
+
+#: core/pac_extract.cpp:1310
+msgid "Package rejected because the device and package partition tables are inconsistent."
+msgstr "因裝置與套件的分割區表不一致，套件已遭拒絕。"
+
+#: core/pac_extract.cpp:1311
+msgid "PAC flashing has been aborted because the device and PAC partition tables are inconsistent."
+msgstr "因裝置與 PAC 的分割區表不一致，PAC 燒錄已中止。"
+
+#: core/pac_extract.cpp:1326
+msgid "Package Size"
+msgstr "套件大小"
+
+#: core/pac_extract.cpp:1326
+msgid "PAC Size"
+msgstr "PAC 大小"
+
+#: core/pac_extract.cpp:1338
+msgid "Missing on device"
+msgstr "裝置缺少"
+
+#: core/pac_extract.cpp:1338
+msgid "Missing in PAC"
+msgstr "PAC 中缺少"
+
+#: core/pac_extract.cpp:1341
+msgid "Extra in package"
+msgstr "套件中多出"
+
+#: core/pac_extract.cpp:1341
+msgid "Extra in PAC"
+msgstr "PAC 中多出"
+
+#: core/pac_extract.cpp:1344
+msgid "Size mismatch"
+msgstr "大小不符"
+
+#: core/pac_extract.cpp:2066
+msgid "A required file is missing in the PAC."
+msgstr "PAC 中缺少必要檔案。"
+
+#: core/pac_extract.cpp:2154
+msgid "Can not read FDL1 info from PAC, please execute FDL manually."
+msgstr "無法從 PAC 讀取 FDL1 資訊，請手動執行 FDL。"
+
+#: core/pac_extract.cpp:2244
+msgid "Can not read FDL2 info from PAC, please execute FDL manually."
+msgstr "無法從 PAC 讀取 FDL2 資訊，請手動執行 FDL。"
+
+#: core/pac_extract.cpp:2408
+msgid "No partition table found on device, cannot verify if PAC is compatible. Do you want to continue flashing?"
+msgstr "裝置上找不到分割區表，無法驗證 PAC 是否相容。是否要繼續燒錄？"
+
+#: core/pac_extract.cpp:2487
+msgid "Do you really want to start flashing PAC firmware?"
+msgstr "您確定要開始燒錄 PAC 韌體嗎？"
+
+#: core/pac_extract.cpp:2932
+msgid "PAC flashed successfully, please check your device.\nWidgets of the program has been disabled, you can close the program now."
+msgstr "PAC 燒錄成功，請檢查您的裝置。\n程式的控制項已停用，您現在可以關閉程式。"

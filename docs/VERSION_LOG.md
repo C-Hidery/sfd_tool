@@ -5,7 +5,7 @@
 
 SFD Tool GUI
 
-Version 3.7.0 LTV Edition
+Version 3.7.1 LTV Edition
 
 Copyright 2026 Ryan Crepa (ryan110413@outlook.com)
 
@@ -549,6 +549,9 @@ Remove unstable blk_size detection
 
 ---v 3.7.0---
 修复了一些已知问题
+
+---v 3.7.1---
+新增9种语言支持（暂定）
 
 Under GPL v3 License
 Github: C-Hidery/sfd_tool

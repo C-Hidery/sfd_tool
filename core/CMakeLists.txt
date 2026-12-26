@@ -16,6 +16,7 @@ add_library(core_lib STATIC
         automated_task.cpp
         automated_task.h
         config_service.cpp
+        language_service.cpp
         Unpac.cpp
         pac_generate.h
         xmlutil.hpp

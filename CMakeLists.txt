@@ -435,26 +435,38 @@ else()
 endif()
 
 # ================= locales 生成 =================
-# 对标 Makefile: locale/zh_CN/LC_MESSAGES/sfd_tool.mo 由 .po 生成
+# 每个 locale/<lang>/LC_MESSAGES/sfd_tool.po 都生成对应的 .mo
 find_program(MSGFMT_EXECUTABLE msgfmt)
+set(SFD_LOCALE_LANGS)
+set(SFD_MO_FILES)
 if (NOT MSGFMT_EXECUTABLE)
-    message(WARNING "msgfmt not found; locale .mo will not be built")
+    message(WARNING "msgfmt not found; locale .mo files will not be built")
 else()
-    set(LOCALE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/locale/zh_CN/LC_MESSAGES)
-    set(SFD_PO ${LOCALE_DIR}/sfd_tool.po)
-    set(SFD_MO ${CMAKE_BINARY_DIR}/locale/zh_CN/LC_MESSAGES/sfd_tool.mo)
+    file(GLOB SFD_PO_RELATIVE
+        RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/locale/*/LC_MESSAGES/sfd_tool.po)
+    list(SORT SFD_PO_RELATIVE)
+    foreach(SFD_PO_REL IN LISTS SFD_PO_RELATIVE)
+        get_filename_component(SFD_LANG_DIR ${SFD_PO_REL} DIRECTORY)
+        get_filename_component(SFD_LANG_CODE ${SFD_LANG_DIR} DIRECTORY)
+        get_filename_component(SFD_LANG_CODE ${SFD_LANG_CODE} NAME)
+        set(SFD_PO ${CMAKE_CURRENT_SOURCE_DIR}/${SFD_PO_REL})
+        set(SFD_MO ${CMAKE_BINARY_DIR}/${SFD_LANG_DIR}/sfd_tool.mo)
 
-    add_custom_command(
-        OUTPUT ${SFD_MO}
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/locale/zh_CN/LC_MESSAGES
-        COMMAND ${MSGFMT_EXECUTABLE} ${SFD_PO} -o ${SFD_MO}
-        DEPENDS ${SFD_PO}
-        COMMENT "Generating sfd_tool.mo from .po"
-        VERBATIM
-    )
+        add_custom_command(
+            OUTPUT ${SFD_MO}
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${SFD_LANG_DIR}
+            COMMAND ${MSGFMT_EXECUTABLE} ${SFD_PO} -o ${SFD_MO}
+            DEPENDS ${SFD_PO}
+            COMMENT "Generating ${SFD_LANG_CODE} sfd_tool.mo from .po"
+            VERBATIM
+        )
+        list(APPEND SFD_MO_FILES ${SFD_MO})
+        list(APPEND SFD_LOCALE_LANGS ${SFD_LANG_CODE})
+    endforeach()
 
     add_custom_target(locales ALL
-        DEPENDS ${SFD_MO}
+        DEPENDS ${SFD_MO_FILES}
     )
 endif()
 
@@ -537,9 +549,11 @@ endif()
 
 # 安装 locale .mo（如果已成功生成）
 if (MSGFMT_EXECUTABLE)
-    install(FILES ${CMAKE_BINARY_DIR}/locale/zh_CN/LC_MESSAGES/sfd_tool.mo
-        DESTINATION ${CMAKE_INSTALL_LOCALEDIR}/zh_CN/LC_MESSAGES
-    )
+    foreach(SFD_LANG_CODE IN LISTS SFD_LOCALE_LANGS)
+        install(FILES ${CMAKE_BINARY_DIR}/locale/${SFD_LANG_CODE}/LC_MESSAGES/sfd_tool.mo
+            DESTINATION ${CMAKE_INSTALL_LOCALEDIR}/${SFD_LANG_CODE}/LC_MESSAGES
+        )
+    endforeach()
 endif()
 
 # 可选：安装 man 手册页
@@ -547,6 +561,13 @@ if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/packaging/man_sfd-tool.1)
     install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/packaging/man_sfd-tool.1
         DESTINATION ${CMAKE_INSTALL_MANDIR}/man1
         RENAME sfd-tool.1
+    )
+endif()
+
+# Linux: install udev rules so USB devices are accessible without root
+if (UNIX AND NOT APPLE AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/80-spd.rules)
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/80-spd.rules
+        DESTINATION lib/udev/rules.d
     )
 endif()
 

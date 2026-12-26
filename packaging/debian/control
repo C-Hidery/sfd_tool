@@ -7,6 +7,9 @@ Build-Depends: debhelper (>= 13),
                libgtk-4-dev,
                libusb-1.0-0-dev,
                libzip-dev,
+               libxml2-dev,
+               nlohmann-json3-dev,
+               gettext,
                pkg-config,
                g++,
                imagemagick
@@ -17,10 +20,7 @@ Vcs-Git: https://github.com/C-Hidery/sfd_tool.git
 
 Package: sfd-tool
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends},
-         libgtk-4-dev,
-         libusb-1.0-0,
-         imagemagick
+Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Serial Flash Device Programming Tool for Spreadtrum (UNISOC) devices
  A cross-platform GTK4 application for programming serial flash devices.
  Features:

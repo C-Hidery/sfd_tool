@@ -215,7 +215,7 @@ For `e_bl`, flash backup image and execute a factory reset.
   - Run without GUI using `--no-gui`.
   - Rich command set for scripting and headless environments.
 - **Internationalisation (i18n)**
-  - Translated UI (e.g. `zh_CN`, `en_US`), using gettext `.po`/`.mo` files.
+  - Translated UI (Simplified/Traditional Chinese, Japanese, Korean, Spanish, French, German, Russian, Brazilian/European Portuguese and English), using gettext `.po`/`.mo` files.
 
 ## Supported platforms & binaries
 
@@ -301,7 +301,7 @@ JSON config file in the user’s home directory (location varies by platform).
 
 Key points:
 
-- `ui_language` can be set to `auto`, `zh_CN`, `en_US`, etc.
+- `ui_language` can be set to `auto`, `zh_CN`, `zh_TW`, `ja_JP`, `ko_KR`, `es_ES`, `fr_FR`, `de_DE`, `ru_RU`, `pt_BR`, `pt_PT`, or `en_US`.
 - On first run the tool may migrate legacy config files from the project root
   into the per‑user location.
 

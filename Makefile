@@ -148,9 +148,12 @@ update-po:
 	fi
 
 .PHONY: locales
-locales: update-po locale/zh_CN/LC_MESSAGES/sfd_tool.mo
+LOCALE_PO := $(wildcard locale/*/LC_MESSAGES/sfd_tool.po)
+LOCALE_MO := $(LOCALE_PO:.po=.mo)
 
-locale/zh_CN/LC_MESSAGES/sfd_tool.mo: locale/zh_CN/LC_MESSAGES/sfd_tool.po
+locales: update-po $(LOCALE_MO)
+
+%.mo: %.po
 	msgfmt $< -o $@
 
 # 安装目标（通过 CMake install 收敛生命周期）
@@ -167,7 +170,8 @@ uninstall:
 	rm -f $(DESTDIR)$(BINDIR)/$(APPNAME)
 	rm -f $(DESTDIR)$(APPDIR)/sfd-tool.desktop
 	rm -rf $(DESTDIR)$(DOCDIR)
-	rm -f $(DESTDIR)$(LOCALEDIR)/zh_CN/LC_MESSAGES/sfd_tool.mo
+	rm -f $(DESTDIR)$(LOCALEDIR)/*/LC_MESSAGES/sfd_tool.mo
+	rm -f $(DESTDIR)$(PREFIX)/lib/udev/rules.d/80-spd.rules
 	find $(DESTDIR)$(ICONDIR) -name "sfd-tool.png" -delete
 
 # 依赖检查
