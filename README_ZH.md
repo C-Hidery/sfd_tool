@@ -326,7 +326,7 @@ SFD Tool 在不同平台上使用 per-user 配置文件保存用户偏好，
 
 关键字段：
 
-- `ui_language`：`auto` / `zh_CN` / `en_US` 等；
+- `ui_language`：`auto` / `zh_CN` / `zh_TW` / `ja_JP` / `ko_KR` / `es_ES` / `fr_FR` / `de_DE` / `ru_RU` / `pt_BR` / `pt_PT` / `en_US`；
 - 旧版本可能在项目根目录存放配置文件，首次运行新版本时会自动迁移。
 
 更多细节请查看 [docs/cmake.md](docs/cmake.md) 中关于配置与语言的章节。

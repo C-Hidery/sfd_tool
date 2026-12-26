@@ -4,4 +4,14 @@ icon.png usr/share/icons/hicolor/256x256/apps/sfd-tool.png
 README.md usr/share/doc/sfd-tool/
 README_ZH.md usr/share/doc/sfd-tool/
 LICENSE.txt usr/share/doc/sfd-tool/copyright
+locale/de_DE/LC_MESSAGES/sfd_tool.mo usr/share/locale/de_DE/LC_MESSAGES/
+locale/es_ES/LC_MESSAGES/sfd_tool.mo usr/share/locale/es_ES/LC_MESSAGES/
+locale/fr_FR/LC_MESSAGES/sfd_tool.mo usr/share/locale/fr_FR/LC_MESSAGES/
+locale/ja_JP/LC_MESSAGES/sfd_tool.mo usr/share/locale/ja_JP/LC_MESSAGES/
+locale/ko_KR/LC_MESSAGES/sfd_tool.mo usr/share/locale/ko_KR/LC_MESSAGES/
+locale/pt_BR/LC_MESSAGES/sfd_tool.mo usr/share/locale/pt_BR/LC_MESSAGES/
+locale/pt_PT/LC_MESSAGES/sfd_tool.mo usr/share/locale/pt_PT/LC_MESSAGES/
+locale/ru_RU/LC_MESSAGES/sfd_tool.mo usr/share/locale/ru_RU/LC_MESSAGES/
 locale/zh_CN/LC_MESSAGES/sfd_tool.mo usr/share/locale/zh_CN/LC_MESSAGES/
+locale/zh_TW/LC_MESSAGES/sfd_tool.mo usr/share/locale/zh_TW/LC_MESSAGES/
+80-spd.rules usr/lib/udev/rules.d/

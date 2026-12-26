@@ -85,11 +85,16 @@ jobs:
           ctest --test-dir build_cmake --output-on-failure
           Copy-Item "build_cmake/sfd_tool.exe" "./build/${{ matrix.artifact_name }}/${{ matrix.config }}/" -Force
 
-      - name: Copy docs
+      - name: Copy docs and license
         shell: pwsh
         run: |
           $destDir = "./build/${{ matrix.artifact_name }}/${{ matrix.config }}/"
           Copy-Item "docs/VERSION_LOG.md" -Destination $destDir -Force
+          foreach ($file in @("README.md", "README_ZH.md", "LICENSE.txt")) {
+            if (Test-Path $file) {
+              Copy-Item $file -Destination $destDir -Force
+            }
+          }
 
       - name: Copy ALL DLLs from MSYS2 bin directory
         run: |
@@ -189,11 +194,19 @@ jobs:
 
       - name: Copy locale (.mo) files
         run: |
-          $destDir = "./build/${{ matrix.artifact_name }}/${{ matrix.config }}/locale/zh_CN/LC_MESSAGES"
+          $destDir = "./build/${{ matrix.artifact_name }}/${{ matrix.config }}/locale"
+          $srcLocale = "build_cmake/locale"
+          if (-not (Test-Path $srcLocale)) {
+            Write-Error "Locale build directory not found: $srcLocale"
+            exit 1
+          }
           New-Item -ItemType Directory -Force -Path $destDir | Out-Null
-          $srcMo = "build_cmake/locale/zh_CN/LC_MESSAGES/sfd_tool.mo"
-          if (Test-Path $srcMo) {
-            Copy-Item $srcMo -Destination $destDir -Force
+          Copy-Item -Path "$srcLocale\*" -Destination $destDir -Recurse -Force
+          $count = (Get-ChildItem -Path $destDir -Recurse -Filter "sfd_tool.mo").Count
+          Write-Host "Copied $count locale catalog(s)."
+          if ($count -eq 0) {
+            Write-Error "No locale catalog was copied."
+            exit 1
           }
 
       - name: Cleanup Build Directory
@@ -230,6 +243,8 @@ jobs:
               brew install "$pkg"
             fi
           done
+          # Homebrew gettext is keg-only; make its msgfmt available to CMake.
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 
       - name: Configure (CMake)
         run: |
@@ -249,9 +264,8 @@ jobs:
 
       - name: Build self-contained macOS app & DMG
         run: |
-          chmod +x scripts/release.sh scripts/build_macos_app.sh 2>/dev/null || true
-          ./scripts/release.sh 2>/dev/null || true
-          ./scripts/build_macos_app.sh 2>/dev/null || true
+          chmod +x scripts/build_macos_app.sh
+          ./scripts/build_macos_app.sh
 
       - name: Upload macOS DMG Artifact
         uses: actions/upload-artifact@v4
@@ -271,7 +285,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential debhelper devscripts \
-            libgtk-4-dev libusb-1.0-0-dev pkg-config g++ \
+            libgtk-4-dev libusb-1.0-0-dev pkg-config g++ gettext \
             imagemagick desktop-file-utils cmake nlohmann-json3-dev libxml2-dev \
             libzip-dev
 
@@ -286,9 +300,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sfd_tool_linux_deb
-          path: |
-            /tmp/build-sfd-tool/*.deb
-            /tmp/build-sfd-tool/*.rpm
+          path: dist/*.deb
 
   # ==================== Linux RPM 构建（保持不变）====================
   build-linux-rpm:
@@ -297,16 +309,15 @@ jobs:
       image: fedora:latest
     timeout-minutes: 20
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
       - name: Install RPM Build Dependencies
         run: |
-          dnf update -y
-          dnf install -y rpm-build gcc-c++ gtk4-devel libusb1-devel libusb1 \
-            pkgconf-pkg-config make ImageMagick desktop-file-utils \
-            gtk-update-icon-cache which cmake ninja-build json-devel libxml2-devel \
+          dnf install -y git rpm-build gcc-c++ gtk4-devel libusb1-devel libusb1 \
+            pkgconf-pkg-config make cmake ninja-build gettext ImageMagick \
+            desktop-file-utils gtk-update-icon-cache json-devel libxml2-devel \
             libzip-devel
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Build RPM
         run: |
@@ -317,8 +328,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sfd_tool_rpm_package
-          path: |
-            ~/rpmbuild/RPMS/*/*.rpm
+          path: dist/*.rpm
 
   # ==================== Windows 安装程序打包 ====================
   package-windows:
@@ -332,8 +342,6 @@ jobs:
           - artifact_name: SPRD
             arch_display: x64
     steps:
-      - uses: actions/checkout@v4
-
       - name: Checkout Repository
         uses: actions/checkout@v4
   
@@ -346,20 +354,20 @@ jobs:
       - name: Create Inno Setup Script
         shell: pwsh
         run: |
-          $tag = "${{ github.ref_name }}"
           $arch = "${{ matrix.arch_display }}"
+          $version = (Get-Content VERSION.txt -TotalCount 1).Trim()
           $appName = "sfd_tool_${{ matrix.artifact_name }}"
           @"
           [Setup]
           AppName=sfd_tool (${{ matrix.artifact_name }})
-          AppVersion=$tag
+          AppVersion=$version
           DefaultDirName={autopf}\$appName
           DefaultGroupName=sfd_tool
           UninstallDisplayIcon={app}\sfd_tool.exe
           Compression=lzma2
           SolidCompression=yes
           OutputDir=./setup
-          OutputBaseFilename=sfd_tool_$tag_$arch
+          OutputBaseFilename=sfd_tool_${version}_${arch}
           ChangesEnvironment=yes
           LanguageDetectionMethod=locale
           ShowLanguageDialog=yes
@@ -520,9 +528,9 @@ jobs:
           # 复制文档
           cp ../master/*.md . 2>/dev/null || true
 
-          # 复制 Linux 包
-          cp -r sfd_tool_linux_deb/*.deb . 2>/dev/null || true
-          cp -r sfd_tool_rpm_package/*/*.rpm . 2>/dev/null || true
+          # 复制 Linux 包（兼容下载后的扁平或嵌套目录结构）
+          find sfd_tool_linux_deb -name '*.deb' -exec cp {} . \; 2>/dev/null || true
+          find sfd_tool_rpm_package -name '*.rpm' -exec cp {} . \; 2>/dev/null || true
 
           # 复制 macOS DMG
           for dmg in sfd_tool_macos_dmg/*.dmg; do

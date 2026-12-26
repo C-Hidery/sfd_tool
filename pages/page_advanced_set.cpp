@@ -7,7 +7,9 @@
 #include "../i18n.h"
 #include "ui/ui_common.h"
 #include "../core/config_service.h"
+#include "../core/language_service.h"
 #include <algorithm>
+#include <vector>
 
 #include "page_connect.h"
 
@@ -28,34 +30,31 @@ extern AppState g_app_state;
 
 namespace {
 
-constexpr int LANG_INDEX_SYSTEM = 0;
-constexpr int LANG_INDEX_ZH_CN  = 1;
-constexpr int LANG_INDEX_EN_US  = 2;
-
 int ui_language_to_index(const std::string& lang) {
-	if (lang.empty() || lang == "auto") {
-		return LANG_INDEX_SYSTEM;
+	const std::string normalized = sfd::normalize_language_code(lang);
+	if (normalized.empty() || normalized == "auto") {
+		return 0;
 	}
-	if (lang == "zh_CN") {
-		return LANG_INDEX_ZH_CN;
+	int index = 1;
+	for (const auto& language : sfd::supported_languages()) {
+		if (language.code == normalized) {
+			return index;
+		}
+		++index;
 	}
-	if (lang == "en_US") {
-		return LANG_INDEX_EN_US;
-	}
-	// 未知值：退回系统默认
-	return LANG_INDEX_SYSTEM;
+	return 0;
 }
 
 std::string index_to_ui_language(int index) {
-	switch (index) {
-	case LANG_INDEX_ZH_CN:
-		return "zh_CN";
-	case LANG_INDEX_EN_US:
-		return "en_US";
-	case LANG_INDEX_SYSTEM:
-	default:
+	if (index <= 0) {
 		return "auto";
 	}
+	const auto& languages = sfd::supported_languages();
+	const std::size_t offset = static_cast<std::size_t>(index - 1);
+	if (offset < languages.size()) {
+		return languages[offset].code;
+	}
+	return "auto";
 }
 
 } // namespace
@@ -266,7 +265,7 @@ GtkWidget* AdvancedSetPage::init(GtkWidgetHelper& helper, GtkWidget* notebook) {
     // 0. 界面语言设置部分
     GtkWidget* langFrame = gtk_frame_new(NULL);
     GtkWidget* langTitle = gtk_label_new(NULL);
-    gtk_label_set_markup(GTK_LABEL(langTitle), (std::string("<b>") + _("UI language") + "</b>").c_str());
+    gtk_label_set_markup(GTK_LABEL(langTitle), "<b>UI language</b>");
     gtk_widget_set_halign(langTitle, GTK_ALIGN_CENTER);
     gtk_frame_set_label_widget(GTK_FRAME(langFrame), langTitle);
     gtkFrameSetLabelAlign(langFrame, 0.5, 0.5);
@@ -274,11 +273,19 @@ GtkWidget* AdvancedSetPage::init(GtkWidgetHelper& helper, GtkWidget* notebook) {
     GtkWidget* langBox = makeCardBox(32, 16);
     gtk_frame_set_child(GTK_FRAME(langFrame), langBox);
 
-    GtkWidget* langLabel = gtk_label_new(_("UI language"));
-    const char* lang_items[] = {
-        _("System default"), _("Simplified Chinese"), _("English"), nullptr
-    };
-    GtkWidget* combo_ui_language = gtk_drop_down_new_from_strings(lang_items);
+    GtkWidget* langLabel = gtk_label_new("UI language");
+    std::vector<std::string> lang_labels;
+    lang_labels.emplace_back("System default");
+    for (const auto& language : sfd::supported_languages()) {
+        lang_labels.push_back(language.english_name);
+    }
+    std::vector<const char*> lang_items;
+    lang_items.reserve(lang_labels.size() + 1);
+    for (const auto& label : lang_labels) {
+        lang_items.push_back(label.c_str());
+    }
+    lang_items.push_back(nullptr);
+    GtkWidget* combo_ui_language = gtk_drop_down_new_from_strings(lang_items.data());
     gtk_widget_set_name(combo_ui_language, "ui_language_combo");
     helper.addWidget("ui_language_combo", combo_ui_language);
 
@@ -287,7 +294,7 @@ GtkWidget* AdvancedSetPage::init(GtkWidgetHelper& helper, GtkWidget* notebook) {
     gtk_box_append(GTK_BOX(langRow), langLabel);
     gtk_box_append(GTK_BOX(langRow), combo_ui_language);
 
-    GtkWidget* langApplyBtn = gtk_button_new_with_label(_("Apply"));
+    GtkWidget* langApplyBtn = gtk_button_new_with_label("Apply");
     gtk_widget_set_name(langApplyBtn, "ui_language_apply");
     gtk_widget_set_size_request(langApplyBtn, 80, 32);
     helper.addWidget("ui_language_apply", langApplyBtn);
@@ -801,8 +808,8 @@ void AdvancedSetPage::bindSignals(GtkWidgetHelper& helper) {
 		}
 
 		showInfoDialog(GTK_WINDOW(helper.getWidget("main_window")),
-		              _("Info"),
-		              _("Language will take effect after restart."));
+		              "Info",
+		              "Language will take effect after restart.");
 	});
 }
 

@@ -32,7 +32,7 @@ rm -rf /tmp/build-$PKGNAME
 mkdir -p /tmp/build-$PKGNAME/$ARCHIVE
 
 # 复制文件
-cp -r CMakeLists.txt version.h.in *.rc icon.* *.cpp *.h *.txt *.md Makefile \
+cp -r CMakeLists.txt version.h.in *.rc icon.* *.cpp *.h VERSION.txt LICENSE.txt *.md Makefile 80-spd.rules \
     third_party ui packaging scripts locale core pages docs \
     /tmp/build-$PKGNAME/$ARCHIVE/
 [ -f icon.png ] && cp icon.png /tmp/build-$PKGNAME/$ARCHIVE/
@@ -51,13 +51,16 @@ fi
 cd /tmp/build-$PKGNAME/$ARCHIVE
 
 # 构建包
-dpkg-buildpackage -us -uc
+dpkg-buildpackage -us -uc -b
 
-# 复制生成的包回home目录
+# 复制生成的包到 dist/ 和 home 目录
+DIST_DIR="$REPO_ROOT/dist"
+mkdir -p "$DIST_DIR"
+cp ../*.deb "$DIST_DIR/"
 cp ../*.deb ~/ 2>/dev/null || true
 
 echo "=== Build complete ==="
 echo "Packages:"
-ls -la ../*.deb 2>/dev/null || echo "Packages in /tmp/build-$PKGNAME/"
+ls -la "$DIST_DIR"/*.deb
 
-echo "Package copied to home (~) directory."
+echo "Package copied to $DIST_DIR and home (~) directory."

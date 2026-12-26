@@ -404,12 +404,22 @@ Key points:
   root / executable directory, the program may migrate it to the per‑user
   location (keeping the old file as a backup);
 - The config file is JSON; the `ui_language` field controls the GUI language:
-  - `"ui_language": "auto"` — follow system locale;
+  - `"ui_language": "auto"` — follow system locale (auto-detected);
   - `"ui_language": "zh_CN"` — Simplified Chinese;
+  - `"ui_language": "zh_TW"` — Traditional Chinese;
+  - `"ui_language": "ja_JP"` — Japanese;
+  - `"ui_language": "ko_KR"` — Korean;
+  - `"ui_language": "es_ES"` — Spanish;
+  - `"ui_language": "fr_FR"` — French;
+  - `"ui_language": "de_DE"` — German;
+  - `"ui_language": "ru_RU"` — Russian;
+  - `"ui_language": "pt_BR"` — Brazilian Portuguese;
+  - `"ui_language": "pt_PT"` — European Portuguese;
   - `"ui_language": "en_US"` — English.
 
 You can also change UI language from the GUI’s **Advanced Settings** page;
-changes are persisted back to the per‑user config file.
+changes are persisted back to the per‑user config file and take effect after
+restarting the application.
 
 ---
 

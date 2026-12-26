@@ -23,6 +23,10 @@ BuildRequires:  ninja-build
 BuildRequires:  gtk4-devel
 BuildRequires:  libusb1-devel
 BuildRequires:  libzip-devel
+BuildRequires:  libxml2-devel
+BuildRequires:  json-devel
+BuildRequires:  gettext
+BuildRequires:  ImageMagick
 BuildRequires:  pkgconf-pkg-config
 BuildRequires:  desktop-file-utils
 BuildRequires:  gtk-update-icon-cache
@@ -61,7 +65,8 @@ DESTDIR="%{buildroot}" cmake --install build_cmake --prefix "%{_prefix}"
 %{_datadir}/applications/*.desktop
 %{_datadir}/icons/hicolor/*/apps/sfd-tool.png
 %{_mandir}/man1/sfd-tool.1*
-%{_datadir}/locale/zh_CN/LC_MESSAGES/sfd_tool.mo
+%{_datadir}/locale/*/LC_MESSAGES/sfd_tool.mo
+%{_prefix}/lib/udev/rules.d/80-spd.rules
 %doc %{_datadir}/doc/%{name}/*
 
 %changelog

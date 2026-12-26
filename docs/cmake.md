@@ -369,15 +369,24 @@ SFD Tool 在每个用户下维护独立的 JSON 配置文件，保存界面语�
 
 重要字段：
 
-- `"ui_language": "auto"`：跟随系统语言；
-- `"ui_language": "zh_CN"`：中文界面；
-- `"ui_language": "en_US"`：英文界面。
+- `"ui_language": "auto"`：跟随系统语言（自动识别系统区域设置）；
+- `"ui_language": "zh_CN"`：简体中文界面；
+- `"ui_language": "zh_TW"`：繁体中文界面；
+- `"ui_language": "ja_JP"`：日语界面；
+- `"ui_language": "ko_KR"`：韩语界面；
+- `"ui_language": "es_ES"`：西班牙语界面；
+- `"ui_language": "fr_FR"`：法语界面；
+- `"ui_language": "de_DE"`：德语界面；
+- `"ui_language": "ru_RU"`：俄语界面；
+- `"ui_language": "pt_BR"`：巴西葡萄牙语界面；
+- `"ui_language": "pt_PT"`：欧洲葡萄牙语界面；
+- `"ui_language": "en_US"`：英语界面。
 
 旧版本曾在程序所在目录写入 `sfd_tool_config.json`；新版首次启动时，如
 检测到 per-user 目录无配置而当前目录存在旧配置，会尝试迁移，并保留
 旧文件作为备份。
 
-你也可以在 GUI 的「高级设置」页中修改语言，修改会写回配置文件。
+你也可以在 GUI 的「高级设置」页中修改语言，修改会写回配置文件，重启程序后生效。
 
 ---
 
@@ -386,7 +395,7 @@ SFD Tool 在每个用户下维护独立的 JSON 配置文件，保存界面语�
 SFD Tool 的 GUI 文案翻译使用 GNU gettext 体系，核心文件结构：
 
 - `locale/sfd_tool.pot`：**模板文件（POT）**，只包含英文 `msgid`；
-- `locale/zh_CN/LC_MESSAGES/sfd_tool.po`：中文翻译；
+- `locale/<lang>/LC_MESSAGES/sfd_tool.po`：各语言翻译，目前包含 `zh_CN`、`zh_TW`、`ja_JP`、`ko_KR`、`es_ES`、`fr_FR`、`de_DE`、`ru_RU`、`pt_BR`、`pt_PT`；
 - `scripts/gen_po.py`：从 `.pot` 自动补全 `.po` 的工具脚本。
 
 一个完整的“新增/修改英文文案 → 更新翻译”的流程如下：
@@ -466,21 +475,18 @@ SFD Tool 的 GUI 文案翻译使用 GNU gettext 体系，核心文件结构：
 
 5. **生成 `.mo` 并测试界面**
 
-   - 使用 Makefile 现有目标生成 `.mo` 文件：
+   - 使用 Makefile 目标生成全部 `.mo`：
 
      ```bash
      make locales
      ```
 
-     该命令会先调用 `update-po` 目标，通过 `xgettext` + `scripts/gen_po.py`
-     自动更新 `locale/sfd_tool.pot` 和 `zh_CN` 的 `.po`，然后再执行：
+     该命令会先调用 `update-po` 更新 POT/中文 PO，然后为
+     `locale/*/LC_MESSAGES/sfd_tool.po` 中的每种语言生成对应的 `.mo`。
+     也可以直接通过 CMake 构建（`cmake --build <build_dir>`），CMake 会
+     自动生成所有语言的 `.mo`。
 
-     ```bash
-     msgfmt locale/zh_CN/LC_MESSAGES/sfd_tool.po \
-       -o locale/zh_CN/LC_MESSAGES/sfd_tool.mo
-     ```
-
-   - 重新运行 GUI，选择 `zh_CN` 语言，确认新文案已正确显示中文。
+   - 重新运行 GUI，在「高级设置」中选择对应语言并重启，确认新文案显示正确。
 
 > 注意：
 >

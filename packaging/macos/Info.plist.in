@@ -24,7 +24,7 @@
   <string>SFDTool.icns</string>
 
   <key>LSMinimumSystemVersion</key>
-  <string>10.15</string>
+  <string>11.0</string>
 
   <key>NSPrincipalClass</key>
   <string>NSApplication</string>

@@ -1,0 +1,1627 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 日本語 translation for SFD Tool.
+# Copyright (C) 2026 Ryan Crepa
+# This file is distributed under the same license as the SFD Tool package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sfd_tool\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 20:02\n"
+"PO-Revision-Date: 2026-12-26 20:02\n"
+"Last-Translator: SFD Tool contributors\n"
+"Language-Team: SFD Tool translators\n"
+"Language: ja_JP\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.cpp:342 main.cpp:349
+msgid "Program Crash"
+msgstr "プログラムクラッシュ"
+
+#: main.cpp:343 main.cpp:350
+msgid "The program encountered an unhandled exception, which may be caused by device connection issues or a bug in the program.\n\nIt is recommended to check the device connection, ensure the correct options are used, and try running the tool again.\nYou can save the output log in prompt window before close this dialog."
+msgstr "プログラムで未処理の例外が発生しました。デバイスの接続問題またはプログラムのバグが原因である可能性があります。\n\nデバイスの接続を確認し、正しいオプションが使用されていることを確認してから、ツールを再実行することをおすすめします。\nこのダイアログを閉じる前に、コマンドプロンプトウィンドウで出力ログを保存できます。"
+
+#: common.cpp:124 common.cpp:1903 pages/page_automated_task.cpp:723
+#: pages/page_automated_task.cpp:789 pages/page_automated_task.cpp:891
+#: pages/page_automated_task.cpp:965 pages/page_automated_task.cpp:978
+#: pages/page_automated_task.cpp:1016 pages/page_pac_flash.cpp:85
+#: pages/page_pac_flash.cpp:151 pages/page_partition.cpp:443
+msgid "Warning"
+msgstr "警告"
+
+#: common.cpp:125
+msgid "You are running this tool without root permission!\nIt may cause device connecting issue without device rule(80-spd.rules)."
+msgstr "このツールを root 権限なしで実行しています!\nデバイスルール(80-spd.rules)がない場合、デバイスへの接続問題が発生する可能性があります。"
+
+#: common.cpp:1023 pages/page_connect.cpp:103 pages/page_connect.cpp:444
+#: pages/page_connect.cpp:1100 pages/page_partition.cpp:1958
+#: pages/page_partition.cpp:2884 core/pac_extract.cpp:2407
+#: core/pac_extract.cpp:2487
+msgid "Confirm"
+msgstr "確認"
+
+#: common.cpp:1024
+msgid "Do you want to repair the leftover w_force partition name?"
+msgstr "残っている w_force パーティション名を修復しますか?"
+
+#: common.cpp:1904
+msgid "w_force partition detected in Compatibility-method mode, please check the partitions!"
+msgstr "互換メソッドモードで w_force パーティションが検出されました。パーティションを確認してください!"
+
+#: ui/GtkWidgetHelper.cpp:327
+msgid "Select file"
+msgstr "ファイルを選択"
+
+#: ui/GtkWidgetHelper.cpp:327
+msgid "Save file"
+msgstr "ファイルを保存"
+
+#: ui/GtkWidgetHelper.cpp:330 ui/GtkWidgetHelper.cpp:350
+#: ui/GtkWidgetHelper.cpp:433 pages/page_automated_task.cpp:464
+msgid "_Cancel"
+msgstr "_キャンセル"
+
+#: ui/GtkWidgetHelper.cpp:331 pages/page_automated_task.cpp:465
+msgid "_Open"
+msgstr "_開く"
+
+#: ui/GtkWidgetHelper.cpp:331 ui/GtkWidgetHelper.cpp:434
+msgid "_Save"
+msgstr "_保存"
+
+#: ui/GtkWidgetHelper.cpp:334 ui/GtkWidgetHelper.cpp:444
+#: pages/page_automated_task.cpp:474
+msgid "All files (*.*)"
+msgstr "すべてのファイル (*.*)"
+
+#: ui/GtkWidgetHelper.cpp:348
+msgid "Select folder"
+msgstr "フォルダーを選択"
+
+#: ui/GtkWidgetHelper.cpp:351
+msgid "_Select"
+msgstr "_選択"
+
+#: ui/GtkWidgetHelper.cpp:431
+msgid "Saving files"
+msgstr "ファイルを保存中"
+
+#: ui/ui_common.cpp:217 pages/page_advanced_set.cpp:159
+#: pages/page_advanced_set.cpp:184 pages/page_advanced_set.cpp:206
+#: pages/page_advanced_set.cpp:216 pages/page_advanced_set.cpp:789
+#: pages/page_advanced_set.cpp:805 pages/page_automated_task.cpp:672
+#: pages/page_automated_task.cpp:741 pages/page_automated_task.cpp:743
+#: pages/page_automated_task.cpp:756 pages/page_automated_task.cpp:764
+#: pages/page_automated_task.cpp:808 pages/page_automated_task.cpp:810
+#: pages/page_automated_task.cpp:848 pages/page_automated_task.cpp:859
+#: pages/page_automated_task.cpp:866 pages/page_automated_task.cpp:882
+#: pages/page_connect.cpp:91 pages/page_connect.cpp:116
+#: pages/page_connect.cpp:394 pages/page_connect.cpp:458
+#: pages/page_pac_flash.cpp:74 pages/page_pac_flash.cpp:107
+#: pages/page_pac_flash.cpp:118 pages/page_pac_flash.cpp:135
+#: pages/page_pac_flash.cpp:161 pages/page_partition.cpp:435
+#: pages/page_partition.cpp:462 pages/page_partition.cpp:899
+#: pages/page_partition.cpp:904 pages/page_partition.cpp:932
+#: pages/page_partition.cpp:962 pages/page_partition.cpp:967
+#: pages/page_partition.cpp:972 pages/page_partition.cpp:1005
+#: pages/page_partition.cpp:1043 pages/page_partition.cpp:1104
+#: pages/page_partition.cpp:1133 pages/page_partition.cpp:1144
+#: pages/page_partition.cpp:1150 pages/page_partition.cpp:1171
+#: pages/page_partition.cpp:1188 pages/page_partition.cpp:1250
+#: pages/page_partition.cpp:1336 pages/page_partition.cpp:1347
+#: pages/page_partition.cpp:1353 pages/page_partition.cpp:1365
+#: pages/page_partition.cpp:1378 pages/page_partition.cpp:1396
+#: pages/page_partition.cpp:1482 pages/page_partition.cpp:1524
+#: pages/page_partition.cpp:1549 pages/page_partition.cpp:1559
+#: pages/page_partition.cpp:1636 pages/page_partition.cpp:1677
+#: pages/page_partition.cpp:1687 pages/page_partition.cpp:1708
+#: pages/page_partition.cpp:1770 pages/page_partition.cpp:1821
+#: pages/page_partition.cpp:1830 pages/page_partition.cpp:1886
+#: pages/page_partition.cpp:1890 pages/page_partition.cpp:1933
+#: pages/page_partition.cpp:1937 pages/page_partition.cpp:2797
+#: pages/page_partition.cpp:2812 pages/page_partition.cpp:2953
+#: pages/page_partition.cpp:3006 pages/page_partition.cpp:3035
+#: pages/page_partition.cpp:3040 pages/page_partition.cpp:3082
+#: core/logging.cpp:58 core/logging.cpp:64 core/pac_extract.cpp:811
+#: core/pac_extract.cpp:824 core/pac_extract.cpp:875 core/pac_extract.cpp:921
+#: core/pac_extract.cpp:952 core/pac_extract.cpp:993 core/pac_extract.cpp:1946
+#: core/pac_extract.cpp:2065 core/pac_extract.cpp:2153
+#: core/pac_extract.cpp:2165 core/pac_extract.cpp:2243
+#: core/pac_extract.cpp:2255
+msgid "Error"
+msgstr "エラー"
+
+#: ui/ui_common.cpp:217
+msgid "Device unattached, exiting..."
+msgstr "デバイスが切断されました。終了します..."
+
+#: ui/layout/bottom_bar.cpp:51
+msgid "POWEROFF"
+msgstr "電源オフ"
+
+#: ui/layout/bottom_bar.cpp:57
+msgid "REBOOT"
+msgstr "再起動"
+
+#: ui/layout/bottom_bar.cpp:63
+msgid "BOOT TO RECOVERY"
+msgstr "リカバリで起動"
+
+#: ui/layout/bottom_bar.cpp:69
+msgid "BOOT TO FASTBOOT"
+msgstr "FASTBOOT で起動"
+
+#: ui/layout/bottom_bar.cpp:110
+msgid "Remaining:"
+msgstr "残り:"
+
+#: ui/layout/bottom_bar.cpp:133 pages/page_connect.cpp:1563
+msgid "Status: "
+msgstr "ステータス: "
+
+#: ui/layout/bottom_bar.cpp:138 pages/page_automated_task.cpp:971
+#: pages/page_connect.cpp:1568
+msgid "Not connected"
+msgstr "未接続"
+
+#: ui/layout/bottom_bar.cpp:152 pages/page_connect.cpp:1573
+msgid "Mode: "
+msgstr "モード: "
+
+#: ui/layout/bottom_bar.cpp:157 pages/page_connect.cpp:1578
+msgid "BROM Not connected!!!"
+msgstr "BROM 未接続!!!"
+
+#: ui/layout/bottom_bar.cpp:210
+msgid "Progress:"
+msgstr "進行状況:"
+
+#: pages/page_about.cpp:16
+msgid "About"
+msgstr "このプログラムについて"
+
+#: pages/page_advanced_op.cpp:50 pages/page_advanced_op.cpp:65
+msgid "Device is not using VAB!"
+msgstr "デバイスは VAB を使用していません!"
+
+#: pages/page_advanced_op.cpp:55 pages/page_advanced_op.cpp:70
+#: pages/page_connect.cpp:608 pages/page_connect.cpp:1083
+#: pages/page_connect.cpp:1087 pages/page_manual.cpp:202
+#: pages/page_partition.cpp:1810
+msgid "Tips"
+msgstr "ヒント"
+
+#: pages/page_advanced_op.cpp:55
+msgid "Current active partition set to Slot A!"
+msgstr "現在のアクティブパーティションが Slot A に設定されました!"
+
+#: pages/page_advanced_op.cpp:70
+msgid "Current active partition set to Slot B!"
+msgstr "現在のアクティブパーティションが Slot B に設定されました!"
+
+#: pages/page_advanced_op.cpp:87
+msgid "Repartition completed!"
+msgstr "再パーティションが完了しました!"
+
+#: pages/page_advanced_op.cpp:95 pages/page_advanced_set.cpp:67
+#: pages/page_advanced_set.cpp:68 pages/page_advanced_set.cpp:73
+#: pages/page_advanced_set.cpp:81 pages/page_advanced_set.cpp:88
+#: pages/page_advanced_set.cpp:93 pages/page_advanced_set.cpp:98
+#: pages/page_advanced_set.cpp:103 pages/page_advanced_set.cpp:108
+#: pages/page_advanced_set.cpp:128 pages/page_advanced_set.cpp:133
+#: pages/page_advanced_set.cpp:155 pages/page_advanced_set.cpp:180
+#: pages/page_advanced_set.cpp:202 pages/page_advanced_set.cpp:223
+#: pages/page_advanced_set.cpp:232 pages/page_automated_task.cpp:694
+#: pages/page_automated_task.cpp:737 pages/page_automated_task.cpp:804
+#: pages/page_automated_task.cpp:845 pages/page_automated_task.cpp:906
+#: pages/page_automated_task.cpp:1052 pages/page_connect.cpp:582
+#: pages/page_debug.cpp:56 pages/page_debug.cpp:76 pages/page_debug.cpp:93
+#: pages/page_debug.cpp:96 pages/page_pac_flash.cpp:115
+#: pages/page_partition.cpp:1328 pages/page_partition.cpp:1972
+#: pages/page_partition.cpp:2623 pages/page_partition.cpp:2853
+#: pages/page_partition.cpp:2878
+msgid "Info"
+msgstr "情報"
+
+#: pages/page_advanced_op.cpp:95
+msgid "Repartition completed, and Compatibility-method mode disabled!"
+msgstr "再パーティションが完了し、互換メソッドモードが無効になりました!"
+
+#: pages/page_advanced_op.cpp:102 pages/page_partition.cpp:1818
+msgid "XML files (*.xml)"
+msgstr "XML ファイル (*.xml)"
+
+#: pages/page_advanced_op.cpp:104 pages/page_log.cpp:14
+#: pages/page_manual.cpp:98 pages/page_partition.cpp:1821
+#: pages/page_partition.cpp:3035
+msgid "No save path selected!"
+msgstr "保存先が選択されていません!"
+
+#: pages/page_advanced_op.cpp:116 pages/page_partition.cpp:1834
+msgid "Partition table export completed!"
+msgstr "パーティションテーブルのエクスポートが完了しました!"
+
+#: pages/page_advanced_op.cpp:132
+msgid "Advanced Operation"
+msgstr "高度な操作"
+
+#: pages/page_advanced_op.cpp:161
+msgid "Toggle the A/B partition boot settings"
+msgstr "A/B パーティションの起動設定を切り替える"
+
+#: pages/page_advanced_op.cpp:173
+msgid "Boot A partitons"
+msgstr "A パーティションで起動"
+
+#: pages/page_advanced_op.cpp:178
+msgid "Boot B partitions"
+msgstr "B パーティションで起動"
+
+#: pages/page_advanced_op.cpp:193
+msgid "Repartition"
+msgstr "再パーティション"
+
+#: pages/page_advanced_op.cpp:202
+msgid "XML part info file path"
+msgstr "XML パーティション情報ファイルパス"
+
+#: pages/page_advanced_op.cpp:225
+msgid "START"
+msgstr "開始"
+
+#: pages/page_advanced_op.cpp:233 pages/page_partition.cpp:2145
+msgid "Extract part info to a XML file (if support)"
+msgstr "パーティション情報を XML ファイルに抽出(対応している場合)"
+
+#: pages/page_advanced_set.cpp:67
+msgid "Successfully enabled raw data mode"
+msgstr "Rawdata モードを有効にしました"
+
+#: pages/page_advanced_set.cpp:68
+msgid "Failed to enable raw data mode, please set value!"
+msgstr "Rawdata モードの有効化に失敗しました。値を設定してください!"
+
+#: pages/page_advanced_set.cpp:73
+msgid "Successfully disabled raw data mode"
+msgstr "Rawdata モードを無効にしました"
+
+#: pages/page_advanced_set.cpp:81
+msgid "Enabled transcode successfully"
+msgstr "トランスコードを有効にしました"
+
+#: pages/page_advanced_set.cpp:88
+msgid "Disabled transcode successfully"
+msgstr "トランスコードを無効にしました"
+
+#: pages/page_advanced_set.cpp:93 pages/page_advanced_set.cpp:98
+#: pages/page_advanced_set.cpp:103 pages/page_advanced_set.cpp:108
+msgid "Set successfully"
+msgstr "設定しました"
+
+#: pages/page_advanced_set.cpp:128
+msgid "Force flash enabled"
+msgstr "強制書き込みを有効にしました"
+
+#: pages/page_advanced_set.cpp:133
+msgid "Force flash disabled"
+msgstr "強制書き込みを無効にしました"
+
+#: pages/page_advanced_set.cpp:155
+msgid "Config cleaned successfully, please restart program."
+msgstr "設定を正常にクリーンアップしました。プログラムを再起動してください。"
+
+#: pages/page_advanced_set.cpp:159 pages/page_advanced_set.cpp:206
+msgid "Could not load config"
+msgstr "設定を読み込めませんでした"
+
+#: pages/page_advanced_set.cpp:180
+msgid "Config imported successfully, please restart program."
+msgstr "設定をインポートしました。プログラムを再起動してください。"
+
+#: pages/page_advanced_set.cpp:184
+msgid "Could not import config"
+msgstr "設定をインポートできませんでした"
+
+#: pages/page_advanced_set.cpp:202
+msgid "Config saved successfully."
+msgstr "設定を保存しました。"
+
+#: pages/page_advanced_set.cpp:216
+msgid "NAND ID cannot be empty."
+msgstr "NAND ID は空にできません。"
+
+#: pages/page_advanced_set.cpp:223
+msgid "NAND ID set successfully."
+msgstr "NAND ID を設定しました。"
+
+#: pages/page_advanced_set.cpp:232
+msgid "NAND ID recovered successfully."
+msgstr "NAND ID を復元しました。"
+
+#: pages/page_advanced_set.cpp:240
+msgid "Advanced Settings"
+msgstr "詳細設定"
+
+#: pages/page_advanced_set.cpp:309
+msgid "Data block size"
+msgstr "データブロックサイズ"
+
+#: pages/page_advanced_set.cpp:338 pages/page_advanced_set.cpp:386
+#: pages/page_advanced_set.cpp:613
+msgid "Value:"
+msgstr "値:"
+
+#: pages/page_advanced_set.cpp:355
+msgid "Reset to default block size"
+msgstr "デフォルトのブロックサイズにリセット"
+
+#: pages/page_advanced_set.cpp:367
+msgid "Rawdata Mode --- Value support: {1, 2}"
+msgstr "Rawdata モード --- 対応値: {1, 2}"
+
+#: pages/page_advanced_set.cpp:376
+msgid "Enable Rawdata mode"
+msgstr "Rawdata モードを有効にする"
+
+#: pages/page_advanced_set.cpp:381
+msgid "Disable Rawdata mode"
+msgstr "Rawdata モードを無効にする"
+
+#: pages/page_advanced_set.cpp:413
+msgid "Transcode --- FDL1/2"
+msgstr "トランスコード --- FDL1/2"
+
+#: pages/page_advanced_set.cpp:422
+msgid "Enable transcode - FDL1"
+msgstr "トランスコードを有効にする - FDL1"
+
+#: pages/page_advanced_set.cpp:427
+msgid "Disable transcode --- FDL2"
+msgstr "トランスコードを無効にする --- FDL2"
+
+#: pages/page_advanced_set.cpp:443
+msgid "Charging Mode --- BROM"
+msgstr "充電モード --- BROM"
+
+#: pages/page_advanced_set.cpp:452
+msgid "Enable Charging mode --- BROM"
+msgstr "充電モードを有効にする --- BROM"
+
+#: pages/page_advanced_set.cpp:457
+msgid "Disable Charging mode --- BROM"
+msgstr "充電モードを無効にする --- BROM"
+
+#: pages/page_advanced_set.cpp:473
+msgid "Send End Data"
+msgstr "End Data を送信"
+
+#: pages/page_advanced_set.cpp:482
+msgid "Enable sending end data"
+msgstr "End Data の送信を有効にする"
+
+#: pages/page_advanced_set.cpp:487
+msgid "Disable sending end data"
+msgstr "End Data の送信を無効にする"
+
+#: pages/page_advanced_set.cpp:503
+msgid "Operation timeout"
+msgstr "操作タイムアウト"
+
+#: pages/page_advanced_set.cpp:528
+msgid "A/B Part read/flash manually set --- FDL2"
+msgstr "A/B パーティション読み取り/書き込みの手動設定 --- FDL2"
+
+#: pages/page_advanced_set.cpp:537
+msgid "Not VAB --- FDL2"
+msgstr "VAB なし --- FDL2"
+
+#: pages/page_advanced_set.cpp:542
+msgid "A Parts --- FDL2"
+msgstr "A パーティション --- FDL2"
+
+#: pages/page_advanced_set.cpp:547
+msgid "B Parts --- FDL2"
+msgstr "B パーティション --- FDL2"
+
+#: pages/page_advanced_set.cpp:564
+msgid "Force flash Settings"
+msgstr "強制書き込み設定"
+
+#: pages/page_advanced_set.cpp:573
+msgid "Enable Force Flash"
+msgstr "強制書き込みを有効にする"
+
+#: pages/page_advanced_set.cpp:578
+msgid "Disable Force Flash"
+msgstr "強制書き込みを無効にする"
+
+#: pages/page_advanced_set.cpp:594
+msgid "NAND ID Settings"
+msgstr "NAND ID 設定"
+
+#: pages/page_advanced_set.cpp:603
+msgid "Set NAND ID"
+msgstr "NAND ID を設定"
+
+#: pages/page_advanced_set.cpp:608
+msgid "Recover default NAND ID"
+msgstr "デフォルトの NAND ID を復元"
+
+#: pages/page_advanced_set.cpp:641
+msgid "Config Settings"
+msgstr "設定"
+
+#: pages/page_advanced_set.cpp:650
+msgid "Clean config settings"
+msgstr "設定をクリーンアップ"
+
+#: pages/page_advanced_set.cpp:655
+msgid "Import config settings"
+msgstr "設定をインポート"
+
+#: pages/page_advanced_set.cpp:660
+msgid "Save config settings to file"
+msgstr "設定をファイルに保存"
+
+#: pages/page_advanced_set.cpp:790
+msgid "Failed to create config service."
+msgstr "設定サービスの作成に失敗しました。"
+
+#: pages/page_automated_task.cpp:98
+msgid "Partition size is empty."
+msgstr "パーティションサイズが空です。"
+
+#: pages/page_automated_task.cpp:106 pages/page_automated_task.cpp:120
+msgid "Invalid partition size: "
+msgstr "無効なパーティションサイズ: "
+
+#: pages/page_automated_task.cpp:125
+msgid "Partition size is too large: "
+msgstr "パーティションサイズが大きすぎます: "
+
+#: pages/page_automated_task.cpp:191
+msgid "package.json is missing in the ZIP archive."
+msgstr "ZIP アーカイブに package.json がありません。"
+
+#: pages/page_automated_task.cpp:198
+msgid "Failed to parse package.json: "
+msgstr "package.json の解析に失敗しました: "
+
+#: pages/page_automated_task.cpp:201
+msgid "package.json must be a JSON object."
+msgstr "package.json は JSON オブジェクトである必要があります。"
+
+#: pages/page_automated_task.cpp:209
+msgid "package.json field must be a string: "
+msgstr "package.json のフィールドは文字列である必要があります: "
+
+#: pages/page_automated_task.cpp:222
+msgid "package.json field \"type\" is required."
+msgstr "package.json のフィールド \"type\" は必須です。"
+
+#: pages/page_automated_task.cpp:227
+msgid "Unsupported package type: "
+msgstr "サポートされていないパッケージタイプ: "
+
+#: pages/page_automated_task.cpp:229
+msgid " (expected write_part, single_act, fdl_exec or fdl_exec_wpart)."
+msgstr " (write_part、single_act、fdl_exec、または fdl_exec_wpart が必要です)。"
+
+#: pages/page_automated_task.cpp:235
+msgid "package.json field \"actions\" must be a non-empty array."
+msgstr "package.json のフィールド \"actions\" は空でない配列である必要があります。"
+
+#: pages/page_automated_task.cpp:243
+msgid "package.json field \"partitions\" must be an array."
+msgstr "package.json のフィールド \"partitions\" は配列である必要があります。"
+
+#: pages/page_automated_task.cpp:249
+msgid "package.json partitions entries must be [name, size] pairs."
+msgstr "package.json の partitions エントリは [name, size] ペアである必要があります。"
+
+#: pages/page_automated_task.cpp:257
+msgid "package.json partition name must not be empty."
+msgstr "package.json のパーティション名は空にできません。"
+
+#: pages/page_automated_task.cpp:261
+msgid "The package partition list must not contain splloader."
+msgstr "パッケージのパーティションリストに splloader を含めることはできません。"
+
+#: pages/page_automated_task.cpp:286
+msgid "write_part package requires an images folder in the ZIP archive."
+msgstr "write_part パッケージには ZIP アーカイブ内に images フォルダーが必要です。"
+
+#: pages/page_automated_task.cpp:301
+msgid "fdl_exec package requires at least one fdl command."
+msgstr "fdl_exec パッケージには少なくとも 1 つの fdl コマンドが必要です。"
+
+#: pages/page_automated_task.cpp:318
+msgid "fdl_exec_wpart package requires a fdl folder in the ZIP archive."
+msgstr "fdl_exec_wpart パッケージには ZIP アーカイブ内に fdl フォルダーが必要です。"
+
+#: pages/page_automated_task.cpp:319
+msgid "fdl_exec package requires a fdl folder in the ZIP archive."
+msgstr "fdl_exec パッケージには ZIP アーカイブ内に fdl フォルダーが必要です。"
+
+#: pages/page_automated_task.cpp:323
+msgid "fdl_exec_wpart package requires an images folder in the ZIP archive."
+msgstr "fdl_exec_wpart パッケージには ZIP アーカイブ内に images フォルダーが必要です。"
+
+#: pages/page_automated_task.cpp:336 pages/page_automated_task.cpp:1093
+#: pages/page_automated_task.cpp:1271
+msgid "Unknown"
+msgstr "不明"
+
+#: pages/page_automated_task.cpp:463
+msgid "Select ZIP archive"
+msgstr "ZIP アーカイブを選択"
+
+#: pages/page_automated_task.cpp:468 pages/page_automated_task.cpp:821
+msgid "ZIP archive (*.zip)"
+msgstr "ZIP アーカイブ (*.zip)"
+
+#: pages/page_automated_task.cpp:672 pages/page_automated_task.cpp:756
+msgid "Please select a ZIP archive first."
+msgstr "先に ZIP アーカイブを選択してください。"
+
+#: pages/page_automated_task.cpp:694
+msgid "Please select a folder to extract the ZIP archive."
+msgstr "ZIP アーカイブを展開するフォルダーを選択してください。"
+
+#: pages/page_automated_task.cpp:724 pages/page_automated_task.cpp:790
+#: pages/page_automated_task.cpp:1017
+msgid "Cannot verify package compatibility: device is not connected or the partition table is empty."
+msgstr "パッケージの互換性を確認できません。デバイスが接続されていないか、パーティションテーブルが空です。"
+
+#: pages/page_automated_task.cpp:738
+msgid "ZIP archive extracted successfully."
+msgstr "ZIP アーカイブを展開しました。"
+
+#: pages/page_automated_task.cpp:744
+msgid "Failed to extract ZIP archive."
+msgstr "ZIP アーカイブの展開に失敗しました。"
+
+#: pages/page_automated_task.cpp:764 pages/page_automated_task.cpp:860
+msgid "The package has not been extracted yet."
+msgstr "パッケージはまだ展開されていません。"
+
+#: pages/page_automated_task.cpp:805
+msgid "Package check passed. Start unlocked."
+msgstr "パッケージのチェックに合格しました。[開始] が有効になりました。"
+
+#: pages/page_automated_task.cpp:811
+msgid "Failed to re-check ZIP archive."
+msgstr "ZIP アーカイブの再チェックに失敗しました。"
+
+#: pages/page_automated_task.cpp:846
+msgid "Example ZIP archive created successfully."
+msgstr "サンプル ZIP アーカイブを作成しました。"
+
+#: pages/page_automated_task.cpp:866
+msgid "Please select at least one task."
+msgstr "少なくとも 1 つのタスクを選択してください。"
+
+#: pages/page_automated_task.cpp:883
+msgid "The fdl command must be selected before the compatibility check."
+msgstr "互換性チェックの前に fdl コマンドを選択する必要があります。"
+
+#: pages/page_automated_task.cpp:892
+msgid "Please confirm that this package's actions and partition images are harmless. Flashing a wrong or corrupted automated task may damage the device.\nDevice damage caused by this automated package is solely the user's responsibility."
+msgstr "このパッケージのアクションとパーティションイメージが安全であることを確認してください。誤った、または破損した自動タスクを書き込むと、デバイスを損傷する可能性があります。\nこの自動パッケージによるデバイスの損傷は、すべてユーザーの責任となります。"
+
+#: pages/page_automated_task.cpp:914
+msgid "Automated task running..."
+msgstr "自動タスクを実行中..."
+
+#: pages/page_automated_task.cpp:929
+msgid "Automated task: "
+msgstr "自動タスク: "
+
+#: pages/page_automated_task.cpp:962
+msgid "Automated task failed"
+msgstr "自動タスクに失敗しました"
+
+#: pages/page_automated_task.cpp:964
+msgid "Automated task failed: "
+msgstr "自動タスクに失敗しました: "
+
+#: pages/page_automated_task.cpp:970
+msgid "Device disconnected"
+msgstr "デバイスが切断されました"
+
+#: pages/page_automated_task.cpp:979
+msgid "Device disconnected. All controls have been disabled. Please reconnect the device and restart the tool."
+msgstr "デバイスが切断されました。すべてのコントロールが無効になりました。デバイスを再接続してツールを再起動してください。"
+
+#: pages/page_automated_task.cpp:1003
+msgid "Checking package compatibility..."
+msgstr "パッケージの互換性を確認中..."
+
+#: pages/page_automated_task.cpp:1030
+msgid "Package compatibility check failed"
+msgstr "パッケージの互換性チェックに失敗しました"
+
+#: pages/page_automated_task.cpp:1049 pages/page_automated_task.cpp:1053
+msgid "Automated task completed."
+msgstr "自動タスクが完了しました。"
+
+#: pages/page_automated_task.cpp:1061
+msgid "Failed to execute automated task."
+msgstr "自動タスクの実行に失敗しました。"
+
+#: pages/page_automated_task.cpp:1165
+msgid "Automated task"
+msgstr "自動タスク"
+
+#: pages/page_automated_task.cpp:1172
+msgid "Partition List"
+msgstr "パーティションリスト"
+
+#: pages/page_automated_task.cpp:1190 pages/page_pac_flash.cpp:279
+#: pages/page_partition.cpp:2077 pages/page_partition.cpp:2561
+#: pages/page_partition.cpp:2681 core/pac_extract.cpp:1324
+msgid "Partition Name"
+msgstr "パーティション名"
+
+#: pages/page_automated_task.cpp:1191 pages/page_pac_flash.cpp:280
+#: pages/page_partition.cpp:2078
+msgid "Size"
+msgstr "サイズ"
+
+#: pages/page_automated_task.cpp:1192 pages/page_automated_task.cpp:1287
+#: pages/page_pac_flash.cpp:281 pages/page_partition.cpp:2079
+msgid "Type"
+msgstr "タイプ"
+
+#: pages/page_automated_task.cpp:1193 core/pac_extract.cpp:1325
+msgid "Device Size"
+msgstr "デバイスサイズ"
+
+#: pages/page_automated_task.cpp:1215
+msgid "Package File Path"
+msgstr "パッケージファイルパス"
+
+#: pages/page_automated_task.cpp:1233
+msgid "Load"
+msgstr "読み込み"
+
+#: pages/page_automated_task.cpp:1243
+msgid "Create Example ZIP"
+msgstr "サンプル ZIP を作成"
+
+#: pages/page_automated_task.cpp:1253
+msgid "Package Info"
+msgstr "パッケージ情報"
+
+#: pages/page_automated_task.cpp:1283
+msgid "Package name"
+msgstr "パッケージ名"
+
+#: pages/page_automated_task.cpp:1284
+msgid "Author"
+msgstr "作成者"
+
+#: pages/page_automated_task.cpp:1285
+msgid "Version"
+msgstr "バージョン"
+
+#: pages/page_automated_task.cpp:1286
+msgid "Contact"
+msgstr "連絡先"
+
+#: pages/page_automated_task.cpp:1292
+msgid "Task Selection"
+msgstr "タスク選択"
+
+#: pages/page_automated_task.cpp:1307 pages/page_pac_flash.cpp:278
+msgid "Select"
+msgstr "選択"
+
+#: pages/page_automated_task.cpp:1308
+msgid "Task Name"
+msgstr "タスク名"
+
+#: pages/page_automated_task.cpp:1315
+msgid "Re-check Package"
+msgstr "パッケージを再チェック"
+
+#: pages/page_automated_task.cpp:1323
+msgid "Start"
+msgstr "開始"
+
+#: pages/page_automated_task.cpp:1335 pages/page_log.cpp:38
+msgid "Log"
+msgstr "ログ"
+
+#: pages/page_connect.cpp:91 pages/page_connect.cpp:116
+#: pages/page_connect.cpp:394 pages/page_connect.cpp:458
+#: pages/page_pac_flash.cpp:74 core/pac_extract.cpp:2165
+#: core/pac_extract.cpp:2255
+msgid "File does not exist."
+msgstr "ファイルが存在しません。"
+
+#: pages/page_connect.cpp:104 pages/page_connect.cpp:445
+msgid "Device can be booted without FDL in SPRD4 mode, continue?"
+msgstr "SPRD4 モードでは FDL なしでデバイスを起動できます。続行しますか?"
+
+#: pages/page_connect.cpp:336
+msgid "FDL2 Executed"
+msgstr "FDL2 を実行しました"
+
+#: pages/page_connect.cpp:337
+msgid "FDL2 executed successfully!"
+msgstr "FDL2 の実行に成功しました!"
+
+#: pages/page_connect.cpp:515
+msgid "High Speed Mode Enabled"
+msgstr "高速モードが有効になりました"
+
+#: pages/page_connect.cpp:516
+msgid "Do not set block size manually in high speed mode!"
+msgstr "高速モードではブロックサイズを手動で設定しないでください!"
+
+#: pages/page_connect.cpp:571
+msgid "FDL1 Executed"
+msgstr "FDL1 を実行しました"
+
+#: pages/page_connect.cpp:571
+msgid "FDL1 executed successfully!"
+msgstr "FDL1 の実行に成功しました!"
+
+#: pages/page_connect.cpp:583
+msgid "Force flash enabled due to EXEC_ADDR mode set."
+msgstr "EXEC_ADDR モードが設定されているため、強制書き込みが有効になりました。"
+
+#: pages/page_connect.cpp:610
+msgid "You have entered Reconnect Mode, which only supports compatibility-method partition list retrieval, and [storage mode/slot mode] can not be gotten!"
+msgstr "再接続モードに入りました。このモードは互換メソッドによるパーティションリスト取得のみをサポートしており、[ストレージモード/slot モード] を取得できません!"
+
+#: pages/page_connect.cpp:1000
+msgid "Successfully connected"
+msgstr "接続に成功しました"
+
+#: pages/page_connect.cpp:1001
+msgid "Device already connected! Some advanced settings opened!"
+msgstr "デバイスはすでに接続されています! 一部の詳細設定が開かれました!"
+
+#: pages/page_connect.cpp:1083
+msgid "Please execute FDL file to continue!"
+msgstr "続行するには FDL ファイルを実行してください!"
+
+#: pages/page_connect.cpp:1089
+msgid "Since your device is in SPRD4 mode, you can choose to skip FDL setting and directly execute FDL, but not all devices support that, please proceed with caution!"
+msgstr "デバイスが SPRD4 モードのため、FDL 設定をスキップして FDL を直接実行できますが、すべてのデバイスが対応しているわけではないため、慎重に操作してください!"
+
+#: pages/page_connect.cpp:1101
+msgid "Last FDL path and addr Info detected, do you want to load FDL to FDL2 mode automatically?"
+msgstr "前回の FDL パスとアドレス情報が検出されました。FDL を FDL2 モードに自動で読み込みますか?"
+
+#: pages/page_connect.cpp:1152
+msgid "Connect"
+msgstr "接続"
+
+#: pages/page_connect.cpp:1173
+msgid "Welcome to SFD Tool GUI!"
+msgstr "SFD Tool GUI へようこそ!"
+
+#: pages/page_connect.cpp:1182
+msgid "Please connect your device with BROM mode"
+msgstr "デバイスを BROM モードで接続してください"
+
+#: pages/page_connect.cpp:1190
+msgid "Press and hold the volume up or down keys and the power key to connect"
+msgstr "音量上または下キーと電源キーを長押しして接続してください"
+
+#: pages/page_connect.cpp:1209
+msgid "FDL Send Settings"
+msgstr "FDL 送信設定"
+
+#: pages/page_connect.cpp:1222
+msgid "FDL File Path :"
+msgstr "FDL ファイルパス :"
+
+#: pages/page_connect.cpp:1256
+msgid "FDL Send Address :"
+msgstr "FDL 送信アドレス :"
+
+#: pages/page_connect.cpp:1283
+msgid "Execute"
+msgstr "実行"
+
+#: pages/page_connect.cpp:1304
+msgid "EXEC_ADDR Options"
+msgstr "EXEC_ADDR オプション"
+
+#: pages/page_connect.cpp:1318
+msgid "Try to use EXEC_ADDR"
+msgstr "EXEC_ADDR の使用を試みる"
+
+#: pages/page_connect.cpp:1344
+msgid "Enable EXEC_ADDR v2"
+msgstr "EXEC_ADDR v2 を有効にする"
+
+#: pages/page_connect.cpp:1370
+msgid "EXEC_ADDR Binary File Address"
+msgstr "EXEC_ADDR バイナリファイルアドレス"
+
+#: pages/page_connect.cpp:1410
+msgid "SPRD4 Options"
+msgstr "SPRD4 オプション"
+
+#: pages/page_connect.cpp:1424
+msgid "Kick device to SPRD4"
+msgstr "デバイスを SPRD4 にキック"
+
+#: pages/page_connect.cpp:1441
+msgid "Kick One-time Mode"
+msgstr "ワンタイムモードをキック"
+
+#: pages/page_connect.cpp:1458
+msgid "EXEC_ADDR executable Addr"
+msgstr "EXEC_ADDR 実行アドレス"
+
+#: pages/page_connect.cpp:1495
+msgid "CONNECT"
+msgstr "接続"
+
+#: pages/page_connect.cpp:1504
+msgid "Wait connection time (s):"
+msgstr "接続待機時間 (秒):"
+
+#: pages/page_debug.cpp:105
+msgid "Debug Options"
+msgstr "デバッグオプション"
+
+#: pages/page_debug.cpp:137
+msgid "Pactime"
+msgstr "Pactime"
+
+#: pages/page_debug.cpp:146
+msgid "Get pactime"
+msgstr "Pactime を取得"
+
+#: pages/page_debug.cpp:158
+msgid "Chip UID"
+msgstr "チップ UID"
+
+#: pages/page_debug.cpp:167
+msgid "Get chip UID"
+msgstr "チップ UID を取得"
+
+#: pages/page_debug.cpp:179
+msgid "Storage Check"
+msgstr "ストレージチェック"
+
+#: pages/page_debug.cpp:188
+msgid "Check if NAND Storage"
+msgstr "NAND ストレージか確認"
+
+#: pages/page_debug.cpp:198
+msgid "Debug Options Page\nThis page contains device debugging functions"
+msgstr "デバッグオプションページ\nこのページにはデバイスのデバッグ機能が含まれています"
+
+#: pages/page_log.cpp:12
+msgid "Text files (*.txt)"
+msgstr "テキストファイル (*.txt)"
+
+#: pages/page_log.cpp:21
+msgid "Failed to save log file!"
+msgstr "ログファイルの保存に失敗しました!"
+
+#: pages/page_log.cpp:25
+msgid "Log export completed!"
+msgstr "ログのエクスポートが完了しました!"
+
+#: pages/page_log.cpp:72
+msgid "Export"
+msgstr "エクスポート"
+
+#: pages/page_log.cpp:77
+msgid "Clear"
+msgstr "クリア"
+
+#: pages/page_manual.cpp:45
+msgid "No partition image file selected!"
+msgstr "パーティションイメージファイルが選択されていません!"
+
+#: pages/page_manual.cpp:49 pages/page_manual.cpp:102 pages/page_manual.cpp:168
+msgid "No partition name specified!"
+msgstr "パーティション名が指定されていません!"
+
+#: pages/page_manual.cpp:75 pages/page_partition.cpp:936
+msgid "Partition write completed!"
+msgstr "パーティションの書き込みが完了しました!"
+
+#: pages/page_manual.cpp:146
+msgid "Partition read completed!"
+msgstr "パーティションの読み取りが完了しました!"
+
+#: pages/page_manual.cpp:182 pages/page_partition.cpp:1047
+msgid "Partition erase completed!"
+msgstr "パーティションの消去が完了しました!"
+
+#: pages/page_manual.cpp:202 pages/page_partition.cpp:1810
+msgid "Current partition operation cancelled!"
+msgstr "現在のパーティション操作がキャンセルされました!"
+
+#: pages/page_manual.cpp:210
+msgid "Manually Operate"
+msgstr "手動操作"
+
+#: pages/page_manual.cpp:244
+msgid "Write partition"
+msgstr "パーティションを書き込む"
+
+#: pages/page_manual.cpp:255 pages/page_manual.cpp:327
+#: pages/page_manual.cpp:369
+msgid "Partition name:"
+msgstr "パーティション名:"
+
+#: pages/page_manual.cpp:272 pages/page_partition.cpp:2562
+#: pages/page_partition.cpp:2682
+msgid "Image file path:"
+msgstr "イメージファイルパス:"
+
+#: pages/page_manual.cpp:301 pages/page_partition.cpp:2100
+#: pages/page_partition.cpp:2185 pages/page_partition.cpp:2535
+msgid "WRITE"
+msgstr "書き込み"
+
+#: pages/page_manual.cpp:316
+msgid "Extract partition"
+msgstr "パーティションを抽出"
+
+#: pages/page_manual.cpp:343 pages/page_partition.cpp:2115
+#: pages/page_partition.cpp:2211
+msgid "EXTRACT"
+msgstr "抽出"
+
+#: pages/page_manual.cpp:358
+msgid "Erase partition"
+msgstr "パーティションを消去"
+
+#: pages/page_manual.cpp:385 pages/page_partition.cpp:2110
+#: pages/page_partition.cpp:2242
+msgid "ERASE"
+msgstr "消去"
+
+#: pages/page_manual.cpp:397 pages/page_partition.cpp:2150
+#: pages/page_partition.cpp:2534
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: pages/page_pac_flash.cpp:86
+msgid "Loading from an unpacked PAC folder has limitations:\n\n- The original PAC file table is unavailable; IDs, file names, sizes and FDL/RDA addresses are inferred from XML and file names.\n- Entries that cannot be matched reliably are skipped with a warning (no guessing).\n- Files are matched by filename/XML hints only (no forced matching). If the vendor uses filenames unrelated to partition names/IDs, they cannot be matched and will be skipped.\n- Features that need the original PAC file, such as APR timestamp and PAC integrity/CRC checks, are skipped or degraded.\n\nUse the original .pac file when exact behavior is required."
+msgstr "展開済みの PAC フォルダーからの読み込みには制限があります:\n\n- 元の PAC ファイルテーブルは利用できません。ID、ファイル名、サイズ、FDL/RDA アドレスは XML とファイル名から推測されます。\n- 確実に照合できないエントリは警告付きでスキップされます (推測は行いません)。\n- ファイルはファイル名/XML のヒントのみで照合されます (強制照合は行いません)。ベンダーがパーティション名/ID と無関係なファイル名を使用している場合、照合できずスキップされます。\n- APR タイムスタンプや PAC の整合性/CRC チェックなど、元の PAC ファイルを必要とする機能はスキップされるか、機能が制限されます。\n\n正確な動作が必要な場合は、元の .pac ファイルを使用してください。"
+
+#: pages/page_pac_flash.cpp:102 pages/page_pac_flash.cpp:128
+#: core/pac_extract.cpp:2931
+msgid "Success"
+msgstr "成功"
+
+#: pages/page_pac_flash.cpp:102
+msgid "PAC folder loaded successfully."
+msgstr "PAC フォルダーを読み込みました。"
+
+#: pages/page_pac_flash.cpp:107
+msgid "Failed to load PAC folder."
+msgstr "PAC フォルダーの読み込みに失敗しました。"
+
+#: pages/page_pac_flash.cpp:115
+msgid "Please select a folder to unpack the PAC file."
+msgstr "PAC ファイルを展開するフォルダーを選択してください。"
+
+#: pages/page_pac_flash.cpp:118
+msgid "No folder selected."
+msgstr "フォルダーが選択されていません。"
+
+#: pages/page_pac_flash.cpp:128
+msgid "PAC unpacked successfully."
+msgstr "PAC を展開しました。"
+
+#: pages/page_pac_flash.cpp:135
+msgid "Failed to unpack PAC."
+msgstr "PAC の展開に失敗しました。"
+
+#: pages/page_pac_flash.cpp:152
+msgid "This ini has no usable [ISE]/[ISE_DATA] section (Data/File/Size). ISE generation will be skipped."
+msgstr "この ini には使用可能な [ISE]/[ISE_DATA] セクション (Data/File/Size) がありません。ISE の生成はスキップされます。"
+
+#: pages/page_pac_flash.cpp:161
+msgid "Please unpack the PAC file first."
+msgstr "先に PAC ファイルを展開してください。"
+
+#: pages/page_pac_flash.cpp:186
+msgid "PAC Flash"
+msgstr "PAC フラッシュ"
+
+#: pages/page_pac_flash.cpp:203
+msgid "PAC File"
+msgstr "PAC ファイル"
+
+#: pages/page_pac_flash.cpp:213
+msgid "PAC File Path"
+msgstr "PAC ファイルパス"
+
+#: pages/page_pac_flash.cpp:237
+msgid "Unpack PAC"
+msgstr "PAC を展開"
+
+#: pages/page_pac_flash.cpp:247
+msgid "Load from a folder"
+msgstr "フォルダーから読み込み"
+
+#: pages/page_pac_flash.cpp:251
+msgid "Load an already-unpacked PAC directory. The '...' button then selects a folder and no extraction path is requested."
+msgstr "展開済みの PAC ディレクトリを読み込みます。'...' ボタンはフォルダーを選択するだけで、展開先パスは要求されません。"
+
+#: pages/page_pac_flash.cpp:260
+msgid "Please check partitions to flash"
+msgstr "書き込むパーティションにチェックを付けてください"
+
+#: pages/page_pac_flash.cpp:292
+msgid "Flash Operation"
+msgstr "フラッシュ操作"
+
+#: pages/page_pac_flash.cpp:300
+msgid "Merge NV if supported"
+msgstr "対応している場合は NV をマージ"
+
+#: pages/page_pac_flash.cpp:305
+msgid "Repartition if needed"
+msgstr "必要に応じて再パーティション"
+
+#: pages/page_pac_flash.cpp:311
+msgid "Write PhaseCheck (production info)"
+msgstr "PhaseCheck を書き込む (製造情報)"
+
+#: pages/page_pac_flash.cpp:314
+msgid "Generate 8K phase-check data with the built-in PhaseCheck.ini default and write it to miscdata."
+msgstr "組み込みの PhaseCheck.ini デフォルトを使用して 8K の phase-check データを生成し、miscdata に書き込みます。"
+
+#: pages/page_pac_flash.cpp:319
+msgid "Write ProdNV (overwrites IMEI/SN)"
+msgstr "ProdNV を書き込む (IMEI/SN を上書き)"
+
+#: pages/page_pac_flash.cpp:322
+msgid "Write the ProdNV image from the PAC. It overwrites the device IMEI/SN and production data; off by default."
+msgstr "PAC から ProdNV イメージを書き込みます。デバイスの IMEI/SN と製造データを上書きします。デフォルトではオフです。"
+
+#: pages/page_pac_flash.cpp:326
+msgid "Write APR info (PAC build time)"
+msgstr "APR 情報を書き込む (PAC ビルド時刻)"
+
+#: pages/page_pac_flash.cpp:329
+msgid "Send BSL_CMD_WRITE_APR_INFO with the PAC file build time (needs <APR>1</APR> in the PAC XML)."
+msgstr "PAC ファイルのビルド時刻で BSL_CMD_WRITE_APR_INFO を送信します (PAC XML に <APR>1</APR> が必要です)。"
+
+#: pages/page_pac_flash.cpp:335
+msgid "Select ISE ini (optional)"
+msgstr "ISE ini を選択 (任意)"
+
+#: pages/page_pac_flash.cpp:339
+msgid "No ini selected"
+msgstr "ini が選択されていません"
+
+#: pages/page_pac_flash.cpp:351
+msgid "Write ISE (generate from [ISE] section of the selected ini)"
+msgstr "ISE を書き込む (選択した ini の [ISE] セクションから生成)"
+
+#: pages/page_pac_flash.cpp:354
+msgid "Off: keep the shell warning and write nothing. On: read [ISE]/[ISE_DATA] from the selected ini (Data=<hex>, File=<path> or Size=<bytes>) and write it to the ISE partitions."
+msgstr "オフ: シェルの警告を保持し、何も書き込みません。オン: 選択した ini の [ISE]/[ISE_DATA] を読み取り (Data=<hex>、File=<path>、または Size=<bytes>)、ISE パーティションに書き込みます。"
+
+#: pages/page_pac_flash.cpp:359
+msgid "START PAC Flash"
+msgstr "PAC フラッシュを開始"
+
+#: pages/page_partition.cpp:64 pages/page_partition.cpp:65
+#: pages/page_partition.cpp:66 pages/page_partition.cpp:67
+msgid "Processing..."
+msgstr "処理中..."
+
+#: pages/page_partition.cpp:68
+msgid "Modify partition table"
+msgstr "パーティションテーブルを変更"
+
+#: pages/page_partition.cpp:76 pages/page_partition.cpp:77
+#: pages/page_partition.cpp:79 pages/page_partition.cpp:2334
+#: pages/page_partition.cpp:2394 pages/page_partition.cpp:2471
+msgid "Modify"
+msgstr "変更"
+
+#: pages/page_partition.cpp:78 pages/page_partition.cpp:2430
+msgid "Delete"
+msgstr "削除"
+
+#: pages/page_partition.cpp:435
+msgid "Device context not ready."
+msgstr "デバイスコンテキストの準備ができていません。"
+
+#: pages/page_partition.cpp:444 pages/page_partition.cpp:463
+msgid "No partition table loaded on the current device."
+msgstr "現在のデバイスにパーティションテーブルが読み込まれていません。"
+
+#: pages/page_partition.cpp:513
+msgid "Failed to open image file."
+msgstr "イメージファイルを開けませんでした。"
+
+#: pages/page_partition.cpp:525
+msgid "Failed to read image file."
+msgstr "イメージファイルを読み込めませんでした。"
+
+#: pages/page_partition.cpp:587 pages/page_partition.cpp:661
+msgid "Image file is empty."
+msgstr "イメージファイルが空です。"
+
+#: pages/page_partition.cpp:588 pages/page_partition.cpp:665
+msgid "Image size does not match the current partition size."
+msgstr "イメージサイズが現在のパーティションサイズと一致しません。"
+
+#: pages/page_partition.cpp:592 pages/page_partition.cpp:669
+msgid "All bytes are 0x00; this may be normal for an empty or erased partition."
+msgstr "すべてのバイトが 0x00 です。空または消去済みのパーティションでは正常な場合があります。"
+
+#: pages/page_partition.cpp:664
+msgid "Partition size is unknown or partition does not exist."
+msgstr "パーティションサイズが不明か、パーティションが存在しません。"
+
+#: pages/page_partition.cpp:713
+msgid "Missing Critical"
+msgstr "重要パーティション欠落"
+
+#: pages/page_partition.cpp:714
+msgid "Unmatched"
+msgstr "不一致"
+
+#: pages/page_partition.cpp:715
+msgid "Empty"
+msgstr "空"
+
+#: pages/page_partition.cpp:716
+msgid "Size Mismatch"
+msgstr "サイズ不一致"
+
+#: pages/page_partition.cpp:717
+msgid "Unchecked"
+msgstr "未チェック"
+
+#: pages/page_partition.cpp:718
+msgid "All Zero"
+msgstr "すべて 0"
+
+#: pages/page_partition.cpp:719 core/pac_extract.cpp:1335
+msgid "OK"
+msgstr "OK"
+
+#: pages/page_partition.cpp:899 pages/page_partition.cpp:962
+msgid "No partition list file selected!"
+msgstr "パーティションリストファイルが選択されていません!"
+
+#: pages/page_partition.cpp:904 pages/page_partition.cpp:967
+#: pages/page_partition.cpp:2953 pages/page_partition.cpp:3040
+msgid "No partition table loaded, cannot write partition list!"
+msgstr "パーティションテーブルが読み込まれていないため、パーティションリストを書き込めません!"
+
+#: pages/page_partition.cpp:973
+msgid "Force write is disabled for stability, please enable in Advanced Settings."
+msgstr "安定性のため強制書き込みは無効になっています。詳細設定で有効にしてください。"
+
+#: pages/page_partition.cpp:985
+msgid "Force writing partitions may brick the device, do you want to continue?"
+msgstr "パーティションの強制書き込みはデバイスを文鎮化する可能性があります。続行しますか?"
+
+#: pages/page_partition.cpp:1009
+msgid "Partition force write completed!"
+msgstr "パーティションの強制書き込みが完了しました!"
+
+#: pages/page_partition.cpp:1108
+msgid "Erase ALL partitions completed!"
+msgstr "すべてのパーティションの消去が完了しました!"
+
+#: pages/page_partition.cpp:1134 pages/page_partition.cpp:1337
+#: pages/page_partition.cpp:1525 pages/page_partition.cpp:1678
+msgid "No partition table loaded or now in compatibility-method-PartList mode, cannot modify partition size!"
+msgstr "パーティションテーブルが読み込まれていないか、現在は互換メソッド-PartList モードのため、パーティションサイズを変更できません!"
+
+#: pages/page_partition.cpp:1144 pages/page_partition.cpp:1347
+#: pages/page_partition.cpp:1687
+msgid "Please fill in complete modification info!"
+msgstr "変更情報をすべて入力してください!"
+
+#: pages/page_partition.cpp:1150 pages/page_partition.cpp:1353
+msgid "Please enter a valid new size!"
+msgstr "有効な新しいサイズを入力してください!"
+
+#: pages/page_partition.cpp:1171
+msgid "Partition does not exist!"
+msgstr "パーティションが存在しません!"
+
+#: pages/page_partition.cpp:1188 pages/page_partition.cpp:1549
+#: pages/page_partition.cpp:1708
+msgid "Second partition does not exist!"
+msgstr "2 つ目のパーティションが存在しません!"
+
+#: pages/page_partition.cpp:1250 pages/page_partition.cpp:1482
+#: pages/page_partition.cpp:1636 pages/page_partition.cpp:1770
+msgid "Failed to parse modified partition table!"
+msgstr "変更後のパーティションテーブルの解析に失敗しました!"
+
+#: pages/page_partition.cpp:1282 pages/page_partition.cpp:1513
+#: pages/page_partition.cpp:1666 pages/page_partition.cpp:1799
+#: pages/page_partition.cpp:1897 pages/page_partition.cpp:1944
+msgid "Completed"
+msgstr "完了"
+
+#: pages/page_partition.cpp:1282 pages/page_partition.cpp:1513
+#: pages/page_partition.cpp:1666 pages/page_partition.cpp:1799
+msgid "Partition modification completed!"
+msgstr "パーティションの変更が完了しました!"
+
+#: pages/page_partition.cpp:1328
+msgid "Read completed, and Compatibility-method mode disabled!"
+msgstr "読み取りが完了し、互換メソッドモードが無効になりました!"
+
+#: pages/page_partition.cpp:1365 pages/page_partition.cpp:1559
+msgid "Memory allocation failed!"
+msgstr "メモリの割り当てに失敗しました!"
+
+#: pages/page_partition.cpp:1378
+msgid "Partition already exists!"
+msgstr "パーティションはすでに存在します!"
+
+#: pages/page_partition.cpp:1396
+msgid "Partition after does not exist!"
+msgstr "後続のパーティションが存在しません!"
+
+#: pages/page_partition.cpp:1886 pages/page_partition.cpp:1933
+msgid "partition backup cancelled"
+msgstr "パーティションのバックアップがキャンセルされました"
+
+#: pages/page_partition.cpp:1896 pages/page_partition.cpp:1943
+msgid "Partition backup completed! Saved to: "
+msgstr "パーティションのバックアップが完了しました! 保存先: "
+
+#: pages/page_partition.cpp:1960
+msgid "No partition table found on current device, read partition list through compatibility method?\nWarn: This mode may not find all partitions on your device, use caution with force write!"
+msgstr "現在のデバイスにパーティションテーブルが見つかりません。互換メソッドでパーティションリストを読み取りますか?\n警告: このモードではデバイスのすべてのパーティションを検出できない場合があります。強制書き込みには注意してください!"
+
+#: pages/page_partition.cpp:1973
+msgid "Partition list found in device, compatibility-method mode is disabled."
+msgstr "デバイスでパーティションリストが見つかりました。互換メソッドモードは無効になっています。"
+
+#: pages/page_partition.cpp:2030
+msgid "Partition Operation"
+msgstr "パーティション操作"
+
+#: pages/page_partition.cpp:2046
+msgid "Please check a partition"
+msgstr "パーティションにチェックを付けてください"
+
+#: pages/page_partition.cpp:2056
+msgid "Disk GUID"
+msgstr "ディスク GUID"
+
+#: pages/page_partition.cpp:2080
+msgid "UUID"
+msgstr "UUID"
+
+#: pages/page_partition.cpp:2090
+msgid "Operation"
+msgstr "操作"
+
+#: pages/page_partition.cpp:2105
+msgid "FORCE WRITE"
+msgstr "強制書き込み"
+
+#: pages/page_partition.cpp:2120 pages/page_partition.cpp:2244
+msgid "ERASE ALL"
+msgstr "すべて消去"
+
+#: pages/page_partition.cpp:2125 pages/page_partition.cpp:2213
+msgid "Backup All"
+msgstr "すべてバックアップ"
+
+#: pages/page_partition.cpp:2130
+msgid "Check Backup Integrity"
+msgstr "バックアップの整合性をチェック"
+
+#: pages/page_partition.cpp:2135 pages/page_partition.cpp:2187
+#: pages/page_partition.cpp:2531
+msgid "Restore From Folder"
+msgstr "フォルダーから復元"
+
+#: pages/page_partition.cpp:2140
+msgid "Get partition table through scanning an Xml file"
+msgstr "XML ファイルをスキャンしてパーティションテーブルを取得"
+
+#: pages/page_partition.cpp:2288
+msgid "Modify Partition Table"
+msgstr "パーティションテーブルを変更"
+
+#: pages/page_partition.cpp:2303
+msgid "Change size"
+msgstr "サイズを変更"
+
+#: pages/page_partition.cpp:2311
+msgid "Please check a partition you want to change"
+msgstr "変更するパーティションにチェックを付けてください"
+
+#: pages/page_partition.cpp:2318
+msgid "Second-change partition"
+msgstr "2 番目に変更するパーティション"
+
+#: pages/page_partition.cpp:2326
+msgid "New size (MB)"
+msgstr "新しいサイズ (MB)"
+
+#: pages/page_partition.cpp:2355
+msgid "Add partition"
+msgstr "パーティションを追加"
+
+#: pages/page_partition.cpp:2363
+msgid "Enter partition name:"
+msgstr "パーティション名を入力:"
+
+#: pages/page_partition.cpp:2370
+msgid "Part name:"
+msgstr "パート名:"
+
+#: pages/page_partition.cpp:2378
+msgid "Size (MB):"
+msgstr "サイズ (MB):"
+
+#: pages/page_partition.cpp:2386
+msgid "Part after this new part:"
+msgstr "この新しいパートの後のパート:"
+
+#: pages/page_partition.cpp:2417
+msgid "Remove partition"
+msgstr "パーティションを削除"
+
+#: pages/page_partition.cpp:2425
+msgid "Please check a partition you want to remove"
+msgstr "削除するパーティションにチェックを付けてください"
+
+#: pages/page_partition.cpp:2448
+msgid "Rename partition"
+msgstr "パーティション名を変更"
+
+#: pages/page_partition.cpp:2456
+msgid "Please check a partition you want to rename"
+msgstr "名前を変更するパーティションにチェックを付けてください"
+
+#: pages/page_partition.cpp:2463
+msgid "New name"
+msgstr "新しい名前"
+
+#: pages/page_partition.cpp:2510 pages/page_partition.cpp:2565
+msgid "Critical"
+msgstr "重要"
+
+#: pages/page_partition.cpp:2548
+msgid "Select All"
+msgstr "すべて選択"
+
+#: pages/page_partition.cpp:2549
+msgid "Unselect All"
+msgstr "すべて選択解除"
+
+#: pages/page_partition.cpp:2563 pages/page_partition.cpp:2683
+msgid "Partition Size"
+msgstr "パーティションサイズ"
+
+#: pages/page_partition.cpp:2564 pages/page_partition.cpp:2684
+msgid "File Size"
+msgstr "ファイルサイズ"
+
+#: pages/page_partition.cpp:2623
+msgid "No partitions selected to flash."
+msgstr "書き込むパーティションが選択されていません。"
+
+#: pages/page_partition.cpp:2638
+msgid "Backup Integrity Check"
+msgstr "バックアップ整合性チェック"
+
+#: pages/page_partition.cpp:2641 core/pac_extract.cpp:1277
+msgid "Close"
+msgstr "閉じる"
+
+#: pages/page_partition.cpp:2662
+msgid "Items shown: "
+msgstr "表示項目: "
+
+#: pages/page_partition.cpp:2664
+msgid ", OK: "
+msgstr ", OK: "
+
+#: pages/page_partition.cpp:2666
+msgid ", Need attention: "
+msgstr ", 要注意: "
+
+#: pages/page_partition.cpp:2680 core/pac_extract.cpp:1323
+msgid "Status"
+msgstr "ステータス"
+
+#: pages/page_partition.cpp:2685
+msgid "Note"
+msgstr "注記"
+
+#: pages/page_partition.cpp:2810
+msgid "Failed to reset metadata after flashing super: "
+msgstr "super の書き込み後にメタデータをリセットできませんでした: "
+
+#: pages/page_partition.cpp:2854
+msgid "No partition images matching the current partition table were found in the selected folder."
+msgstr "選択したフォルダーに、現在のパーティションテーブルに一致するパーティションイメージが見つかりませんでした。"
+
+#: pages/page_partition.cpp:2879
+msgid "No partitions were selected to flash from the folder."
+msgstr "フォルダーから書き込むパーティションが選択されていません。"
+
+#: pages/page_partition.cpp:2885
+msgid "Start flashing the selected partitions from the folder?"
+msgstr "フォルダーから選択したパーティションの書き込みを開始しますか?"
+
+#: pages/page_partition.cpp:2926
+msgid "Checking backup integrity..."
+msgstr "バックアップの整合性を確認中..."
+
+#: pages/page_partition.cpp:3010 pages/page_partition.cpp:3086
+msgid "Partition read completed! Saved to: "
+msgstr "パーティションの読み取りが完了しました! 保存先: "
+
+#: core/logging.cpp:59 core/logging.cpp:65
+msgid "An error occurred. The widget of the program has been disabled.\nYou have to restart the program."
+msgstr "エラーが発生しました。プログラムのウィジェットは無効になりました。\nプログラムを再起動する必要があります。"
+
+#: core/pac_extract.cpp:60 core/pac_extract.cpp:73
+msgid "Failed to parse XML file."
+msgstr "XML ファイルの解析に失敗しました。"
+
+#: core/pac_extract.cpp:90
+msgid "No <Partitions> element in XML."
+msgstr "XML に <Partitions> 要素がありません。"
+
+#: core/pac_extract.cpp:103
+msgid "More than one partition list found in XML file."
+msgstr "XML ファイルに複数のパーティションリストが見つかりました。"
+
+#: core/pac_extract.cpp:122
+msgid "No <Partition> elements inside <Partitions>."
+msgstr "<Partitions> 内に <Partition> 要素がありません。"
+
+#: core/pac_extract.cpp:148
+msgid "Partition element missing 'id' attribute."
+msgstr "Partition 要素に 'id' 属性がありません。"
+
+#: core/pac_extract.cpp:166
+msgid "Partition element missing 'size' attribute."
+msgstr "Partition 要素に 'size' 属性がありません。"
+
+#: core/pac_extract.cpp:185
+msgid "Invalid size value in Partition."
+msgstr "Partition のサイズ値が無効です。"
+
+#: core/pac_extract.cpp:202
+msgid "Too many partitions in XML file."
+msgstr "XML ファイルにパーティションが多すぎます。"
+
+#: core/pac_extract.cpp:811
+msgid "Failed to open PAC file."
+msgstr "PAC ファイルを開けませんでした。"
+
+#: core/pac_extract.cpp:825
+msgid "Failed to extract files from PAC file."
+msgstr "PAC ファイルからファイルを展開できませんでした。"
+
+#: core/pac_extract.cpp:876 core/pac_extract.cpp:1947
+msgid "No XML file found in the extracted folder."
+msgstr "展開先フォルダーに XML ファイルが見つかりません。"
+
+#: core/pac_extract.cpp:922
+msgid "Failed to load PAC folder: no usable XML/file information."
+msgstr "PAC フォルダーの読み込みに失敗しました: 使用可能な XML/ファイル情報がありません。"
+
+#: core/pac_extract.cpp:953
+msgid "RDA Table PAC detected, please operate in CLI mode (via '--no-gui' first parameter)."
+msgstr "RDA テーブル PAC が検出されました。CLI モード (最初のパラメーター '--no-gui' を使用) で操作してください。"
+
+#: core/pac_extract.cpp:993
+msgid "Partition list view not found."
+msgstr "パーティションリストビューが見つかりません。"
+
+#: core/pac_extract.cpp:1274
+msgid "Partition Table Comparison"
+msgstr "パーティションテーブル比較"
+
+#: core/pac_extract.cpp:1282
+msgid "Device partitions: "
+msgstr "デバイスパーティション: "
+
+#: core/pac_extract.cpp:1286
+msgid ", Package partitions: "
+msgstr ", パッケージパーティション: "
+
+#: core/pac_extract.cpp:1288
+msgid ", Missing on device: "
+msgstr ", デバイスに不足: "
+
+#: core/pac_extract.cpp:1290 core/pac_extract.cpp:1301
+msgid ", Size mismatch: "
+msgstr ", サイズ不一致: "
+
+#: core/pac_extract.cpp:1295
+msgid ", PAC partitions: "
+msgstr ", PAC パーティション: "
+
+#: core/pac_extract.cpp:1297
+msgid ", Missing in PAC: "
+msgstr ", PAC に不足: "
+
+#: core/pac_extract.cpp:1299
+msgid ", Extra in PAC: "
+msgstr ", PAC に余分: "
+
+#: core/pac_extract.cpp:1310
+msgid "Package rejected because the device and package partition tables are inconsistent."
+msgstr "デバイスとパッケージのパーティションテーブルが一致しないため、パッケージは拒否されました。"
+
+#: core/pac_extract.cpp:1311
+msgid "PAC flashing has been aborted because the device and PAC partition tables are inconsistent."
+msgstr "デバイスと PAC のパーティションテーブルが一致しないため、PAC の書き込みは中止されました。"
+
+#: core/pac_extract.cpp:1326
+msgid "Package Size"
+msgstr "パッケージサイズ"
+
+#: core/pac_extract.cpp:1326
+msgid "PAC Size"
+msgstr "PAC サイズ"
+
+#: core/pac_extract.cpp:1338
+msgid "Missing on device"
+msgstr "デバイスに不足"
+
+#: core/pac_extract.cpp:1338
+msgid "Missing in PAC"
+msgstr "PAC に不足"
+
+#: core/pac_extract.cpp:1341
+msgid "Extra in package"
+msgstr "パッケージに余分"
+
+#: core/pac_extract.cpp:1341
+msgid "Extra in PAC"
+msgstr "PAC に余分"
+
+#: core/pac_extract.cpp:1344
+msgid "Size mismatch"
+msgstr "サイズ不一致"
+
+#: core/pac_extract.cpp:2066
+msgid "A required file is missing in the PAC."
+msgstr "PAC に必要なファイルがありません。"
+
+#: core/pac_extract.cpp:2154
+msgid "Can not read FDL1 info from PAC, please execute FDL manually."
+msgstr "PAC から FDL1 情報を読み取れません。FDL を手動で実行してください。"
+
+#: core/pac_extract.cpp:2244
+msgid "Can not read FDL2 info from PAC, please execute FDL manually."
+msgstr "PAC から FDL2 情報を読み取れません。FDL を手動で実行してください。"
+
+#: core/pac_extract.cpp:2408
+msgid "No partition table found on device, cannot verify if PAC is compatible. Do you want to continue flashing?"
+msgstr "デバイスにパーティションテーブルが見つからないため、PAC に互換性があるか確認できません。書き込みを続行しますか?"
+
+#: core/pac_extract.cpp:2487
+msgid "Do you really want to start flashing PAC firmware?"
+msgstr "本当に PAC ファームウェアの書き込みを開始しますか?"
+
+#: core/pac_extract.cpp:2932
+msgid "PAC flashed successfully, please check your device.\nWidgets of the program has been disabled, you can close the program now."
+msgstr "PAC の書き込みに成功しました。デバイスを確認してください。\nプログラムのウィジェットは無効になりました。プログラムを閉じることができます。"
