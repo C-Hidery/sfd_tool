@@ -9,7 +9,7 @@
 %global _lto_cflags %{nil}
 
 Name:           sfd-tool
-Version:        3.7.0
+Version:        3.7.1
 Release:        1%{?dist}
 Summary:        Spreadtrum Firmware Dumper Tool
 
@@ -70,6 +70,9 @@ DESTDIR="%{buildroot}" cmake --install build_cmake --prefix "%{_prefix}"
 %doc %{_datadir}/doc/%{name}/*
 
 %changelog
+* Sat Dec 26 2026 RyanCrepa <Ryan110413@outlook.com> - 3.7.1-1-ltv
+- 新增9种语言支持（暂定）
+
 * Sat Dec 19 2026 RyanCrepa <Ryan110413@outlook.com> - 3.7.0-1-ltv
 - 修复了一些已知问题
 

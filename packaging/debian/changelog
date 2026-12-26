@@ -1,3 +1,9 @@
+sfd-tool (3.7.1-1-ltv) unstable; urgency=medium
+
+  * 新增9种语言支持（暂定）
+
+ -- RyanCrepa <Ryan110413@outlook.com>  Sat, 26 Dec 2026 20:07:13 +0800
+
 sfd-tool (3.7.0-1-ltv) unstable; urgency=medium
 
   * 修复了一些已知问题
